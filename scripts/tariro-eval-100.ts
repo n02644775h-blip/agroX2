@@ -159,7 +159,7 @@ const TEST_CASES: TestCase[] = [
   { id: 'ent-3', group: 'Agricultural Entrepreneurship', query: 'Why does enterprise diversification reduce agribusiness risk?', expectedCategories: ['Agricultural Entrepreneurship'] },
 
   // 29. FarmBridge Platform Guide (2)
-  { id: 'plat-1', group: 'FarmBridge Platform', query: 'How do buyers verify email, place an order, and upload Proof of Payment on FarmBridge?', expectedCategories: ['FarmBridge Platform Guide'] },
+  { id: 'plat-1', group: 'FarmBridge Platform', query: 'How do buyers register, place an order, and upload Proof of Payment on FarmBridge?', expectedCategories: ['FarmBridge Platform Guide'] },
   { id: 'plat-2', group: 'FarmBridge Platform', query: 'How does a farmer list a product or post a Hot Deal on FarmBridge?', expectedCategories: ['FarmBridge Platform Guide'] },
 
   // 30. Shona & Ndebele Multilingual Queries (10)

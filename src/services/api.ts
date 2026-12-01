@@ -926,7 +926,7 @@ class ApiService {
           return;
         }
         if (xhr.status === 401 || xhr.status === 403) {
-          reject(new Error('Permission denied while uploading media. Please verify your email and sign in again.'));
+          reject(new Error('Permission denied while uploading media. Please sign in again and retry.'));
           return;
         }
         if (xhr.status === 408 || xhr.status === 504) {

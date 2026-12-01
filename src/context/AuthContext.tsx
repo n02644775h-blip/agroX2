@@ -280,7 +280,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       let profileData: UserProfileData;
       let userStatus: 'active' | 'suspended' | 'pending_verification' = 'active';
-      let authoritativeEmailVerified = fbUser ? Boolean(fbUser.emailVerified) : true;
+      let authoritativeEmailVerified = true;
 
       if (userSnap && userSnap.exists()) {
         const fsData = userSnap.data() as any;
@@ -296,28 +296,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           throw createDeletedError();
         }
 
-        if (fbUser) {
-          const isCompanyOrFirestoreVerified =
-            fsData.emailVerified === true &&
-            fsData.status === 'active' &&
-            (fsData.emailVerifiedVia === 'company_smtp' || fsData.emailVerifiedVia === 'firebase');
-          authoritativeEmailVerified = Boolean(fbUser.emailVerified) || isCompanyOrFirestoreVerified;
-          if (fbUser.emailVerified && (fsData.status === 'pending_verification' || fsData.emailVerified !== true)) {
-            await fbUser.getIdToken(true).catch(() => {});
-            await updateDoc(userDocRef, {
-              status: 'active',
-              emailVerified: true,
-              emailVerifiedVia: 'firebase',
-              updatedAt: serverTimestamp()
-            }).catch(() => {});
-            userStatus = 'active';
-          } else {
-            userStatus = authoritativeEmailVerified ? (fsData.status || 'active') : 'pending_verification';
-          }
-        } else {
-          // Non-Firebase Auth sessions (legacy admin-1 / seeded local users)
-          authoritativeEmailVerified = fsData.status !== 'pending_verification';
-          userStatus = fsData.status || 'active';
+        userStatus = 'active';
+        authoritativeEmailVerified = true;
+        if (fbUser && (fsData.status === 'pending_verification' || fsData.emailVerified !== true)) {
+          await updateDoc(userDocRef, {
+            status: 'active',
+            emailVerified: true,
+            updatedAt: serverTimestamp()
+          }).catch(() => {});
         }
 
         // Authoritative Firestore data takes precedence over stale localStorage so admin edits persist everywhere
@@ -372,8 +358,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           throw createSuspendedError();
         }
 
-        authoritativeEmailVerified = fbUser ? Boolean(fbUser.emailVerified) : baseUser.status !== 'pending_verification';
-        userStatus = authoritativeEmailVerified ? 'active' : 'pending_verification';
+        authoritativeEmailVerified = true;
+        userStatus = 'active';
 
         const role: UserRole = baseUser.role || (uid.startsWith('supplier') ? 'fodder_supplier' : uid.startsWith('farmer') ? 'farmer' : uid.startsWith('admin') ? 'admin' : 'buyer');
         const defaultAvatar = isSellerRole(role)
@@ -618,15 +604,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // Real-time sync when Admin or another tab updates the active profile in Firestore
         const incomingName = fsData.fullName || fsData.name;
         const incomingPhone = fsData.phone !== undefined ? fsData.phone : undefined;
-        const fbNow = auth.currentUser;
-        const isFsVerified =
-          fsData.emailVerified === true &&
-          fsData.status === 'active' &&
-          (fsData.emailVerifiedVia === 'company_smtp' || fsData.emailVerifiedVia === 'firebase');
-        const canBeActive = fbNow
-          ? Boolean(fbNow.emailVerified) || isFsVerified
-          : fsData.status !== 'pending_verification';
-        const resolvedStatus: User['status'] = canBeActive ? (fsData.status || 'active') : 'pending_verification';
+        const resolvedStatus: User['status'] =
+          fsData.status === 'pending_verification' || !fsData.status ? 'active' : fsData.status;
         setUser(prev => {
           if (!prev || prev.id !== user.id) return prev;
           const nextUser: User = {
@@ -635,7 +614,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             phone: incomingPhone !== undefined ? incomingPhone : prev.phone,
             avatar: fsData.avatar || prev.avatar,
             status: resolvedStatus,
-            emailVerified: canBeActive,
+            emailVerified: true,
             location: fsData.location ? { ...prev.location, ...fsData.location } : prev.location,
             farmerProfile: fsData.farmerProfile
               ? { ...(prev.farmerProfile || {}), ...fsData.farmerProfile }
@@ -1022,7 +1001,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  // 1. User Registration / Signup (Authoritative Firebase Auth + Mandatory Email Verification)
+  // 1. User Registration / Signup (Immediate Activation without email or phone verification)
   const signup = async (
     fullName: string,
     email: string,
@@ -1056,10 +1035,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         await updateProfile(createdFbUser, { displayName: cleanName }).catch(() => {});
       }
 
-      // 2. Dispatch Firebase verification email immediately
-      await sendVerificationEmail(createdFbUser);
-
-      // 3. Create Firestore document at users/{uid} with pending_verification status
+      // 2. Create Firestore document at users/{uid} with immediate active status
       const initialDocData: Record<string, any> = {
         uid,
         fullName: cleanName,
@@ -1068,9 +1044,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         role,
         avatar: additionalData?.avatar || defaultAvatar,
         phone: additionalData?.phone || '',
-        emailVerified: false,
+        emailVerified: true,
         location: additionalData?.location || { country: 'Zimbabwe', province: 'Harare', city: 'Harare' },
-        status: 'pending_verification',
+        status: 'active',
         createdAt: serverTimestamp()
       };
 
@@ -1098,24 +1074,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const sanitizedDocData = sanitizeForFirestore(initialDocData);
       await setDoc(doc(db, 'users', uid), sanitizedDocData);
 
-      // Mirror registration in backend store
+      // 3. Mirror registration in backend store as immediately active
       await api.register({
         id: uid,
         name: cleanName,
         email: cleanEmail,
         role,
         phone: additionalData?.phone || '',
-        emailVerified: false,
-        status: 'pending_verification',
+        emailVerified: true,
+        status: 'active',
         location: additionalData?.location || { country: 'Zimbabwe', province: 'Harare', city: 'Harare' },
         farmerProfile: initialDocData.farmerProfile,
         buyerProfile: initialDocData.buyerProfile
       }).catch(() => {});
 
-      // 4. Sync in app state (remains pending_verification until email is verified)
+      // 4. Sync in app state immediately with active status
       const unified = await syncUserProfile(createdFbUser, uid);
       if (!unified) {
-        const pendingUser: User = {
+        const activeUser: User = {
           id: uid,
           name: cleanName,
           email: cleanEmail,
@@ -1123,16 +1099,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           role,
           avatar: additionalData?.avatar || defaultAvatar,
           location: additionalData?.location || { country: 'Zimbabwe', province: 'Harare', city: 'Harare' },
-          status: 'pending_verification',
-          emailVerified: false,
+          status: 'active',
+          emailVerified: true,
           createdAt: new Date().toISOString(),
           farmerProfile: initialDocData.farmerProfile,
           buyerProfile: initialDocData.buyerProfile
         };
-        persistUserSession(pendingUser);
-        setUser(pendingUser);
+        persistUserSession(activeUser);
+        setUser(activeUser);
         setUserProfile(initialDocData as UserProfileData);
-        return pendingUser;
+        return activeUser;
       }
       return unified;
     } catch (err: any) {
@@ -1651,12 +1627,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const unreadNotifsCount = notifications.filter(n => !n.read).length;
 
-  const isEmailVerified = !user
-    ? false
-    : currentUser
-      ? Boolean(currentUser.emailVerified || (user.emailVerified === true && user.status === 'active'))
-      : user.status !== 'pending_verification' && user.emailVerified !== false;
-  const requiresEmailVerification = Boolean(user && !isEmailVerified);
+  const isEmailVerified = Boolean(user);
+  const requiresEmailVerification = false;
 
   return (
     <AuthContext.Provider

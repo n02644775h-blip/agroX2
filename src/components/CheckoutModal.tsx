@@ -37,16 +37,14 @@ interface CheckoutModalProps {
   onClose: () => void;
   onOrderSuccess: (orders: Order[]) => void;
   onRequireAuth?: () => void;
-  onRequireVerifyEmail?: () => void;
 }
 
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onClose,
   onOrderSuccess,
-  onRequireAuth,
-  onRequireVerifyEmail
+  onRequireAuth
 }) => {
-  const { user, requiresEmailVerification } = useAuth();
+  const { user } = useAuth();
   const {
     items,
     subtotal,
@@ -317,14 +315,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       return;
     }
 
-    if (requiresEmailVerification) {
-      setErrorMessage('Please verify your email address before placing an order.');
-      if (onRequireVerifyEmail) {
-        onRequireVerifyEmail();
-      }
-      return;
-    }
-
     if (!buyerPhone.trim()) {
       setErrorMessage('Please enter a contact phone number for order coordination.');
       return;
@@ -449,25 +439,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             {onRequireAuth && (
               <LiquidGlassButton variant="emerald" size="xs" onClick={onRequireAuth}>
                 Sign In / Register
-              </LiquidGlassButton>
-            )}
-          </div>
-        )}
-
-        {user && requiresEmailVerification && (
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-start gap-2.5 text-xs text-[#062B1F]">
-              <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-              <div>
-                <p className="font-bold">Email verification required before checkout</p>
-                <p className="text-[#2B4338] mt-0.5">
-                  Verify <strong>{user.email}</strong> via the link in your inbox to place orders and upload payment receipts.
-                </p>
-              </div>
-            </div>
-            {onRequireVerifyEmail && (
-              <LiquidGlassButton variant="emerald" size="xs" onClick={onRequireVerifyEmail}>
-                Verify Email
               </LiquidGlassButton>
             )}
           </div>

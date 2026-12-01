@@ -5,15 +5,14 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isVerifiedProfile() {
-      return isSignedIn() &&
-        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.emailVerified == true &&
-        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'active';
-    }
-
-    function isVerifiedAuth() {
-      return isSignedIn() && (request.auth.token.email_verified == true || isVerifiedProfile());
+    function isActiveAccount() {
+      return isSignedIn() && (
+        !exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
+        (
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status != 'suspended' &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status != 'deleted'
+        )
+      );
     }
 
     function isAdmin() {
@@ -26,10 +25,10 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    // Blocks Firebase Auth sessions whose email has not been verified yet,
-    // while preserving non-Firebase administrative / legacy server sessions.
+    // Allows active Firebase Auth sessions as well as non-Firebase legacy/admin sessions,
+    // while blocking suspended or deleted accounts.
     function isVerifiedOrLegacy() {
-      return !isSignedIn() || request.auth.token.email_verified == true || isVerifiedProfile();
+      return !isSignedIn() || isActiveAccount();
     }
 
     // User profiles collection
@@ -37,29 +36,25 @@ service cloud.firestore {
       allow read: if true;
       allow create: if !isSignedIn() ||
         isAdmin() ||
-        (isOwner(userId) && request.resource.data.role in ['buyer', 'farmer', 'fodder_supplier']);
+        (
+          isOwner(userId) &&
+          request.resource.data.role in ['buyer', 'farmer', 'fodder_supplier'] &&
+          request.resource.data.status == 'active'
+        );
       allow update: if (
         !isSignedIn() ||
         isAdmin() ||
         (
           isOwner(userId) &&
           resource.data.status == 'pending_verification' &&
-          request.resource.data.status == 'pending_verification' &&
-          request.resource.data.emailVerified == false &&
-          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['email', 'emailVerified', 'status', 'updatedAt'])
-        ) ||
-        (
-          isOwner(userId) &&
-          resource.data.status == 'pending_verification' &&
           request.resource.data.status == 'active' &&
-          request.resource.data.emailVerified == true &&
-          request.resource.data.emailVerifiedVia in ['firebase', 'company_smtp'] &&
           !request.resource.data.diff(resource.data).affectedKeys().hasAny(['fullName', 'name', 'phone', 'role'])
         ) ||
         (
           isOwner(userId) &&
-          isVerifiedAuth() &&
-          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['fullName', 'name', 'phone', 'role'])
+          resource.data.status != 'suspended' &&
+          resource.data.status != 'deleted' &&
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['fullName', 'name', 'phone', 'role', 'status'])
         )
       );
       allow delete: if !isSignedIn() || isAdmin() || isOwner(userId);

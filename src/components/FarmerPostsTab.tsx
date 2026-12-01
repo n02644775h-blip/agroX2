@@ -334,11 +334,6 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
       return;
     }
 
-    if (auth.currentUser && !auth.currentUser.emailVerified) {
-      setErrorMsg('Please verify your email address before uploading showcase media.');
-      return;
-    }
-
     if (mediaItems.length + files.length > 6) {
       setErrorMsg('You can attach up to 6 photos or videos in a single showcase post.');
       return;

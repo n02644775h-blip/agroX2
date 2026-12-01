@@ -19,13 +19,11 @@ import {
   Eye,
   EyeOff,
   Wheat,
-  MailCheck,
-  RefreshCw,
   Loader2,
   Check
 } from 'lucide-react';
 
-export type AuthModalMode = 'login' | 'register' | 'forgot_password' | 'verify_email';
+export type AuthModalMode = 'login' | 'register' | 'forgot_password';
 
 interface AuthModalProps {
   initialMode?: AuthModalMode;
@@ -35,17 +33,10 @@ interface AuthModalProps {
 export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onClose }) => {
   const prefersReducedMotion = useReducedMotion();
   const {
-    user,
-    requiresEmailVerification,
-    lastVerificationError,
     login,
     signup,
-    logout,
     resetPassword,
-    loginAdmin,
-    sendVerificationEmail,
-    checkEmailVerification,
-    updatePendingEmail
+    loginAdmin
   } = useAuth();
 
   const [mode, setMode] = useState<AuthModalMode>(initialMode);
@@ -61,15 +52,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
   const [farmName, setFarmName] = useState('');
   const [bio, setBio] = useState('');
 
-  // Email verification screen states
-  const [resendCooldown, setResendCooldown] = useState(0);
-  const [isCheckingVerification, setIsCheckingVerification] = useState(false);
-  const [isResendingEmail, setIsResendingEmail] = useState(false);
-  const [showChangeEmail, setShowChangeEmail] = useState(false);
-  const [newPendingEmail, setNewPendingEmail] = useState('');
-  const [changeEmailPassword, setChangeEmailPassword] = useState('');
-  const [isUpdatingEmail, setIsUpdatingEmail] = useState(false);
-
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -80,19 +62,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
     setMode(initialMode);
     setErrorMsg('');
     setSuccessMsg('');
-    if (initialMode === 'verify_email' && user?.email) {
-      setEmail(user.email);
-      setNewPendingEmail(user.email);
-    }
   }, [initialMode]);
-
-  useEffect(() => {
-    if (resendCooldown <= 0) return;
-    const timer = window.setInterval(() => {
-      setResendCooldown((prev) => (prev <= 1 ? 0 : prev - 1));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [resendCooldown]);
 
   const validateForm = (): boolean => {
     setErrorMsg('');
@@ -183,21 +153,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
           await loginAdmin(email.trim(), password);
           onClose();
         } else {
-          const loggedInUser = await login(email.trim(), password);
-          if (loggedInUser.emailVerified === false || loggedInUser.status === 'pending_verification') {
-            setEmail(loggedInUser.email || email.trim());
-            setNewPendingEmail(loggedInUser.email || email.trim());
-            setMode('verify_email');
-            setSuccessMsg(
-              'Your account is registered, but your email address has not been verified yet. Please check your inbox or resend the verification link below.'
-            );
-          } else {
-            onClose();
-          }
+          await login(email.trim(), password);
+          onClose();
         }
       } else if (mode === 'register') {
         const isSeller = isSellerRole(role);
-        const registeredUser = await signup(
+        await signup(
           fullName.trim(),
           email.trim(),
           password,
@@ -224,11 +185,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
           }
         );
 
-        setEmail(registeredUser.email || email.trim());
-        setNewPendingEmail(registeredUser.email || email.trim());
-        setMode('verify_email');
-        setResendCooldown(60);
-        setSuccessMsg('');
+        onClose();
       }
     } catch (err: any) {
       console.error('Authentication Error:', err);
@@ -238,92 +195,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
     }
   };
 
-  const handleCheckVerified = async () => {
-    setErrorMsg('');
-    setSuccessMsg('');
-    setIsCheckingVerification(true);
-    try {
-      const result = await checkEmailVerification();
-      if (result.verified) {
-        setSuccessMsg('Email verified! Welcome to FarmBridge.');
-        window.setTimeout(() => {
-          onClose();
-        }, 450);
-      } else {
-        setErrorMsg(
-          'Your email is not verified yet. Please click the verification link in your inbox (check spam/junk folders too), then try again.'
-        );
-      }
-    } catch (err: any) {
-      setErrorMsg(err?.message || 'Could not confirm verification status. Please try again.');
-    } finally {
-      setIsCheckingVerification(false);
-    }
-  };
-
-  const handleResendVerification = async () => {
-    if (resendCooldown > 0 || isResendingEmail) return;
-    setErrorMsg('');
-    setSuccessMsg('');
-    setIsResendingEmail(true);
-    try {
-      const res = await sendVerificationEmail();
-      if (res.sent) {
-        setResendCooldown(60);
-        setSuccessMsg(
-          'Verification email sent! Please check your inbox and verify your email address to activate your FarmBridge account.'
-        );
-      } else {
-        setErrorMsg(res.errorMessage || 'Failed to send verification email. Please try again.');
-      }
-    } catch (err: any) {
-      setErrorMsg(err?.message || 'Failed to resend verification email.');
-    } finally {
-      setIsResendingEmail(false);
-    }
-  };
-
-  const handleChangePendingEmail = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMsg('');
-    setSuccessMsg('');
-    if (!newPendingEmail.trim() || !/\S+@\S+\.\S+/.test(newPendingEmail.trim())) {
-      setErrorMsg('Please enter a valid new email address.');
-      return;
-    }
-
-    setIsUpdatingEmail(true);
-    try {
-      const res = await updatePendingEmail(newPendingEmail.trim(), changeEmailPassword || password || undefined);
-      if (res.sent) {
-        setEmail(newPendingEmail.trim());
-        setShowChangeEmail(false);
-        setChangeEmailPassword('');
-        setResendCooldown(60);
-        setSuccessMsg(
-          `Verification email sent to ${newPendingEmail.trim()}! Please check your new inbox and click the verification link to activate your FarmBridge account.`
-        );
-      } else {
-        setErrorMsg(res.errorMessage || 'Could not update your email address.');
-      }
-    } catch (err: any) {
-      setErrorMsg(err?.message || 'Could not update your email address.');
-    } finally {
-      setIsUpdatingEmail(false);
-    }
-  };
-
-  const handleReturnToLogin = async () => {
-    setErrorMsg('');
-    setSuccessMsg('');
-    await logout().catch(() => {});
-    setPassword('');
-    setConfirmPassword('');
-    setShowChangeEmail(false);
-    setMode('login');
-  };
-
-  const activePendingEmail = (user?.email || email || '').trim();
   const frostedInputClass =
     'w-full pl-10 pr-10 py-3 rounded-2xl bg-white/14 border border-white/40 text-white placeholder:text-white/70 text-xs sm:text-sm backdrop-blur-md focus:outline-none focus:bg-white/22 focus:border-[#A8E635] focus:ring-2 focus:ring-[#A8E635]/35 transition-all';
 
@@ -404,7 +275,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
                   Create Your Account
                 </h3>
                 <p className="text-xs text-[#DFF4E4]/75 mt-0.5">
-                  Join FarmBridge today — verify your email right after registration
+                  Join FarmBridge today — create your account in seconds
                 </p>
               </div>
 
@@ -519,13 +390,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
                   </div>
                 </div>
 
-                <div className="px-3.5 py-2.5 rounded-2xl bg-white/10 border border-white/20 text-[11px] text-[#DFF4E4]/90 flex items-start gap-2 backdrop-blur-md">
-                  <MailCheck className="w-4 h-4 text-[#A8E635] shrink-0 mt-0.5" />
-                  <span>
-                    We’ll send a verification link to your email address right after you sign up so your account can be activated.
-                  </span>
-                </div>
-
                 {/* Passwords */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="relative">
@@ -615,7 +479,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
                 >
                   {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
                   <span>
-                    {isSubmitting ? 'Creating Account...' : 'Sign Up & Send Verification Email'}
+                    {isSubmitting ? 'Creating Account...' : 'Create Account'}
                   </span>
                 </button>
 
@@ -634,194 +498,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
                   </button>
                 </p>
               </form>
-            </div>
-          </div>
-        </motion.div>
-      ) : mode === 'verify_email' ? (
-        /* VERIFY EMAIL LIQUID GLASS CARD */
-        <motion.div
-          id="auth-dialog"
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
-          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-          onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-md rounded-2xl sm:rounded-[34px] overflow-hidden shadow-[0_36px_96px_-18px_rgba(3,20,14,0.85)] border border-white/35 flex items-center justify-center p-3 sm:p-7"
-        >
-          <img
-            src={meadowBackdropImg}
-            alt="Sunlit green agricultural meadow"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-linear-to-b from-[#062B1F]/45 via-[#062B1F]/30 to-[#062B1F]/75" />
-
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close dialog"
-            className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 p-2 rounded-full bg-black/35 hover:bg-black/55 border border-white/30 text-white transition-colors cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
-
-          <div className="relative z-10 w-full rounded-2xl sm:rounded-[28px] lg-glass-frosted p-4 sm:p-7 text-white space-y-4">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 pb-1">
-                <div className="w-8 h-8 flex items-center justify-center shrink-0">
-                  <img
-                    src="/assets/farmbridge-logo-white.png"
-                    alt="FarmBridge logo"
-                    className="w-full h-full object-contain drop-shadow-sm"
-                  />
-                </div>
-                <span className="font-extrabold text-base tracking-tight text-white">
-                  FarmBridge<span className="text-[#A8E635]">.</span>
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-2xl bg-[#A8E635]/20 border border-[#A8E635]/45 flex items-center justify-center shrink-0">
-                  <MailCheck className="w-5 h-5 text-[#A8E635]" />
-                </div>
-                <div>
-                  <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
-                    Verify Your Email
-                  </h2>
-                  {activePendingEmail && (
-                    <p className="text-xs font-semibold text-[#A8E635] break-all">
-                      {activePendingEmail}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {lastVerificationError && !errorMsg && (
-              <div className="p-3 rounded-2xl bg-amber-500/25 border border-amber-300/45 text-white text-xs font-semibold flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-amber-200 shrink-0 mt-0.5" />
-                <span>{lastVerificationError}</span>
-              </div>
-            )}
-
-            {errorMsg && (
-              <div className="p-3 rounded-2xl bg-rose-600/30 border border-rose-200/45 text-white text-xs font-semibold flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-rose-200 shrink-0 mt-0.5" />
-                <span>{errorMsg}</span>
-              </div>
-            )}
-
-            {(successMsg || !lastVerificationError) && (
-              <div className="p-3.5 rounded-2xl bg-[#A8E635]/18 border border-[#A8E635]/40 text-white text-xs space-y-1.5">
-                <div className="font-bold flex items-start gap-2 text-[#DFF4E4]">
-                  <CheckCircle2 className="w-4 h-4 text-[#A8E635] shrink-0 mt-0.5" />
-                  <span>
-                    {successMsg ||
-                      'Verification email sent! Please check your inbox and verify your email address to activate your FarmBridge account.'}
-                  </span>
-                </div>
-                <p className="text-[11px] text-white/80 pl-6 leading-relaxed">
-                  Open the verification link in your inbox (or spam/junk folder), then tap below to activate full access.
-                </p>
-              </div>
-            )}
-
-            <div className="space-y-2.5 text-xs">
-              <button
-                type="button"
-                onClick={handleCheckVerified}
-                disabled={isCheckingVerification}
-                className="w-full py-3.5 rounded-2xl lg-cta-lime text-[#062B1F] font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-              >
-                {isCheckingVerification ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <CheckCircle2 className="w-4 h-4" />
-                )}
-                <span>
-                  {isCheckingVerification ? 'Checking Verification...' : "I've Verified My Email"}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleResendVerification}
-                disabled={isResendingEmail || resendCooldown > 0}
-                className="w-full py-2.5 rounded-2xl bg-white/14 hover:bg-white/22 border border-white/30 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-              >
-                {isResendingEmail ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : (
-                  <RefreshCw className="w-3.5 h-3.5" />
-                )}
-                <span>
-                  {isResendingEmail
-                    ? 'Sending Verification Email...'
-                    : resendCooldown > 0
-                    ? `Resend Verification Email (${resendCooldown}s)`
-                    : 'Resend Verification Email'}
-                </span>
-              </button>
-            </div>
-
-            {requiresEmailVerification && (
-              <div className="pt-1 border-t border-white/15 space-y-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowChangeEmail((prev) => !prev);
-                    setNewPendingEmail(activePendingEmail);
-                    setErrorMsg('');
-                  }}
-                  className="text-xs font-bold text-[#A8E635] hover:underline cursor-pointer"
-                >
-                  {showChangeEmail ? 'Hide Change Email' : 'Entered the wrong email? Change Email Address'}
-                </button>
-
-                {showChangeEmail && (
-                  <form onSubmit={handleChangePendingEmail} className="space-y-2 text-xs">
-                    <input
-                      type="email"
-                      value={newPendingEmail}
-                      onChange={(e) => setNewPendingEmail(e.target.value)}
-                      placeholder="New email address"
-                      className="w-full px-3.5 py-2.5 rounded-2xl bg-white/14 border border-white/40 text-white placeholder:text-white/65 focus:outline-none focus:border-[#A8E635]"
-                      required
-                    />
-                    <input
-                      type="password"
-                      value={changeEmailPassword}
-                      onChange={(e) => setChangeEmailPassword(e.target.value)}
-                      placeholder="Current password (if asked to re-confirm)"
-                      className="w-full px-3.5 py-2.5 rounded-2xl bg-white/14 border border-white/40 text-white placeholder:text-white/65 focus:outline-none focus:border-[#A8E635]"
-                    />
-                    <button
-                      type="submit"
-                      disabled={isUpdatingEmail}
-                      className="w-full py-2.5 rounded-2xl bg-white text-[#062B1F] font-extrabold text-xs flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                    >
-                      {isUpdatingEmail && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                      <span>{isUpdatingEmail ? 'Updating Email...' : 'Update Email & Send Link'}</span>
-                    </button>
-                  </form>
-                )}
-              </div>
-            )}
-
-            <div className="pt-2 border-t border-white/15 flex items-center justify-between text-xs">
-              <button
-                type="button"
-                onClick={handleReturnToLogin}
-                className="inline-flex items-center gap-1.5 font-bold text-[#DFF4E4] hover:text-[#A8E635] cursor-pointer"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Return to Login</span>
-              </button>
-              <button
-                type="button"
-                onClick={onClose}
-                className="text-white/75 hover:text-white font-semibold cursor-pointer"
-              >
-                Browse Marketplace
-              </button>
             </div>
           </div>
         </motion.div>

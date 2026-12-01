@@ -78,8 +78,8 @@ export function parseFirestoreUser(docId: string, data: any): User {
       province: 'Harare',
       city: 'Harare'
     },
-    status: (data?.status === 'suspended' || data?.status === 'pending_verification') ? data.status : 'active',
-    emailVerified: Boolean(data?.emailVerified),
+    status: data?.status === 'suspended' ? 'suspended' : data?.status === 'deleted' ? 'deleted' : 'active',
+    emailVerified: data?.emailVerified !== false,
     createdAt: createdAtStr,
     farmerProfile: data?.farmerProfile,
     buyerProfile: data?.buyerProfile

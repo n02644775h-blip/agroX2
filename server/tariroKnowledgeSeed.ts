@@ -14,7 +14,7 @@ export interface SeedKnowledgeEntry {
   followUpQuestions: string[];
 }
 
-export const TARIRO_SEED_VERSION = '2026-11-phase1c';
+export const TARIRO_SEED_VERSION = '2026-12-no-signup-verify';
 
 export const TARIRO_SEED_KNOWLEDGE: SeedKnowledgeEntry[] = [
   {
@@ -1135,28 +1135,28 @@ export const TARIRO_SEED_KNOWLEDGE: SeedKnowledgeEntry[] = [
   },
   {
     id: 'seed-farmbridge-platform-guide',
-    title: 'FarmBridge Marketplace Guide: Account Verification, Buying, Selling & Push Alerts',
-    question: 'How do users register, verify email, buy produce, post Buyer Requests, or sell on FarmBridge?',
+    title: 'FarmBridge Marketplace Guide: Registration, Buying, Selling & Push Alerts',
+    question: 'How do users register, buy produce, post Buyer Requests, or sell on FarmBridge?',
     alternativeQuestions: [
       'How do I buy products and upload proof of payment on FarmBridge?',
       'How do farmers upload product photos, videos, and receive order notifications?',
-      'Why do I need to verify my email on FarmBridge?'
+      'How do I create an account and start buying or selling on FarmBridge?'
     ],
     category: 'FarmBridge Platform Guide',
     language: 'multilingual',
     tags: [
       'farmbridge', 'agriconnect', 'buy', 'sell', 'order', 'cart', 'delivery', 'pickup',
-      'pop', 'proof of payment', 'ecocash', 'verify', 'email', 'buyer request', 'upload', 'hot deal', 'push'
+      'pop', 'proof of payment', 'ecocash', 'register', 'signup', 'buyer request', 'upload', 'hot deal', 'push'
     ],
     sourceOrganization: 'FarmBridge Platform Support & Documentation',
     sourceReference: 'FarmBridge Zimbabwe User & Seller Operations Guide',
-    reviewedAt: '2026-11-01',
+    reviewedAt: '2026-12-01',
     reviewStatus: 'verified',
     content: [
       '## Navigating FarmBridge Marketplace Safely & Easily',
       'FarmBridge connects verified Zimbabwean farmers, fodder suppliers, and buyers directly with transparent pricing and order tracking.',
       '### Step-by-Step Platform Workflows',
-      '1. **Registration & Email Verification**: Create your Buyer, Farmer, or Fodder Supplier account and click the verification link sent to your email (`farmbridge2026@gmail.com`). Active verification unlocks produce uploads, direct chat, and checkout.',
+      '1. **Quick Registration**: Create your Buyer, Farmer, or Fodder Supplier account with your name, email, optional phone number, and password. Your account activates immediately with full access to produce uploads, direct chat, and checkout.',
       '2. **Buying Produce**: Browse categories or ask TARIRO what is in stock right now. Add items from a chosen farm to your cart, choose **Home/Business Delivery** or **Farm Pickup**, select **Cash on Delivery** or **EcoCash / OneMoney / Bank Transfer** (uploading your Proof of Payment screenshot), and track order status (*Received → Packaged → Delivering / Ready for Pickup → Done*).',
       '3. **Buyer Requests**: Cannot find a specific crop, livestock batch, or tonnage? Post a **Buyer Request** so nearby verified producers can respond directly.',
       '4. **Selling & Community Posts (Farmers / Fodder Suppliers)**: List products with real photos, stock quantities, and pickup instructions in your **Farmer Dashboard**, post Community Farm Showcase photos/videos, and submit **Hot Deals ($1/day)** for homepage promotion.',

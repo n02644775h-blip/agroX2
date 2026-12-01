@@ -563,8 +563,8 @@ async function startServer() {
       role,
       avatar: avatar || defaultAvatar,
       location: location || { country: 'Zimbabwe', province: 'Harare', city: 'Harare' },
-      status: status === 'pending_verification' ? 'pending_verification' : 'active',
-      emailVerified: Boolean(emailVerified),
+      status: 'active',
+      emailVerified: emailVerified !== false,
       createdAt: new Date().toISOString(),
       farmerProfile: isSeller ? (farmerProfile || {
         farmName: role === 'fodder_supplier' ? `${name}'s Fodder Supply` : `${name}'s Farm`,

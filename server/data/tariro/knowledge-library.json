@@ -35,7 +35,7 @@
     "uploadedBy": "AGRITEX & CIMMYT Southern Africa",
     "isBuiltIn": true,
     "createdAt": "2026-11-17T10:37:53.048Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-pfumvudza-maize-c0",
@@ -330,7 +330,7 @@
     "reviewedAt": "2026-11-01",
     "reviewedBy": "FarmBridge Agronomy Review",
     "reviewStatus": "verified",
-    "seedVersion": "2026-11-phase1c"
+    "seedVersion": "2026-12-no-signup-verify"
   },
   {
     "id": "seed-tobacco-production",
@@ -367,7 +367,7 @@
     "uploadedBy": "Tobacco Research Board (Kutsaga) / TIMB",
     "isBuiltIn": true,
     "createdAt": "2026-11-17T10:37:53.048Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-tobacco-production-c0",
@@ -676,7 +676,7 @@
     "reviewedAt": "2026-11-01",
     "reviewedBy": "FarmBridge Agronomy Review",
     "reviewStatus": "verified",
-    "seedVersion": "2026-11-phase1c"
+    "seedVersion": "2026-12-no-signup-verify"
   },
   {
     "id": "seed-soya-beans",
@@ -712,7 +712,7 @@
     "uploadedBy": "Department of Research & Specialist Services (DR&SS) / AGRITEX",
     "isBuiltIn": true,
     "createdAt": "2026-11-17T10:37:53.048Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-soya-beans-c0",
@@ -991,7 +991,7 @@
     "reviewedAt": "2026-11-01",
     "reviewedBy": "FarmBridge Agronomy Review",
     "reviewStatus": "verified",
-    "seedVersion": "2026-11-phase1c"
+    "seedVersion": "2026-12-no-signup-verify"
   },
   {
     "id": "seed-poultry-broilers-layers",
@@ -1031,7 +1031,7 @@
     "uploadedBy": "Department of Livestock Production & Veterinary Services Zimbabwe",
     "isBuiltIn": true,
     "createdAt": "2026-11-17T10:37:53.048Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-poultry-broilers-layers-c0",
@@ -1354,7 +1354,7 @@
     "reviewedAt": "2026-11-01",
     "reviewedBy": "FarmBridge Agronomy Review",
     "reviewStatus": "verified",
-    "seedVersion": "2026-11-phase1c"
+    "seedVersion": "2026-12-no-signup-verify"
   },
   {
     "id": "seed-cattle-management",
@@ -1395,7 +1395,7 @@
     "uploadedBy": "Department of Veterinary Services (DVS) & DLPD Zimbabwe",
     "isBuiltIn": true,
     "createdAt": "2026-11-17T10:37:53.048Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-cattle-management-c0",
@@ -1712,7 +1712,7 @@
     "reviewedAt": "2026-11-01",
     "reviewedBy": "FarmBridge Agronomy Review",
     "reviewStatus": "verified",
-    "seedVersion": "2026-11-phase1c"
+    "seedVersion": "2026-12-no-signup-verify"
   },
   {
     "id": "seed-fertilisers-guide",
@@ -1751,7 +1751,7 @@
     "uploadedBy": "AGRITEX & Zimbabwe Fertiliser Industry Extension Notes",
     "isBuiltIn": true,
     "createdAt": "2026-11-17T10:37:53.048Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-fertilisers-guide-c0",
@@ -2030,7 +2030,7 @@
     "reviewedAt": "2026-11-01",
     "reviewedBy": "FarmBridge Agronomy Review",
     "reviewStatus": "verified",
-    "seedVersion": "2026-11-phase1c"
+    "seedVersion": "2026-12-no-signup-verify"
   },
   {
     "id": "seed-irrigation-water",
@@ -2070,7 +2070,7 @@
     "uploadedBy": "Department of Irrigation / AGRITEX Zimbabwe",
     "isBuiltIn": true,
     "createdAt": "2026-11-17T10:37:53.048Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-irrigation-water-c0",
@@ -2383,7 +2383,7 @@
     "reviewedAt": "2026-11-01",
     "reviewedBy": "FarmBridge Agronomy Review",
     "reviewStatus": "verified",
-    "seedVersion": "2026-11-phase1c"
+    "seedVersion": "2026-12-no-signup-verify"
   },
   {
     "id": "seed-pests-diseases-ipm",
@@ -2427,7 +2427,7 @@
     "uploadedBy": "Plant Protection Research Institute (DR&SS) / AGRITEX Zimbabwe",
     "isBuiltIn": true,
     "createdAt": "2026-11-17T10:37:53.048Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-pests-diseases-ipm-c0",
@@ -2779,7 +2779,7 @@
     "reviewedAt": "2026-11-01",
     "reviewedBy": "FarmBridge Agronomy Review",
     "reviewStatus": "verified",
-    "seedVersion": "2026-11-phase1c"
+    "seedVersion": "2026-12-no-signup-verify"
   },
   {
     "id": "seed-weed-management",
@@ -2822,7 +2822,7 @@
     "uploadedBy": "Weed Research Team (Henderson Research Station / DR&SS)",
     "isBuiltIn": true,
     "createdAt": "2026-11-17T10:37:53.048Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-weed-management-c0",
@@ -3111,12 +3111,12 @@
     "reviewedAt": "2026-11-01",
     "reviewedBy": "FarmBridge Agronomy Review",
     "reviewStatus": "verified",
-    "seedVersion": "2026-11-phase1c"
+    "seedVersion": "2026-12-no-signup-verify"
   },
   {
     "id": "seed-farmbridge-platform-guide",
-    "title": "FarmBridge Marketplace Guide: Account Verification, Buying, Selling & Push Alerts",
-    "question": "How do users register, verify email, buy produce, post Buyer Requests, or sell on FarmBridge?",
+    "title": "FarmBridge Marketplace Guide: Registration, Buying, Selling & Push Alerts",
+    "question": "How do users register, buy produce, post Buyer Requests, or sell on FarmBridge?",
     "category": "FarmBridge Platform Guide",
     "language": "multilingual",
     "sourceType": "manual",
@@ -3132,41 +3132,40 @@
       "pop",
       "proof of payment",
       "ecocash",
-      "verify",
-      "email",
+      "register",
+      "signup",
       "buyer request",
       "upload",
       "hot deal",
       "push"
     ],
-    "summary": " Navigating FarmBridge Marketplace Safely & Easily FarmBridge connects verified Zimbabwean farmers, fodder suppliers, and buyers directly with transparent pricing and order tracking. Step-by-Step Platform Workflows 1. Registration & Email Verification: Create ...",
-    "content": "## Navigating FarmBridge Marketplace Safely & Easily\nFarmBridge connects verified Zimbabwean farmers, fodder suppliers, and buyers directly with transparent pricing and order tracking.\n### Step-by-Step Platform Workflows\n1. **Registration & Email Verification**: Create your Buyer, Farmer, or Fodder Supplier account and click the verification link sent to your email (`farmbridge2026@gmail.com`). Active verification unlocks produce uploads, direct chat, and checkout.\n2. **Buying Produce**: Browse categories or ask TARIRO what is in stock right now. Add items from a chosen farm to your cart, choose **Home/Business Delivery** or **Farm Pickup**, select **Cash on Delivery** or **EcoCash / OneMoney / Bank Transfer** (uploading your Proof of Payment screenshot), and track order status (*Received → Packaged → Delivering / Ready for Pickup → Done*).\n3. **Buyer Requests**: Cannot find a specific crop, livestock batch, or tonnage? Post a **Buyer Request** so nearby verified producers can respond directly.\n4. **Selling & Community Posts (Farmers / Fodder Suppliers)**: List products with real photos, stock quantities, and pickup instructions in your **Farmer Dashboard**, post Community Farm Showcase photos/videos, and submit **Hot Deals ($1/day)** for homepage promotion.\n5. **Notifications**: Farmers get alerted for new incoming orders; buyers receive real-time alerts as order status moves to packaged, out for delivery, or ready for pickup.\n### Practical Example\nA caterer in Harare needing 200 kg of tomatoes checks live FarmBridge listings with TARIRO first, messages the farmer directly, and completes delivery checkout without middleman markups.",
+    "summary": " Navigating FarmBridge Marketplace Safely & Easily FarmBridge connects verified Zimbabwean farmers, fodder suppliers, and buyers directly with transparent pricing and order tracking. Step-by-Step Platform Workflows 1. Quick Registration: Create your Buyer, Far...",
+    "content": "## Navigating FarmBridge Marketplace Safely & Easily\nFarmBridge connects verified Zimbabwean farmers, fodder suppliers, and buyers directly with transparent pricing and order tracking.\n### Step-by-Step Platform Workflows\n1. **Quick Registration**: Create your Buyer, Farmer, or Fodder Supplier account with your name, email, optional phone number, and password. Your account activates immediately with full access to produce uploads, direct chat, and checkout.\n2. **Buying Produce**: Browse categories or ask TARIRO what is in stock right now. Add items from a chosen farm to your cart, choose **Home/Business Delivery** or **Farm Pickup**, select **Cash on Delivery** or **EcoCash / OneMoney / Bank Transfer** (uploading your Proof of Payment screenshot), and track order status (*Received → Packaged → Delivering / Ready for Pickup → Done*).\n3. **Buyer Requests**: Cannot find a specific crop, livestock batch, or tonnage? Post a **Buyer Request** so nearby verified producers can respond directly.\n4. **Selling & Community Posts (Farmers / Fodder Suppliers)**: List products with real photos, stock quantities, and pickup instructions in your **Farmer Dashboard**, post Community Farm Showcase photos/videos, and submit **Hot Deals ($1/day)** for homepage promotion.\n5. **Notifications**: Farmers get alerted for new incoming orders; buyers receive real-time alerts as order status moves to packaged, out for delivery, or ready for pickup.\n### Practical Example\nA caterer in Harare needing 200 kg of tomatoes checks live FarmBridge listings with TARIRO first, messages the farmer directly, and completes delivery checkout without middleman markups.",
     "followUpQuestions": [
       "What products are available on FarmBridge right now?",
       "How do farmers grade and price produce before listing?",
       "How do I post a Buyer Request?"
     ],
     "chunkCount": 3,
-    "charCount": 1660,
+    "charCount": 1651,
     "active": true,
     "uploadedBy": "FarmBridge Platform Support & Documentation",
     "isBuiltIn": true,
     "createdAt": "2026-11-17T10:37:53.048Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-farmbridge-platform-guide-c0",
         "docId": "seed-farmbridge-platform-guide",
-        "title": "FarmBridge Marketplace Guide: Account Verification, Buying, Selling & Push Alerts",
+        "title": "FarmBridge Marketplace Guide: Registration, Buying, Selling & Push Alerts",
         "category": "FarmBridge Platform Guide",
         "language": "multilingual",
         "index": 0,
-        "text": "How do users register, verify email, buy produce, post Buyer Requests, or sell on FarmBridge?\n\nHow do I buy products and upload proof of payment on FarmBridge?\n\nHow do farmers upload product photos, videos, and receive order notifications?\n\nWhy do I need to verify my email on FarmBridge?\n\n## Navigating FarmBridge Marketplace Safely & Easily\nFarmBridge connects verified Zimbabwean farmers, fodder suppliers, and buyers directly with transparent pricing and order tracking.\n### Step-by-Step Platform Workflows\n1. **Registration & Email Verification**: Create your Buyer, Farmer, or Fodder Supplier account and click the verification link sent to your email (`farmbridge2026@gmail.com`). Active verification unlocks produce uploads, direct chat, and checkout.\n2. **Buying Produce**: Browse categories or ask TARIRO what is in stock right now.",
+        "text": "How do users register, buy produce, post Buyer Requests, or sell on FarmBridge?\n\nHow do I buy products and upload proof of payment on FarmBridge?\n\nHow do farmers upload product photos, videos, and receive order notifications?\n\nHow do I create an account and start buying or selling on FarmBridge?\n\n## Navigating FarmBridge Marketplace Safely & Easily\nFarmBridge connects verified Zimbabwean farmers, fodder suppliers, and buyers directly with transparent pricing and order tracking.\n### Step-by-Step Platform Workflows\n1. **Quick Registration**: Create your Buyer, Farmer, or Fodder Supplier account with your name, email, optional phone number, and password. Your account activates immediately with full access to produce uploads, direct chat, and checkout.\n2. **Buying Produce**: Browse categories or ask TARIRO what is in stock right now.",
         "tokens": [
           "farmbridge",
           "marketplace",
-          "account",
-          "verification",
+          "registration",
           "buying",
           "selling",
           "push",
@@ -3174,8 +3173,6 @@
           "platform",
           "user",
           "register",
-          "verify",
-          "email",
           "buy",
           "produce",
           "post",
@@ -3192,6 +3189,9 @@
           "receive",
           "order",
           "notification",
+          "create",
+          "account",
+          "start",
           "navigating",
           "safely",
           "easily",
@@ -3205,16 +3205,17 @@
           "pricing",
           "tracking",
           "workflow",
-          "registration",
-          "create",
-          "click",
-          "link",
-          "sent",
-          "farmbridge2026",
-          "gmail",
-          "com",
-          "active",
-          "unlock",
+          "quick",
+          "name",
+          "email",
+          "optional",
+          "phone",
+          "number",
+          "password",
+          "activate",
+          "immediately",
+          "full",
+          "access",
           "direct",
           "chat",
           "checkout",
@@ -3230,23 +3231,22 @@
       {
         "id": "seed-farmbridge-platform-guide-c1",
         "docId": "seed-farmbridge-platform-guide",
-        "title": "FarmBridge Marketplace Guide: Account Verification, Buying, Selling & Push Alerts",
+        "title": "FarmBridge Marketplace Guide: Registration, Buying, Selling & Push Alerts",
         "category": "FarmBridge Platform Guide",
         "language": "multilingual",
         "index": 1,
-        "text": "ation unlocks produce uploads, direct chat, and checkout.\n2. **Buying Produce**: Browse categories or ask TARIRO what is in stock right now. Add items from a chosen farm to your cart, choose **Home/Business Delivery** or **Farm Pickup**, select **Cash on Delivery** or **EcoCash / OneMoney / Bank Transfer** (uploading your Proof of Payment screenshot), and track order status (*Received → Packaged → Delivering / Ready for Pickup → Done*).\n3. **Buyer Requests**: Cannot find a specific crop, livestock batch, or tonnage? Post a **Buyer Request** so nearby verified producers can respond directly.\n4. **Selling & Community Posts (Farmers / Fodder Suppliers)**: List products with real photos, stock quantities, and pickup instructions in your **Farmer Dashboard**, post Community Farm Showcase photos/videos, and submit **Hot Deals ($1/day)** for homepage promotion.\n5.",
+        "text": "ull access to produce uploads, direct chat, and checkout.\n2. **Buying Produce**: Browse categories or ask TARIRO what is in stock right now. Add items from a chosen farm to your cart, choose **Home/Business Delivery** or **Farm Pickup**, select **Cash on Delivery** or **EcoCash / OneMoney / Bank Transfer** (uploading your Proof of Payment screenshot), and track order status (*Received → Packaged → Delivering / Ready for Pickup → Done*).\n3. **Buyer Requests**: Cannot find a specific crop, livestock batch, or tonnage? Post a **Buyer Request** so nearby verified producers can respond directly.\n4. **Selling & Community Posts (Farmers / Fodder Suppliers)**: List products with real photos, stock quantities, and pickup instructions in your **Farmer Dashboard**, post Community Farm Showcase photos/videos, and submit **Hot Deals ($1/day)** for homepage promotion.\n5.",
         "tokens": [
           "farmbridge",
           "marketplace",
-          "account",
-          "verification",
+          "registration",
           "buying",
           "selling",
           "push",
           "alert",
           "platform",
-          "ation",
-          "unlock",
+          "ull",
+          "access",
           "produce",
           "upload",
           "direct",
@@ -3327,7 +3327,7 @@
       {
         "id": "seed-farmbridge-platform-guide-c2",
         "docId": "seed-farmbridge-platform-guide",
-        "title": "FarmBridge Marketplace Guide: Account Verification, Buying, Selling & Push Alerts",
+        "title": "FarmBridge Marketplace Guide: Registration, Buying, Selling & Push Alerts",
         "category": "FarmBridge Platform Guide",
         "language": "multilingual",
         "index": 2,
@@ -3335,8 +3335,7 @@
         "tokens": [
           "farmbridge",
           "marketplace",
-          "account",
-          "verification",
+          "registration",
           "buying",
           "selling",
           "push",
@@ -3400,14 +3399,14 @@
     "alternativeQuestions": [
       "How do I buy products and upload proof of payment on FarmBridge?",
       "How do farmers upload product photos, videos, and receive order notifications?",
-      "Why do I need to verify my email on FarmBridge?"
+      "How do I create an account and start buying or selling on FarmBridge?"
     ],
     "sourceOrganization": "FarmBridge Platform Support & Documentation",
     "sourceReference": "FarmBridge Zimbabwe User & Seller Operations Guide",
-    "reviewedAt": "2026-11-01",
+    "reviewedAt": "2026-12-01",
     "reviewedBy": "FarmBridge Agronomy Review",
     "reviewStatus": "verified",
-    "seedVersion": "2026-11-phase1c"
+    "seedVersion": "2026-12-no-signup-verify"
   },
   {
     "id": "seed-shona-agriculture-overview",
@@ -3451,7 +3450,7 @@
     "uploadedBy": "AGRITEX Zimbabwe & FarmBridge Extension (Shona Edition)",
     "isBuiltIn": true,
     "createdAt": "2026-11-17T10:37:53.048Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-shona-agriculture-overview-c0",
@@ -3749,7 +3748,7 @@
     "reviewedAt": "2026-11-01",
     "reviewedBy": "FarmBridge Agronomy Review",
     "reviewStatus": "verified",
-    "seedVersion": "2026-11-phase1c"
+    "seedVersion": "2026-12-no-signup-verify"
   },
   {
     "id": "seed-ndebele-agriculture-overview",
@@ -3795,7 +3794,7 @@
     "uploadedBy": "AGRITEX Zimbabwe & FarmBridge Extension (Ndebele Edition)",
     "isBuiltIn": true,
     "createdAt": "2026-11-17T10:37:53.048Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-ndebele-agriculture-overview-c0",
@@ -4072,7 +4071,7 @@
     "reviewedAt": "2026-11-01",
     "reviewedBy": "FarmBridge Agronomy Review",
     "reviewStatus": "verified",
-    "seedVersion": "2026-11-phase1c"
+    "seedVersion": "2026-12-no-signup-verify"
   },
   {
     "id": "seed-crop-production-planning",
@@ -4116,9 +4115,9 @@
     "uploadedBy": "AGRITEX / Ministry of Lands, Agriculture, Fisheries, Water and Rural Development",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-crop-production-planning-c0",
@@ -4386,9 +4385,9 @@
     "uploadedBy": "Crop Breeding Institute (DR&SS) / AGRITEX",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-wheat-production-c0",
@@ -4725,9 +4724,9 @@
     "uploadedBy": "Cotton Research Institute (Kadoma / DR&SS)",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-cotton-production-c0",
@@ -5050,9 +5049,9 @@
     "uploadedBy": "Horticultural Research Institute (Marondera / DR&SS) & AGRITEX",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-horticulture-overview-c0",
@@ -5338,9 +5337,9 @@
     "uploadedBy": "Horticultural Research Institute / AGRITEX Zimbabwe",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-vegetable-production-c0",
@@ -5685,9 +5684,9 @@
     "uploadedBy": "Horticultural Research Institute (Nyanga & Marondera) / AGRITEX",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-fruit-production-c0",
@@ -6027,9 +6026,9 @@
     "uploadedBy": "Department of Livestock Production & Development (DLPD) / DVS Zimbabwe",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-livestock-overview-c0",
@@ -6356,9 +6355,9 @@
     "uploadedBy": "Matopos Research Institute & DLPD Zimbabwe",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-goat-sheep-production-c0",
@@ -6715,9 +6714,9 @@
     "uploadedBy": "Pig Industry Board (PIB) / DVS Zimbabwe",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-pig-production-c0",
@@ -7063,9 +7062,9 @@
     "uploadedBy": "Chemistry & Soil Research Institute (CSRI / DR&SS) Zimbabwe",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-soil-science-c0",
@@ -7407,9 +7406,9 @@
     "uploadedBy": "Chemistry & Soil Research Institute (DR&SS) / AGRITEX",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-soil-fertility-nutrients-c0",
@@ -7662,9 +7661,9 @@
     "uploadedBy": "Chemistry & Soil Research Institute (DR&SS) Zimbabwe",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-soil-ph-lime-c0",
@@ -7972,9 +7971,9 @@
     "uploadedBy": "AGRITEX & FAO / Foundations for Farming Zimbabwe",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-conservation-agriculture-c0",
@@ -8248,9 +8247,9 @@
     "uploadedBy": "Meteorological Services Department (MSD), ICRISAT & AGRITEX Zimbabwe",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-climate-smart-ag-c0",
@@ -8599,9 +8598,9 @@
     "uploadedBy": "AGRITEX Farm Management & Economics Branch",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-agricultural-economics-c0",
@@ -8894,9 +8893,9 @@
     "uploadedBy": "FarmBridge Agronomy & Zimbabwe Farm Business Extension",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-farm-management-c0",
@@ -9162,9 +9161,9 @@
     "uploadedBy": "AMA (Agricultural Marketing Authority) & FarmBridge Extension",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-agricultural-marketing-c0",
@@ -9446,9 +9445,9 @@
     "uploadedBy": "Institute of Agricultural Engineering (IAE / AGRITEX) Zimbabwe",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-post-harvest-c0",
@@ -9806,9 +9805,9 @@
     "uploadedBy": "Zimbabwe Youth Agricultural Entrepreneurs & FarmBridge Extension",
     "isBuiltIn": true,
     "adminModified": false,
-    "seedVersion": "2026-11-phase1c",
+    "seedVersion": "2026-12-no-signup-verify",
     "createdAt": "2026-11-17T10:53:56.158Z",
-    "updatedAt": "2026-11-17T10:57:54.023Z",
+    "updatedAt": "2026-12-01T19:26:55.817Z",
     "chunks": [
       {
         "id": "seed-agribusiness-entrepreneurship-c0",

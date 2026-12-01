@@ -482,26 +482,6 @@ export async function uploadMediaAsset(
   }
 
   const fbUser = auth.currentUser;
-  if (fbUser && !fbUser.emailVerified) {
-    let isCompanyVerified = false;
-    try {
-      const userSnap = await getDoc(doc(db, 'users', fbUser.uid));
-      const userData = userSnap.data() as any;
-      isCompanyVerified = Boolean(
-        userSnap.exists() && userData?.emailVerified === true && userData?.status === 'active'
-      );
-    } catch {
-      isCompanyVerified = false;
-    }
-    if (!isCompanyVerified) {
-      return {
-        ok: false,
-        errorCode: 'auth/email-not-verified',
-        errorMessage: 'Please verify your email address before uploading photos or videos.'
-      };
-    }
-  }
-
   let storageFailure: { code?: string; message?: string } | null = null;
 
   // 1. Primary path: Direct client-to-Firebase Storage upload (when Firebase token has email_verified == true)
