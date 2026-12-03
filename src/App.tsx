@@ -4,6 +4,8 @@ import { useCart } from './context/CartContext';
 import { mobileService } from './services/mobileService';
 import { LiquidGlassDefs, LiquidGlassModal, LiquidGlassButton } from './components/glass';
 import { Navbar } from './components/Navbar';
+import { DesktopAppSidebar } from './components/DesktopAppSidebar';
+import { DesktopRightRail } from './components/DesktopRightRail';
 import { AnnouncementsBanner } from './components/AnnouncementsBanner';
 import { CookieAccessBanner } from './components/CookieAccessBanner';
 import { Marketplace } from './components/Marketplace';
@@ -69,7 +71,7 @@ export function App() {
     accountDeletionNotice,
     clearAccountDeletionNotice
   } = useAuth();
-  const { openCart, isCheckoutOpen, closeCheckout } = useCart();
+  const { openCart, openCheckout, isCheckoutOpen, closeCheckout } = useCart();
 
   // Navigation State with persistence across refreshes (demo isolated to sessionStorage)
   const [currentView, setCurrentView] = useState<string>(() => {
@@ -127,6 +129,7 @@ export function App() {
   const [pendingScrollSection, setPendingScrollSection] = useState<string | null>(null);
   const [infoModal, setInfoModal] = useState<'support' | 'privacy' | 'terms' | null>(null);
   const [livePushToast, setLivePushToast] = useState<AppNotification | null>(null);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(false);
 
   const wasSignedInRef = useRef<boolean>(false);
 
@@ -603,7 +606,7 @@ export function App() {
       isAndroidView={isAndroidView}
       setIsAndroidView={setIsAndroidView}
     >
-      <div className="min-h-screen bg-[#F8FAF7] text-[#0B261C] flex flex-col selection:bg-[#A8E635] selection:text-[#062B1F] pb-[calc(4.25rem+env(safe-area-inset-bottom,0px))] md:pb-0 relative overflow-x-clip">
+      <div className="min-h-screen bg-[#F1F3F6] dark:bg-[#101114] text-[#16181D] dark:text-[#F5F5F7] flex flex-col selection:bg-[#B7E36D] selection:text-[#16181D] pb-[calc(5.4rem+env(safe-area-inset-bottom,0px))] md:pb-0 relative overflow-x-clip transition-colors">
         <LiquidGlassDefs />
 
         {/* Browser Cookie & Storage Access Authorization Banner */}
@@ -640,47 +643,70 @@ export function App() {
           onScrollToSection={handleScrollToSection}
         />
 
-        {/* Main Application Canvas */}
-        <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-7 pb-8 sm:pb-14">
-          {accountDeletionNotice && (
-            <div
-              role="status"
-              className="mb-6 p-4 rounded-2xl lg-glass-mint border border-[#145A38]/20 text-[#062B1F] flex items-start justify-between gap-3"
-            >
-              <div className="flex items-start gap-3 text-xs sm:text-sm font-semibold">
-                <CheckCircle2 className="w-5 h-5 text-[#145A38] shrink-0 mt-0.5" />
-                <span>{accountDeletionNotice}</span>
-              </div>
-              <button
-                type="button"
-                onClick={clearAccountDeletionNotice}
-                className="p-1.5 rounded-xl hover:bg-[#145A38]/10 text-[#145A38] transition-colors shrink-0 cursor-pointer"
-                aria-label="Dismiss account deletion confirmation"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+        {/* Desktop 3-Column Liquid Glass Workspace Container */}
+        <div className="flex-1 w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-8 sm:pb-12 flex items-start gap-5 xl:gap-6">
+          {currentView !== 'farmer_dashboard' && currentView !== 'admin' && (
+            <DesktopAppSidebar
+              currentView={currentView}
+              collapsed={sidebarCollapsed}
+              onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+              onNavigate={handleNavigate}
+              onScrollToSection={handleScrollToSection}
+              onOpenCart={openCart}
+              onOpenNotifications={() => setIsNotificationsOpen(true)}
+              onOpenSettings={() => setIsUserSettingsOpen(true)}
+              onOpenAuth={(mode) => {
+                setAuthMode(mode || 'login');
+                setIsAuthOpen(true);
+              }}
+              onOpenAddProduct={() => {
+                setEditingProduct(null);
+                setIsAddProductOpen(true);
+              }}
+            />
           )}
 
-          {suspensionNotice && (
-            <div
-              role="alert"
-              className="mb-6 p-4 rounded-2xl bg-rose-50/90 backdrop-blur-md border border-rose-200 text-rose-900 flex items-start justify-between gap-3 shadow-sm"
-            >
-              <div className="flex items-start gap-3 text-xs sm:text-sm font-semibold">
-                <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
-                <span>{suspensionNotice}</span>
-              </div>
-              <button
-                type="button"
-                onClick={clearSuspensionNotice}
-                className="p-1.5 rounded-xl hover:bg-rose-100 text-rose-700 transition-colors shrink-0 cursor-pointer"
-                aria-label="Dismiss suspension notice"
+          {/* Center Main Application Canvas */}
+          <main className="flex-1 min-w-0 w-full">
+            {accountDeletionNotice && (
+              <div
+                role="status"
+                className="mb-5 p-4 rounded-2xl fb-glass border border-[#B7E36D]/45 text-[#16181D] dark:text-[#F5F5F7] flex items-start justify-between gap-3"
               >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          )}
+                <div className="flex items-start gap-3 text-xs sm:text-sm font-medium">
+                  <CheckCircle2 className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D] shrink-0 mt-0.5" />
+                  <span>{accountDeletionNotice}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={clearAccountDeletionNotice}
+                  className="p-1.5 rounded-xl hover:bg-slate-900/6 dark:hover:bg-white/10 text-[#525B66] dark:text-[#A1A1AA] transition-colors shrink-0 cursor-pointer"
+                  aria-label="Dismiss account deletion confirmation"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+
+            {suspensionNotice && (
+              <div
+                role="alert"
+                className="mb-5 p-4 rounded-2xl bg-rose-500/10 backdrop-blur-md border border-rose-500/30 text-rose-700 dark:text-rose-200 flex items-start justify-between gap-3 shadow-sm"
+              >
+                <div className="flex items-start gap-3 text-xs sm:text-sm font-medium">
+                  <AlertTriangle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
+                  <span>{suspensionNotice}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={clearSuspensionNotice}
+                  className="p-1.5 rounded-xl hover:bg-rose-500/15 text-rose-500 transition-colors shrink-0 cursor-pointer"
+                  aria-label="Dismiss suspension notice"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            )}
 
           {currentView === 'marketplace' && (
             <Marketplace
@@ -779,46 +805,52 @@ export function App() {
               onRequestQuote={handleRequestQuoteFromPost}
             />
           )}
-        </main>
+          </main>
 
-        {/* Liquid Glass Deep Forest Global Footer */}
-        <footer className="relative bg-linear-to-b from-[#0B3D2B] to-[#062B1F] border-t border-white/15 text-[#DFF4E4]/75 text-xs py-7 sm:py-12 mt-auto overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 right-10 w-80 h-80 rounded-full bg-[#A8E635]/10 blur-3xl"
-          />
-          <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-10 relative z-10">
+          {/* Right Contextual Rail (Cart, Order Tracking, Agricultural News, Hot Deals) */}
+          {(currentView === 'marketplace' || currentView === 'buyer_dashboard') && (
+            <DesktopRightRail
+              onNavigate={handleNavigate}
+              onOpenCart={openCart}
+              onOpenCheckout={openCheckout}
+              onSelectProduct={setSelectedProduct}
+              onScrollToSection={handleScrollToSection}
+            />
+          )}
+        </div>
+
+        {/* Clean Obsidian & Frosted Liquid Glass Footer */}
+        <footer className="border-t border-slate-900/8 dark:border-white/10 bg-[#F5F6F8]/85 dark:bg-[#14161A]/90 backdrop-blur-xl text-[#525B66] dark:text-[#A1A1AA] text-xs py-7 sm:py-10 mt-auto">
+          <div className="max-w-[1600px] mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
-              {/* Brand & Description */}
               <div className="space-y-2.5 sm:space-y-3 col-span-2 lg:col-span-1">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 flex items-center justify-center shrink-0">
                     <img
                       src="/assets/farmbridge-logo-white.png"
                       alt="FarmBridge logo"
-                      className="w-full h-full object-contain drop-shadow-sm"
+                      className="w-full h-full object-contain fb-brand-mark"
                     />
                   </div>
-                  <span className="font-extrabold text-white text-base tracking-tight">
-                    FarmBridge<span className="text-[#A8E635]">.</span>
+                  <span className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-base tracking-tight">
+                    FarmBridge<span className="text-[#38765A] dark:text-[#B7E36D]">.</span>
                   </span>
                 </div>
-                <p className="text-[#DFF4E4]/70 text-xs leading-relaxed max-w-xs">
+                <p className="text-[#68717C] dark:text-[#8B929C] text-xs leading-relaxed max-w-xs">
                   Connecting buyers directly with local farmers and fodder suppliers for fresh harvest produce, transparent sourcing, and reliable farm-gate delivery.
                 </p>
               </div>
 
-              {/* Marketplace Links */}
               <div className="space-y-3">
-                <h5 className="font-bold text-white text-xs uppercase tracking-wider">
+                <h5 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs uppercase tracking-wider">
                   Marketplace
                 </h5>
-                <ul className="space-y-2 text-[#DFF4E4]/75">
+                <ul className="space-y-2">
                   <li>
                     <button
                       type="button"
                       onClick={() => handleScrollToSection('fresh-from-farmers')}
-                      className="hover:text-[#A8E635] transition-colors cursor-pointer"
+                      className="hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors cursor-pointer"
                     >
                       Browse Produce
                     </button>
@@ -827,7 +859,7 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => handleScrollToSection('featured-farmers-section')}
-                      className="hover:text-[#A8E635] transition-colors cursor-pointer"
+                      className="hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors cursor-pointer"
                     >
                       Meet Our Farmers
                     </button>
@@ -836,7 +868,7 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => (user ? handleNavigate('orders') : setIsAuthOpen(true))}
-                      className="hover:text-[#A8E635] transition-colors cursor-pointer"
+                      className="hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors cursor-pointer"
                     >
                       Order Tracking
                     </button>
@@ -849,7 +881,7 @@ export function App() {
                         else if (isSellerRole(user?.role)) handleNavigate('farmer_dashboard');
                         else setIsAuthOpen(true);
                       }}
-                      className="hover:text-[#A8E635] transition-colors cursor-pointer"
+                      className="hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors cursor-pointer"
                     >
                       Account Dashboard
                     </button>
@@ -857,17 +889,16 @@ export function App() {
                 </ul>
               </div>
 
-              {/* Community Links */}
               <div className="space-y-3">
-                <h5 className="font-bold text-white text-xs uppercase tracking-wider">
+                <h5 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs uppercase tracking-wider">
                   Community
                 </h5>
-                <ul className="space-y-2 text-[#DFF4E4]/75">
+                <ul className="space-y-2">
                   <li>
                     <button
                       type="button"
                       onClick={() => handleScrollToSection('farmbridge-community-section')}
-                      className="hover:text-[#A8E635] transition-colors cursor-pointer"
+                      className="hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors cursor-pointer"
                     >
                       FarmBridge Community
                     </button>
@@ -876,7 +907,7 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => handleScrollToSection('buyer-requests-section')}
-                      className="hover:text-[#A8E635] transition-colors cursor-pointer"
+                      className="hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors cursor-pointer"
                     >
                       Buyer Requests
                     </button>
@@ -885,9 +916,9 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => setInfoModal('support')}
-                      className="hover:text-[#A8E635] transition-colors cursor-pointer"
+                      className="hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors cursor-pointer"
                     >
-                      Help & Support
+                      Help &amp; Support
                     </button>
                   </li>
                   <li>
@@ -895,7 +926,7 @@ export function App() {
                       id="footer-install-application-btn"
                       type="button"
                       onClick={() => setIsInstallModalOpen(true)}
-                      className="hover:text-[#A8E635] transition-colors cursor-pointer"
+                      className="hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors cursor-pointer"
                     >
                       Install Application
                     </button>
@@ -903,32 +934,31 @@ export function App() {
                 </ul>
               </div>
 
-              {/* Contact & Legal */}
               <div className="space-y-2.5 sm:space-y-3 col-span-2 sm:col-span-1">
-                <h5 className="font-bold text-white text-xs uppercase tracking-wider">
-                  Contact & Legal
+                <h5 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs uppercase tracking-wider">
+                  Contact &amp; Legal
                 </h5>
-                <div className="space-y-2 text-[#DFF4E4]/75">
+                <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-[#A8E635] shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                     <a
                       href="tel:+263716930165"
-                      className="hover:text-[#A8E635] transition-colors"
+                      className="hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors"
                     >
                       +263 716 930 165
                     </a>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Mail className="w-3.5 h-3.5 text-[#A8E635] shrink-0" />
+                    <Mail className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                     <a
                       href="mailto:farmbridge2026@gmail.com"
-                      className="hover:text-[#A8E635] transition-colors break-all"
+                      className="hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors break-all"
                     >
                       farmbridge2026@gmail.com
                     </a>
                   </div>
                   <div className="flex items-center gap-2">
-                    <MapPin className="w-3.5 h-3.5 text-[#A8E635] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                     <span>Bulawayo, Zimbabwe</span>
                   </div>
                 </div>
@@ -936,23 +966,23 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => setInfoModal('privacy')}
-                    className="hover:text-[#A8E635] underline-offset-2 hover:underline cursor-pointer"
+                    className="hover:text-[#38765A] dark:hover:text-[#B7E36D] underline-offset-2 hover:underline cursor-pointer"
                   >
                     Privacy Policy
                   </button>
-                  <span className="text-white/25">·</span>
+                  <span className="opacity-30">·</span>
                   <button
                     type="button"
                     onClick={() => setInfoModal('terms')}
-                    className="hover:text-[#A8E635] underline-offset-2 hover:underline cursor-pointer"
+                    className="hover:text-[#38765A] dark:hover:text-[#B7E36D] underline-offset-2 hover:underline cursor-pointer"
                   >
-                    Terms & Conditions
+                    Terms &amp; Conditions
                   </button>
                 </div>
               </div>
             </div>
 
-            <div className="border-t border-white/12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#DFF4E4]/60 text-[11px]">
+            <div className="border-t border-slate-900/8 dark:border-white/10 pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#68717C] dark:text-[#8B929C] text-[11px]">
               <div>© {new Date().getFullYear()} FarmBridge Agricultural Marketplace. All rights reserved.</div>
               <div className="flex items-center gap-4">
                 <span>{isDemoMode ? 'Interactive Demo Sandbox' : 'Direct Farm Trade'}</span>
@@ -963,7 +993,7 @@ export function App() {
                       id="footer-bottom-admin-access-link"
                       type="button"
                       onClick={() => setIsAdminAccessOpen(true)}
-                      className="text-[#DFF4E4]/80 hover:text-[#A8E635] transition-colors inline-flex items-center gap-1.5 font-semibold cursor-pointer"
+                      className="text-[#525B66] dark:text-[#A1A1AA] hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors inline-flex items-center gap-1.5 font-semibold cursor-pointer"
                     >
                       <Lock className="w-3 h-3" />
                       <span>Admin Access</span>
@@ -1140,32 +1170,32 @@ export function App() {
             <img
               src="/assets/farmbridge-logo-white.png"
               alt="FarmBridge logo"
-              className="w-6 h-6 object-contain"
+              className="w-6 h-6 object-contain fb-brand-mark"
             />
           }
           maxWidthClass="max-w-lg"
         >
           <div className="p-6 space-y-4">
             {infoModal === 'support' && (
-              <div className="space-y-3 text-xs text-[#0B261C]/80 leading-relaxed">
+              <div className="space-y-3 text-xs text-[#525B66] dark:text-[#A1A1AA] leading-relaxed">
                 <p>
                   Need help with an order, Proof of Payment verification, or connecting with a local producer? Reach our marketplace support desk directly:
                 </p>
-                <div className="p-4 rounded-2xl lg-glass-mint border border-[#145A38]/15 space-y-2.5">
-                  <div className="flex items-center gap-2 font-semibold text-[#062B1F]">
-                    <Phone className="w-4 h-4 text-[#145A38] shrink-0" />
+                <div className="p-4 rounded-2xl fb-glass-subtle space-y-2.5">
+                  <div className="flex items-center gap-2 font-semibold text-[#16181D] dark:text-[#F5F5F7]">
+                    <Phone className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                     <a href="tel:+263716930165" className="hover:underline">
                       +263 716 930 165 (Mon–Sat, 08:00–17:00)
                     </a>
                   </div>
-                  <div className="flex items-center gap-2 font-semibold text-[#062B1F]">
-                    <Mail className="w-4 h-4 text-[#145A38] shrink-0" />
+                  <div className="flex items-center gap-2 font-semibold text-[#16181D] dark:text-[#F5F5F7]">
+                    <Mail className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                     <a href="mailto:farmbridge2026@gmail.com" className="hover:underline break-all">
                       farmbridge2026@gmail.com
                     </a>
                   </div>
-                  <div className="flex items-center gap-2 font-semibold text-[#062B1F]">
-                    <MapPin className="w-4 h-4 text-[#145A38] shrink-0" />
+                  <div className="flex items-center gap-2 font-semibold text-[#16181D] dark:text-[#F5F5F7]">
+                    <MapPin className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                     <span>Bulawayo, Zimbabwe</span>
                   </div>
                 </div>
@@ -1173,7 +1203,7 @@ export function App() {
             )}
 
             {infoModal === 'privacy' && (
-              <div className="space-y-3 text-xs text-[#0B261C]/80 leading-relaxed">
+              <div className="space-y-3 text-xs text-[#525B66] dark:text-[#A1A1AA] leading-relaxed">
                 <p>
                   FarmBridge collects only the contact, delivery, and farm profile details required to fulfill agricultural orders and enable 1-on-1 messaging between buyers and sellers.
                 </p>
@@ -1184,7 +1214,7 @@ export function App() {
             )}
 
             {infoModal === 'terms' && (
-              <div className="space-y-3 text-xs text-[#0B261C]/80 leading-relaxed">
+              <div className="space-y-3 text-xs text-[#525B66] dark:text-[#A1A1AA] leading-relaxed">
                 <p>
                   Producers on FarmBridge agree to list accurate harvest availability, pricing, and regional pickup or delivery terms. Buyers agree to submit authentic Proof of Payment for electronic orders or settle Cash on Delivery upon receipt.
                 </p>
@@ -1195,7 +1225,7 @@ export function App() {
             )}
 
             <div className="pt-2 flex justify-end">
-              <LiquidGlassButton type="button" variant="emerald" size="sm" onClick={() => setInfoModal(null)}>
+              <LiquidGlassButton type="button" variant="lime" size="sm" onClick={() => setInfoModal(null)}>
                 Close
               </LiquidGlassButton>
             </div>
@@ -1206,10 +1236,10 @@ export function App() {
         {livePushToast && (
           <div
             role="status"
-            className="fixed top-15 sm:top-20 right-3 left-3 sm:left-auto sm:right-6 sm:max-w-sm z-50 lg-glass-dark text-white rounded-2xl p-3 sm:p-3.5 shadow-2xl border border-[#A8E635]/45 flex items-start gap-2.5 sm:gap-3 animate-in fade-in slide-in-from-top-3 duration-200"
+            className="fixed top-15 sm:top-20 right-3 left-3 sm:left-auto sm:right-6 sm:max-w-sm z-50 fb-glass-elevated rounded-2xl p-3 sm:p-3.5 border border-[#B7E36D]/45 flex items-start gap-2.5 sm:gap-3 animate-in fade-in slide-in-from-top-3 duration-200"
           >
-            <div className="w-9 h-9 rounded-xl bg-[#A8E635]/20 border border-[#A8E635]/40 flex items-center justify-center shrink-0">
-              <BellRing className="w-4 h-4 text-[#A8E635]" />
+            <div className="w-9 h-9 rounded-xl bg-[#B7E36D]/20 border border-[#B7E36D]/40 flex items-center justify-center shrink-0">
+              <BellRing className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
             </div>
             <button
               type="button"
@@ -1219,8 +1249,8 @@ export function App() {
               }}
               className="flex-1 text-left min-w-0"
             >
-              <p className="text-xs font-extrabold text-white truncate">{livePushToast.title}</p>
-              <p className="text-[11px] text-white/80 line-clamp-2 mt-0.5 leading-snug">
+              <p className="text-xs font-bold text-[#16181D] dark:text-[#F5F5F7] truncate">{livePushToast.title}</p>
+              <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] line-clamp-2 mt-0.5 leading-snug">
                 {livePushToast.message}
               </p>
             </button>
@@ -1228,7 +1258,7 @@ export function App() {
               type="button"
               onClick={() => setLivePushToast(null)}
               aria-label="Dismiss notification alert"
-              className="p-1 rounded-lg text-white/60 hover:text-white hover:bg-white/10 shrink-0"
+              className="p-1 rounded-lg text-[#68717C] hover:text-[#16181D] dark:hover:text-white hover:bg-slate-900/6 dark:hover:bg-white/10 shrink-0"
             >
               <X className="w-3.5 h-3.5" />
             </button>

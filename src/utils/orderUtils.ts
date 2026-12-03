@@ -209,37 +209,37 @@ export function getOrderStatusMeta(
       return {
         canonical,
         label: 'Received',
-        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200'
+        badgeClass: 'bg-sky-50 dark:bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-400/25'
       };
     case 'packaged':
       return {
         canonical,
         label: 'Packaged',
-        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200'
+        badgeClass: 'bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-400/25'
       };
     case 'delivering':
       return {
         canonical,
         label: 'Delivering',
-        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200'
+        badgeClass: 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-400/25'
       };
     case 'ready_for_pickup':
       return {
         canonical,
         label: 'Ready for Pickup',
-        badgeClass: 'bg-teal-50 text-teal-700 border-teal-200'
+        badgeClass: 'bg-teal-50 dark:bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-400/25'
       };
     case 'done':
       return {
         canonical,
         label: 'Done',
-        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+        badgeClass: 'bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D] border-[#38765A]/25 dark:border-[#B7E36D]/35'
       };
     case 'cancelled':
       return {
         canonical,
         label: status === 'rejected' ? 'Declined' : 'Cancelled',
-        badgeClass: 'bg-red-50 text-red-700 border-red-200'
+        badgeClass: 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-400/25'
       };
   }
 }
@@ -274,28 +274,28 @@ export function getPaymentStatusMeta(
         normalized,
         label: 'Paid',
         description: 'Payment confirmed by farmer',
-        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+        badgeClass: 'bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D] border-[#38765A]/25 dark:border-[#B7E36D]/35'
       };
     case 'pending_verification':
       return {
         normalized,
         label: 'Pending Verification',
         description: 'Proof of payment uploaded — awaiting farmer verification',
-        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200'
+        badgeClass: 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-400/25'
       };
     case 'rejected':
       return {
         normalized,
         label: 'Rejected',
         description: 'Payment proof declined — please upload a valid POP',
-        badgeClass: 'bg-red-50 text-red-700 border-red-200'
+        badgeClass: 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-400/25'
       };
     default:
       return {
         normalized: 'awaiting_payment',
         label: 'Awaiting Payment',
         description: method === 'cash_on_delivery' ? 'Pending until delivery / collection' : 'Awaiting electronic transfer & POP upload',
-        badgeClass: 'bg-slate-100 text-slate-700 border-slate-200'
+        badgeClass: 'bg-slate-100 dark:bg-white/10 text-[#525B66] dark:text-[#A1A1AA] border-slate-200 dark:border-white/15'
       };
   }
 }

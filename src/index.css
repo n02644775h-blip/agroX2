@@ -1,19 +1,190 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   FarmBridge Liquid Glass Design Tokens
+   - Frosted Glass (Light Mode)  : :root
+   - Obsidian Glass (Dark Mode)  : .dark
+   3-Level Glass Material Hierarchy:
+   - Level 1 (.fb-glass-subtle)   : Background Glass
+   - Level 2 (.fb-glass)          : Interactive Glass
+   - Level 3 (.fb-glass-elevated,
+              .fb-glass-nav,
+              .fb-sidebar,
+              .fb-floating-capsule): Floating Glass
+   ========================================================= */
 
 :root {
-  --lg-forest: #062B1F;
-  --lg-emerald: #145A38;
-  --lg-rich: #0B3D2B;
-  --lg-lime: #A8E635;
-  --lg-mint: #DFF4E4;
-  --lg-cream: #F8FAF7;
-  --lg-gold: #F4D35E;
-  --lg-ink: #0B261C;
+  --fb-bg: #EBF0F7;
+  --fb-bg-secondary: #F3F6FB;
+  --fb-surface: rgba(255, 255, 255, 0.72);
+  --fb-surface-2: rgba(235, 241, 249, 0.65);
+
+  /* Level 1: Near-Transparent Crystal Background Glass */
+  --fb-l1-bg: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.12) 48%,
+    rgba(232, 242, 255, 0.24) 100%
+  );
+  --fb-l1-border: rgba(255, 255, 255, 0.72);
+  --fb-l1-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 1px 0 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06),
+    0 6px 20px -8px rgba(15, 23, 42, 0.10);
+
+  /* Level 2: Shiny Translucent Interactive Liquid Glass */
+  --fb-glass-bg: linear-gradient(
+    142deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.16) 44%,
+    rgba(232, 243, 255, 0.30) 100%
+  );
+  --fb-glass-border: rgba(255, 255, 255, 0.88);
+  --fb-glass-outer-ring: rgba(15, 23, 42, 0.07);
+
+  /* Level 3: Floating Glossy Liquid Glass (Nav, Sidebars, Modals, Capsules) */
+  --fb-glass-elevated: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.60) 0%,
+    rgba(255, 255, 255, 0.28) 48%,
+    rgba(236, 244, 255, 0.44) 100%
+  );
+  --fb-glass-nav: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.54) 0%,
+    rgba(244, 248, 255, 0.34) 100%
+  );
+  --fb-glass-capsule: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.26) 46%,
+    rgba(232, 242, 255, 0.46) 100%
+  );
+
+  /* Legacy alias token kept for compatibility */
+  --fb-glass-subtle: rgba(255, 255, 255, 0.24);
+  --fb-border: rgba(15, 23, 42, 0.10);
+  --fb-text: #0D1117;
+  --fb-text-secondary: #2B3440;
+  --fb-text-muted: #475569;
+  --fb-accent: #B7E36D;
+  --fb-accent-hover: #C2EB7B;
+  --fb-accent-ink: #0D1117;
+  --fb-accent-text: #275E44;
+  --fb-accent-tint: rgba(183, 227, 109, 0.28);
+
+  /* Specular crystal highlights & floating optical shadows */
+  --fb-inset-specular:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.72),
+    inset 0 0 22px rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+  --fb-inset-specular-l3:
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.80),
+    inset 0 0 26px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.09);
+  --fb-shadow:
+    0 14px 34px -14px rgba(15, 23, 42, 0.16),
+    0 4px 12px -4px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+  --fb-shadow-elevated:
+    0 24px 54px -16px rgba(15, 23, 42, 0.22),
+    0 8px 20px -6px rgba(15, 23, 42, 0.10),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  --fb-scrollbar-track: #E5EBF3;
+  --fb-scrollbar-thumb: rgba(43, 52, 64, 0.28);
+  --fb-scrollbar-thumb-hover: rgba(43, 52, 64, 0.50);
+}
+
+.dark {
+  --fb-bg: #0E1013;
+  --fb-bg-secondary: #171A1F;
+  --fb-surface: #22262C;
+  --fb-surface-2: #1B1E24;
+
+  /* Level 1: Background Obsidian Glass */
+  --fb-l1-bg: linear-gradient(
+    148deg,
+    rgba(40, 45, 54, 0.48) 0%,
+    rgba(20, 23, 28, 0.32) 55%,
+    rgba(30, 34, 42, 0.42) 100%
+  );
+  --fb-l1-border: rgba(255, 255, 255, 0.14);
+  --fb-l1-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.40);
+
+  /* Level 2: Shiny Interactive Obsidian Glass */
+  --fb-glass-bg: linear-gradient(
+    142deg,
+    rgba(56, 62, 74, 0.58) 0%,
+    rgba(26, 29, 36, 0.42) 50%,
+    rgba(34, 38, 46, 0.56) 100%
+  );
+  --fb-glass-border: rgba(255, 255, 255, 0.20);
+  --fb-glass-outer-ring: rgba(255, 255, 255, 0.05);
+
+  /* Level 3: Floating Glossy Obsidian Glass */
+  --fb-glass-elevated: linear-gradient(
+    148deg,
+    rgba(58, 64, 76, 0.70) 0%,
+    rgba(26, 29, 35, 0.58) 54%,
+    rgba(32, 36, 44, 0.68) 100%
+  );
+  --fb-glass-nav: linear-gradient(
+    180deg,
+    rgba(36, 40, 48, 0.66) 0%,
+    rgba(18, 20, 25, 0.56) 100%
+  );
+  --fb-glass-capsule: linear-gradient(
+    160deg,
+    rgba(60, 66, 78, 0.72) 0%,
+    rgba(26, 29, 35, 0.58) 52%,
+    rgba(32, 36, 44, 0.68) 100%
+  );
+
+  --fb-glass-subtle: rgba(24, 27, 32, 0.52);
+  --fb-border: rgba(255, 255, 255, 0.13);
+  --fb-text: #F5F7FA;
+  --fb-text-secondary: #B4BAC4;
+  --fb-text-muted: #9098A4;
+  --fb-accent: #B7E36D;
+  --fb-accent-hover: #C5EC82;
+  --fb-accent-ink: #0E1013;
+  --fb-accent-text: #B7E36D;
+  --fb-accent-tint: rgba(183, 227, 109, 0.18);
+
+  /* Silver crystal rim & glossy top reflections for obsidian glass */
+  --fb-inset-specular:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 1px 0 0 rgba(255, 255, 255, 0.10),
+    inset 0 0 20px rgba(255, 255, 255, 0.045),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.52);
+  --fb-inset-specular-l3:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
+    inset 1px 0 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 24px rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.58);
+  --fb-shadow:
+    0 16px 38px -14px rgba(0, 0, 0, 0.62),
+    0 4px 14px -3px rgba(0, 0, 0, 0.36),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  --fb-shadow-elevated:
+    0 28px 64px -18px rgba(0, 0, 0, 0.80),
+    0 8px 20px -4px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
+  --fb-scrollbar-track: #16181C;
+  --fb-scrollbar-thumb: rgba(255, 255, 255, 0.20);
+  --fb-scrollbar-thumb-hover: rgba(183, 227, 109, 0.55);
 }
 
 @layer base {
   html {
-    font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
     touch-action: manipulation;
@@ -22,204 +193,462 @@
   }
 
   body {
-    background-color: #F8FAF7;
-    color: #0B261C;
-    font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--fb-bg);
+    color: var(--fb-text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     overflow-x: clip;
     max-width: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, .font-display {
-    font-family: 'Manrope', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Smooth theme transition without layout flash */
+html.fb-theme-transitioning body,
+html.fb-theme-transitioning .fb-glass,
+html.fb-theme-transitioning .fb-glass-elevated,
+html.fb-theme-transitioning .fb-glass-subtle,
+html.fb-theme-transitioning .fb-glass-nav,
+html.fb-theme-transitioning .fb-sidebar,
+html.fb-theme-transitioning .fb-floating-capsule,
+html.fb-theme-transitioning .fb-surface {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 240ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================
+   3-Level Shiny Liquid Glass Surface System
+   ========================================================= */
+
+.fb-surface {
+  background-color: var(--fb-surface);
+  color: var(--fb-text);
+  border: 1px solid var(--fb-border);
+  box-shadow: var(--fb-shadow);
+}
+
+/* Level 1: Near-Transparent Crystal Glass */
+.fb-glass-subtle,
+.fb-glass-l1 {
+  background: var(--fb-l1-bg);
+  color: var(--fb-text);
+  backdrop-filter: blur(16px) saturate(195%) brightness(1.03);
+  -webkit-backdrop-filter: blur(16px) saturate(195%) brightness(1.03);
+  border: 1px solid var(--fb-l1-border);
+  box-shadow: var(--fb-l1-shadow);
+}
+
+.dark .fb-glass-subtle,
+.dark .fb-glass-l1 {
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+}
+
+/* Level 2: Shiny Interactive Liquid Glass */
+.fb-glass,
+.fb-glass-l2 {
+  background: var(--fb-glass-bg);
+  color: var(--fb-text);
+  backdrop-filter: blur(22px) saturate(210%) brightness(1.04) contrast(102%);
+  -webkit-backdrop-filter: blur(22px) saturate(210%) brightness(1.04) contrast(102%);
+  border: 1px solid var(--fb-glass-border);
+  box-shadow: var(--fb-shadow), var(--fb-inset-specular);
+}
+
+.dark .fb-glass,
+.dark .fb-glass-l2 {
+  backdrop-filter: blur(22px) saturate(185%) contrast(104%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) contrast(104%);
+}
+
+/* Level 3: Floating Glossy Liquid Glass */
+.fb-glass-elevated,
+.fb-glass-l3 {
+  background: var(--fb-glass-elevated);
+  color: var(--fb-text);
+  backdrop-filter: blur(26px) saturate(215%) brightness(1.04) contrast(103%);
+  -webkit-backdrop-filter: blur(26px) saturate(215%) brightness(1.04) contrast(103%);
+  border: 1px solid var(--fb-glass-border);
+  box-shadow: var(--fb-shadow-elevated), var(--fb-inset-specular-l3);
+}
+
+.dark .fb-glass-elevated,
+.dark .fb-glass-l3 {
+  backdrop-filter: blur(26px) saturate(190%) contrast(104%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%) contrast(104%);
+}
+
+.fb-glass-nav {
+  background: var(--fb-glass-nav);
+  color: var(--fb-text);
+  backdrop-filter: blur(24px) saturate(210%) brightness(1.03);
+  -webkit-backdrop-filter: blur(24px) saturate(210%) brightness(1.03);
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06),
+    0 10px 28px -16px rgba(15, 23, 42, 0.16);
+}
+
+.dark .fb-glass-nav {
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border-color: var(--fb-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 12px 30px -16px rgba(0, 0, 0, 0.68);
+}
+
+.fb-sidebar {
+  background: var(--fb-glass-elevated);
+  color: var(--fb-text);
+  backdrop-filter: blur(24px) saturate(210%) brightness(1.04);
+  -webkit-backdrop-filter: blur(24px) saturate(210%) brightness(1.04);
+  border: 1px solid var(--fb-glass-border);
+  box-shadow: var(--fb-shadow-elevated), var(--fb-inset-specular-l3);
+}
+
+.dark .fb-sidebar {
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+}
+
+/* iOS 26 Floating Liquid Glass Capsule (Mobile Nav & Segmented Bars) */
+.fb-floating-capsule {
+  background: var(--fb-glass-capsule);
+  color: var(--fb-text);
+  backdrop-filter: blur(26px) saturate(215%) brightness(1.04) contrast(103%);
+  -webkit-backdrop-filter: blur(26px) saturate(215%) brightness(1.04) contrast(103%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 20px 44px -12px rgba(15, 23, 42, 0.24),
+    0 4px 12px -2px rgba(15, 23, 42, 0.10),
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 0 0 20px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+}
+
+.dark .fb-floating-capsule {
+  backdrop-filter: blur(26px) saturate(195%) contrast(104%);
+  -webkit-backdrop-filter: blur(26px) saturate(195%) contrast(104%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 22px 48px -12px rgba(0, 0, 0, 0.80),
+    0 4px 14px -2px rgba(0, 0, 0, 0.45),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+    inset 0 0 18px rgba(255, 255, 255, 0.06),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .fb-glass,
+  .fb-glass-l2,
+  .fb-glass-elevated,
+  .fb-glass-l3,
+  .fb-glass-subtle,
+  .fb-glass-l1,
+  .fb-glass-nav,
+  .fb-sidebar,
+  .fb-floating-capsule {
+    background: var(--fb-surface);
   }
 }
 
 /* =========================================================
-   FarmBridge Animated Liquid Glass Design Tokens & Surfaces
+   Shiny Interactive Liquid Glass Buttons & Inputs
    ========================================================= */
 
-.lg-glass-light {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.84) 0%,
-    rgba(248, 250, 247, 0.68) 55%,
-    rgba(223, 244, 228, 0.56) 100%
-  );
-  backdrop-filter: blur(22px) saturate(165%);
-  -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow:
-    0 20px 45px -20px rgba(6, 43, 31, 0.16),
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    inset 0 -1px 0 rgba(20, 90, 56, 0.08);
-}
-
-.lg-glass-mint {
-  background: linear-gradient(
-    145deg,
-    rgba(248, 250, 247, 0.88) 0%,
-    rgba(223, 244, 228, 0.76) 100%
-  );
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+.fb-btn-accent {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(175deg, rgba(226, 250, 174, 0.98) 0%, #B7E36D 50%, rgba(156, 208, 72, 0.98) 100%);
+  color: var(--fb-accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.78);
   box-shadow:
-    0 16px 38px -16px rgba(6, 43, 31, 0.14),
-    inset 0 1px 1px rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(20, 90, 56, 0.10);
+    0 12px 26px -10px rgba(132, 184, 52, 0.56),
+    0 3px 8px -2px rgba(15, 23, 42, 0.10),
+    inset 0 2px 0 rgba(255, 255, 255, 0.90),
+    inset 0 -1px 0 rgba(56, 118, 90, 0.26);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease, box-shadow 180ms ease;
 }
 
-.lg-glass-dark {
+.fb-btn-accent::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
-    145deg,
-    rgba(11, 61, 43, 0.72) 0%,
-    rgba(6, 43, 31, 0.86) 100%
+    118deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.14) 36%,
+    rgba(255, 255, 255, 0) 56%
   );
-  backdrop-filter: blur(24px) saturate(175%);
-  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  opacity: 0.85;
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 300ms ease;
+}
+
+.fb-btn-accent:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow:
+    0 16px 30px -10px rgba(132, 184, 52, 0.64),
+    0 4px 10px -2px rgba(15, 23, 42, 0.12),
+    inset 0 2px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(56, 118, 90, 0.28);
+}
+
+.fb-btn-accent:hover:not(:disabled)::after {
+  opacity: 1;
+}
+
+.fb-btn-accent:active:not(:disabled) {
+  transform: scale(0.975);
+  box-shadow:
+    0 4px 12px -6px rgba(132, 184, 52, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.fb-btn-glass {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    158deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.22) 52%,
+    rgba(232, 242, 255, 0.36) 100%
+  );
+  color: var(--fb-text);
+  backdrop-filter: blur(16px) saturate(195%);
+  -webkit-backdrop-filter: blur(16px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 6px 16px -6px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 0 12px rgba(255, 255, 255, 0.26);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, box-shadow 180ms ease;
+}
+
+.dark .fb-btn-glass {
+  background: linear-gradient(
+    158deg,
+    rgba(62, 68, 80, 0.62) 0%,
+    rgba(28, 31, 38, 0.48) 54%,
+    rgba(36, 40, 48, 0.58) 100%
+  );
   border: 1px solid rgba(255, 255, 255, 0.20);
   box-shadow:
-    0 24px 52px -18px rgba(3, 22, 15, 0.55),
-    inset 0 1px 1px rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 rgba(168, 230, 53, 0.12);
+    0 8px 18px -6px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 0 12px rgba(255, 255, 255, 0.04),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.40);
 }
 
-.lg-glass-frosted {
+.fb-btn-glass:hover:not(:disabled) {
+  transform: translateY(-1px);
   background: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(223, 244, 228, 0.12) 48%,
-    rgba(6, 43, 31, 0.36) 100%
+    158deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.34) 55%,
+    rgba(240, 247, 255, 0.50) 100%
   );
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.42);
+}
+
+.dark .fb-btn-glass:hover:not(:disabled) {
+  background: linear-gradient(
+    158deg,
+    rgba(74, 81, 96, 0.74) 0%,
+    rgba(36, 40, 48, 0.60) 100%
+  );
+}
+
+.fb-btn-glass:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.fb-icon-glass {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.54) 0%,
+    rgba(255, 255, 255, 0.20) 54%,
+    rgba(232, 242, 255, 0.34) 100%
+  );
+  color: var(--fb-text);
+  backdrop-filter: blur(16px) saturate(195%);
+  -webkit-backdrop-filter: blur(16px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
   box-shadow:
-    0 28px 64px -16px rgba(3, 20, 14, 0.52),
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.16);
+    0 6px 14px -5px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    inset 0 0 10px rgba(255, 255, 255, 0.26);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms ease, box-shadow 160ms ease;
+}
+
+.dark .fb-icon-glass {
+  background: linear-gradient(
+    150deg,
+    rgba(62, 68, 80, 0.64) 0%,
+    rgba(26, 29, 36, 0.50) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow:
+    0 6px 14px -4px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.fb-icon-glass:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.fb-icon-glass:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.fb-input {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  color: var(--fb-text);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.80);
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.dark .fb-input {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 31, 38, 0.72) 0%,
+    rgba(18, 20, 25, 0.64) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.38),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.fb-input:focus {
+  outline: none;
+  border-color: var(--fb-accent);
+  box-shadow: 0 0 0 3px var(--fb-accent-tint), inset 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+/* Backwards-compatible aliases mapped to Obsidian / Frosted Liquid Glass tokens */
+.lg-glass-light,
+.lg-glass-mint {
+  background: var(--fb-glass-bg);
+  color: var(--fb-text);
+  backdrop-filter: blur(22px) saturate(210%) brightness(1.04);
+  -webkit-backdrop-filter: blur(22px) saturate(210%) brightness(1.04);
+  border: 1px solid var(--fb-glass-border);
+  box-shadow: var(--fb-shadow), var(--fb-inset-specular);
+}
+
+.lg-glass-dark,
+.lg-glass-frosted {
+  background: var(--fb-glass-elevated);
+  color: var(--fb-text);
+  backdrop-filter: blur(26px) saturate(215%) brightness(1.04);
+  -webkit-backdrop-filter: blur(26px) saturate(215%) brightness(1.04);
+  border: 1px solid var(--fb-glass-border);
+  box-shadow: var(--fb-shadow-elevated), var(--fb-inset-specular-l3);
 }
 
 .lg-glass-pill {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.22) 0%,
-    rgba(255, 255, 255, 0.08) 100%
-  );
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.30);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  background: var(--fb-surface-2);
+  color: var(--fb-text);
+  border: 1px solid var(--fb-border);
 }
 
 .lg-cta-lime {
-  background: linear-gradient(135deg, #A8E635 0%, #72C82C 52%, #145A38 100%);
-  color: #062B1F;
-  border: 1px solid rgba(255, 255, 255, 0.48);
-  box-shadow:
-    0 10px 26px -8px rgba(168, 230, 53, 0.55),
-    inset 0 1px 1px rgba(255, 255, 255, 0.65);
+  background: linear-gradient(175deg, rgba(226, 250, 174, 0.98) 0%, #B7E36D 50%, rgba(156, 208, 72, 0.98) 100%);
+  color: #0D1117;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 12px 26px -10px rgba(132, 184, 52, 0.52), inset 0 2px 0 rgba(255, 255, 255, 0.86);
 }
 
 .lg-cta-lime:hover {
   filter: brightness(1.04);
-  box-shadow:
-    0 14px 30px -6px rgba(168, 230, 53, 0.65),
-    inset 0 1px 1px rgba(255, 255, 255, 0.78);
 }
 
 .lg-cta-emerald {
-  background: linear-gradient(135deg, #145A38 0%, #0B3D2B 58%, #062B1F 100%);
+  background: linear-gradient(180deg, #272B33 0%, #16181D 100%);
   color: #FFFFFF;
-  border: 1px solid rgba(168, 230, 53, 0.28);
-  box-shadow:
-    0 12px 28px -10px rgba(6, 43, 31, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+.dark .lg-cta-emerald {
+  background: linear-gradient(175deg, rgba(226, 250, 174, 0.98) 0%, #B7E36D 50%, rgba(156, 208, 72, 0.98) 100%);
+  color: #0E1013;
+  border: 1px solid rgba(255, 255, 255, 0.72);
 }
 
 .lg-cta-emerald:hover {
-  filter: brightness(1.08);
+  filter: brightness(1.05);
+}
+
+/* Logo rendering: dark slate tint in light mode so white PNG mark stays sharp */
+.fb-brand-mark {
+  transition: filter 220ms ease;
+}
+html:not(.dark) .fb-brand-mark {
+  filter: brightness(0) saturate(100%) opacity(0.88);
 }
 
 @media (max-width: 767px) {
-  /* Prevent automatic iOS Safari zoom when focusing form fields */
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
   select,
   textarea {
     font-size: 16px !important;
   }
 
+  .fb-glass,
+  .fb-glass-l2,
+  .fb-glass-elevated,
+  .fb-glass-l3,
+  .fb-glass-nav,
+  .fb-sidebar,
+  .fb-floating-capsule,
   .lg-glass-light,
   .lg-glass-mint,
   .lg-glass-dark,
   .lg-glass-frosted {
-    backdrop-filter: blur(10px) saturate(135%);
-    -webkit-backdrop-filter: blur(10px) saturate(135%);
-    box-shadow:
-      0 10px 24px -14px rgba(6, 43, 31, 0.16),
-      inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  }
-}
-
-/* Specular Light Sweep Animation */
-@keyframes lg-specular-sweep {
-  0% {
-    transform: translateX(-140%) skewX(-18deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.45;
-  }
-  55% {
-    transform: translateX(220%) skewX(-18deg);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(220%) skewX(-18deg);
-    opacity: 0;
+    backdrop-filter: blur(14px) saturate(155%);
+    -webkit-backdrop-filter: blur(14px) saturate(155%);
   }
 }
 
 @keyframes lg-orb-float {
-  0%, 100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(18px, -14px, 0) scale(1.06);
-  }
-}
-
-.lg-shimmer-beam {
-  position: relative;
-  overflow: hidden;
-}
-
-.lg-shimmer-beam::after {
-  content: '';
-  position: absolute;
-  inset: -40% auto -40% 0;
-  width: 36%;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.28) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  pointer-events: none;
-  animation: lg-specular-sweep 9s ease-in-out infinite;
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(14px, -10px, 0) scale(1.04); }
 }
 
 .lg-orb-animate {
-  animation: lg-orb-float 11s ease-in-out infinite;
+  animation: lg-orb-float 14s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lg-shimmer-beam::after,
   .lg-orb-animate {
     animation: none !important;
   }
   * {
     scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -227,7 +656,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Android Safe Area Utilities */
 .pb-safe {
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);
 }
@@ -236,7 +664,6 @@
   padding-top: max(env(safe-area-inset-top, 0px), 12px);
 }
 
-/* Hide scrollbars on horizontal swipe carousels while preserving touch/wheel scrolling */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -246,21 +673,20 @@
   scrollbar-width: none;
 }
 
-/* Custom sleek forest/mint scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F8FAF7;
+  background: var(--fb-scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(20, 90, 56, 0.25);
+  background: var(--fb-scrollbar-thumb);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #145A38;
+  background: var(--fb-scrollbar-thumb-hover);
 }

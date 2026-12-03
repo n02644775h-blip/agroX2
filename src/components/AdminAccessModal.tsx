@@ -60,15 +60,15 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
       maxWidthClass="max-w-md"
     >
       <div>
-        {/* Deep Forest Liquid Glass Header */}
-        <div className="px-6 py-5 bg-[#062B1F]/85 text-white flex items-center justify-between border-b border-white/15">
+        {/* Obsidian Liquid Glass Header */}
+        <div className="px-6 py-5 bg-[#1F2227]/95 text-[#F5F5F7] flex items-center justify-between border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#A8E635]/20 text-[#A8E635] border border-[#A8E635]/40 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#B7E36D]/20 text-[#B7E36D] border border-[#B7E36D]/40 flex items-center justify-center">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-base text-white">Administrator Access</h3>
-              <p className="text-xs text-[#DFF4E4]/75">Restricted FarmBridge Management Portal</p>
+              <h3 className="font-extrabold text-base text-[#F5F5F7]">Administrator Access</h3>
+              <p className="text-xs text-[#A1A1AA]">Restricted FarmBridge Management Portal</p>
             </div>
           </div>
           <button
@@ -76,7 +76,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close admin access modal"
-            className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#DFF4E4] hover:text-white transition-colors cursor-pointer"
+            className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -94,8 +94,8 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
           )}
 
           {success && (
-            <div className="p-3.5 rounded-2xl bg-[#A8E635]/20 border border-[#A8E635]/45 text-[#DFF4E4] text-xs flex items-center gap-2.5">
-              <CheckCircle2 className="w-5 h-5 text-[#A8E635] shrink-0" />
+            <div className="p-3.5 rounded-2xl bg-[#B7E36D]/20 border border-[#B7E36D]/45 text-[#F5F5F7] text-xs flex items-center gap-2.5">
+              <CheckCircle2 className="w-5 h-5 text-[#B7E36D] shrink-0" />
               <div>
                 <span className="font-bold text-white">Access Granted!</span> Loading Administrator Dashboard...
               </div>
@@ -105,11 +105,11 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Username */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-[#DFF4E4]/85 uppercase tracking-wider">
+              <label className="block text-xs font-bold text-[#A1A1AA] uppercase tracking-wider">
                 Admin Username
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#A8E635]/80">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#B7E36D]/85">
                   <User className="w-4 h-4" />
                 </div>
                 <input
@@ -119,18 +119,18 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Enter admin ID"
                   required
-                  className="w-full pl-10 pr-3 py-2.5 bg-white/10 border border-white/20 rounded-xl text-sm font-semibold tracking-wider text-white placeholder:text-white/40 uppercase focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-[#A8E635]/50 transition-all"
+                  className="w-full pl-10 pr-3 py-2.5 bg-white/8 border border-white/15 rounded-xl text-base sm:text-sm font-semibold tracking-wider text-white placeholder:text-white/40 uppercase focus:bg-white/12 focus:outline-none focus:ring-2 focus:ring-[#B7E36D]/50 transition-all"
                 />
               </div>
             </div>
 
             {/* Password */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-[#DFF4E4]/85 uppercase tracking-wider">
+              <label className="block text-xs font-bold text-[#A1A1AA] uppercase tracking-wider">
                 Admin Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#A8E635]/80">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#B7E36D]/85">
                   <Key className="w-4 h-4" />
                 </div>
                 <input
@@ -140,13 +140,13 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   required
-                  className="w-full pl-10 pr-10 py-2.5 bg-white/10 border border-white/20 rounded-xl text-sm font-semibold tracking-wider text-white placeholder:text-white/40 uppercase focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-[#A8E635]/50 transition-all"
+                  className="w-full pl-10 pr-10 py-2.5 bg-white/8 border border-white/15 rounded-xl text-base sm:text-sm font-semibold tracking-wider text-white placeholder:text-white/40 uppercase focus:bg-white/12 focus:outline-none focus:ring-2 focus:ring-[#B7E36D]/50 transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label="Toggle password visibility"
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#DFF4E4]/65 hover:text-white cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-[#A1A1AA] hover:text-white cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -164,7 +164,7 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
               >
                 {loading ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-[#062B1F]/30 border-t-[#062B1F] rounded-full animate-spin" />
+                    <div className="w-4 h-4 border-2 border-[#101114]/30 border-t-[#101114] rounded-full animate-spin" />
                     <span>Verifying Access...</span>
                   </>
                 ) : (
@@ -177,8 +177,8 @@ export const AdminAccessModal: React.FC<AdminAccessModalProps> = ({
             </div>
           </form>
 
-          <div className="border-t border-white/12 pt-3 text-center">
-            <p className="text-[11px] text-[#DFF4E4]/60">
+          <div className="border-t border-white/10 pt-3 text-center">
+            <p className="text-[11px] text-[#8B929C]">
               Only authorized FarmBridge platform administrators have clearance to access this portal.
             </p>
           </div>

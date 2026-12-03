@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Store,
   FileText,
@@ -29,6 +30,7 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
   onOpenCart,
   onOpenAddProduct
 }) => {
+  const prefersReducedMotion = useReducedMotion();
   const { user, unreadNotifsCount, unreadMessagesCount } = useAuth();
   const { totalItems } = useCart();
 
@@ -44,20 +46,74 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
   const portalViewName = isFarmer ? 'farmer_dashboard' : isAdmin ? 'admin' : 'buyer_dashboard';
   const isPortalActive = currentView === portalViewName || currentView === 'farm_profile';
 
+  const tabs = [
+    {
+      id: 'android-nav-marketplace',
+      key: 'marketplace',
+      label: 'Market',
+      active: currentView === 'marketplace',
+      icon: <Store className="w-4 h-4" />,
+      badge: 0,
+      onClick: () => onNavigate('marketplace')
+    },
+    {
+      id: 'android-nav-orders',
+      key: 'orders',
+      label: 'Orders',
+      active: currentView === 'orders',
+      icon: <FileText className="w-4 h-4" />,
+      badge: 0,
+      onClick: () => onNavigate('orders')
+    },
+    {
+      id: 'android-nav-messages',
+      key: 'messages',
+      label: 'Chat',
+      active: currentView === 'messages',
+      icon: <MessageSquare className="w-4 h-4" />,
+      badge: unreadMessagesCount,
+      onClick: () => onNavigate('messages')
+    },
+    {
+      id: 'android-nav-alerts',
+      key: 'alerts',
+      label: 'Alerts',
+      active: currentView === 'notifications',
+      icon: <Bell className="w-4 h-4" />,
+      badge: unreadNotifsCount,
+      onClick: onOpenNotifications
+    },
+    {
+      id: 'android-nav-portal',
+      key: 'portal',
+      label: user?.role === 'fodder_supplier' ? 'Fodder' : isFarmer ? 'Farm' : isAdmin ? 'Admin' : 'Hub',
+      active: isPortalActive,
+      icon: isFarmer ? (
+        <LayoutDashboard className="w-4 h-4" />
+      ) : isAdmin ? (
+        <ShieldCheck className="w-4 h-4" />
+      ) : (
+        <User className="w-4 h-4" />
+      ),
+      badge: 0,
+      onClick: () => onNavigate(getPortalView())
+    }
+  ];
+
   return (
     <>
-      {/* Liquid Glass Floating Action Button (FAB) */}
-      <div className="fixed bottom-[calc(4.15rem+env(safe-area-inset-bottom,0px))] right-3 z-40 flex flex-col items-end gap-2 md:hidden">
+      {/* Suspended Floating Action Button above Liquid Glass Capsule */}
+      <div className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom,0px))] right-3 z-40 flex flex-col items-end gap-2 md:hidden">
         {!isFarmer && !isAdmin && (
           <button
             id="android-fab-cart"
             onClick={onOpenCart}
-            className="relative w-12 h-12 rounded-2xl lg-cta-lime text-[#062B1F] shadow-lg flex items-center justify-center active:scale-95 transition-all border border-white/60 cursor-pointer"
+            className="relative w-12 h-12 rounded-full fb-btn-accent flex items-center justify-center active:scale-95 transition-all cursor-pointer"
             aria-label="Open Shopping Cart"
           >
             <ShoppingCart className="w-5 h-5" />
             {totalItems > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#062B1F] text-[#A8E635] font-extrabold text-[10px] rounded-full flex items-center justify-center border-2 border-white shadow-sm tabular-nums">
+              <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#16181D] text-[#B7E36D] font-bold text-[10px] rounded-full flex items-center justify-center border-2 border-white dark:border-[#101114] shadow-sm tabular-nums">
                 {totalItems}
               </span>
             )}
@@ -68,7 +124,7 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
           <button
             id="android-fab-add-produce"
             onClick={onOpenAddProduct}
-            className="w-12 h-12 rounded-2xl lg-cta-lime text-[#062B1F] shadow-lg flex items-center justify-center active:scale-95 transition-all border border-white/60 cursor-pointer"
+            className="w-12 h-12 rounded-full fb-btn-accent flex items-center justify-center active:scale-95 transition-all cursor-pointer"
             aria-label="Add Produce Listing"
           >
             <Plus className="w-6 h-6" />
@@ -76,118 +132,61 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
         )}
       </div>
 
-      {/* Liquid Glass Bottom Navigation Bar */}
-      <nav
-        id="android-bottom-navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 bg-[#062B1F]/94 backdrop-blur-xl border-t border-white/15 px-1.5 pt-1 pb-[max(env(safe-area-inset-bottom,0px),6px)] md:hidden shadow-[0_-8px_24px_rgba(6,43,31,0.3)]"
-      >
-        <div className="max-w-md mx-auto grid grid-cols-5 items-center justify-around h-13">
-          <button
-            id="android-nav-marketplace"
-            onClick={() => onNavigate('marketplace')}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition-all active:scale-90 ${
-              currentView === 'marketplace' ? 'text-[#A8E635]' : 'text-[#DFF4E4]/70 hover:text-white'
-            }`}
-          >
-            <div
-              className={`w-10 h-6 rounded-full flex items-center justify-center transition-all ${
-                currentView === 'marketplace' ? 'bg-[#A8E635] text-[#062B1F] shadow-xs' : 'text-[#DFF4E4]/75'
-              }`}
-            >
-              <Store className="w-4 h-4" />
-            </div>
-            <span className={`text-[10px] tracking-tight leading-none ${currentView === 'marketplace' ? 'font-bold' : 'font-medium'}`}>
-              Market
-            </span>
-          </button>
-
-          <button
-            id="android-nav-orders"
-            onClick={() => onNavigate('orders')}
-            className={`relative flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition-all active:scale-90 ${
-              currentView === 'orders' ? 'text-[#A8E635]' : 'text-[#DFF4E4]/70 hover:text-white'
-            }`}
-          >
-            <div
-              className={`relative w-10 h-6 rounded-full flex items-center justify-center transition-all ${
-                currentView === 'orders' ? 'bg-[#A8E635] text-[#062B1F] shadow-xs' : 'text-[#DFF4E4]/75'
-              }`}
-            >
-              <FileText className="w-4 h-4" />
-            </div>
-            <span className={`text-[10px] tracking-tight leading-none ${currentView === 'orders' ? 'font-bold' : 'font-medium'}`}>
-              Orders
-            </span>
-          </button>
-
-          <button
-            id="android-nav-messages"
-            onClick={() => onNavigate('messages')}
-            className={`relative flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition-all active:scale-90 ${
-              currentView === 'messages' ? 'text-[#A8E635]' : 'text-[#DFF4E4]/70 hover:text-white'
-            }`}
-          >
-            <div
-              className={`relative w-10 h-6 rounded-full flex items-center justify-center transition-all ${
-                currentView === 'messages' ? 'bg-[#A8E635] text-[#062B1F] shadow-xs' : 'text-[#DFF4E4]/75'
-              }`}
-            >
-              <MessageSquare className="w-4 h-4" />
-              {unreadMessagesCount > 0 && (
-                <span className="absolute -top-0.5 right-0.5 min-w-4 h-4 px-0.5 bg-[#A8E635] text-[#062B1F] text-[9px] font-extrabold rounded-full flex items-center justify-center tabular-nums">
-                  {unreadMessagesCount}
+      {/* iOS 26 Floating Liquid Glass Capsule Navigation */}
+      <div className="fixed bottom-[max(env(safe-area-inset-bottom,0px),10px)] inset-x-3 z-40 md:hidden pointer-events-none">
+        <nav
+          id="android-bottom-navigation"
+          aria-label="Mobile navigation"
+          className="pointer-events-auto max-w-md mx-auto fb-floating-capsule rounded-[28px] px-1.5 py-1.5"
+        >
+          <div className="grid grid-cols-5 items-center gap-0.5">
+            {tabs.map((tab) => (
+              <button
+                key={tab.key}
+                id={tab.id}
+                type="button"
+                onClick={tab.onClick}
+                className={`relative flex flex-col items-center justify-center gap-1 h-[52px] px-1 rounded-[22px] transition-transform active:scale-92 cursor-pointer ${
+                  tab.active
+                    ? 'text-[#16181D]'
+                    : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white'
+                }`}
+              >
+                {tab.active && (
+                  <motion.span
+                    layoutId={prefersReducedMotion ? undefined : 'mobile-capsule-active-pill'}
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-[22px] bg-gradient-to-b from-[#D4F394]/95 via-[#B7E36D] to-[#A2D450]/95 border border-white/75 shadow-[0_6px_16px_-6px_rgba(132,184,52,0.55),inset_0_1.5px_0_rgba(255,255,255,0.85)]"
+                  />
+                )}
+                <span className="relative z-10 flex items-center justify-center">
+                  {tab.icon}
+                  {tab.badge > 0 && (
+                    <span
+                      className={`absolute -top-1.5 -right-2.5 min-w-4 h-4 px-0.5 text-[9px] font-bold rounded-full flex items-center justify-center tabular-nums border ${
+                        tab.active
+                          ? 'bg-[#16181D] text-[#B7E36D] border-white/80'
+                          : 'bg-[#B7E36D] text-[#16181D] border-white dark:border-[#181A1E]'
+                      }`}
+                    >
+                      {tab.badge}
+                    </span>
+                  )}
                 </span>
-              )}
-            </div>
-            <span className={`text-[10px] tracking-tight leading-none ${currentView === 'messages' ? 'font-bold' : 'font-medium'}`}>
-              Chat
-            </span>
-          </button>
-
-          <button
-            id="android-nav-alerts"
-            onClick={onOpenNotifications}
-            className="relative flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition-all active:scale-90 text-[#DFF4E4]/70 hover:text-white"
-          >
-            <div className="relative w-10 h-6 rounded-full flex items-center justify-center transition-all">
-              <Bell className="w-4 h-4" />
-              {unreadNotifsCount > 0 && (
-                <span className="absolute -top-0.5 right-0.5 min-w-4 h-4 px-0.5 bg-[#F4D35E] text-[#062B1F] text-[9px] font-extrabold rounded-full flex items-center justify-center tabular-nums">
-                  {unreadNotifsCount}
+                <span
+                  className={`relative z-10 text-[10px] tracking-tight leading-none truncate max-w-full ${
+                    tab.active ? 'font-bold' : 'font-medium'
+                  }`}
+                >
+                  {tab.label}
                 </span>
-              )}
-            </div>
-            <span className="text-[10px] tracking-tight leading-none font-medium">
-              Alerts
-            </span>
-          </button>
-
-          <button
-            id="android-nav-portal"
-            onClick={() => onNavigate(getPortalView())}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition-all active:scale-90 ${
-              isPortalActive ? 'text-[#A8E635]' : 'text-[#DFF4E4]/70 hover:text-white'
-            }`}
-          >
-            <div
-              className={`w-10 h-6 rounded-full flex items-center justify-center transition-all ${
-                isPortalActive ? 'bg-[#A8E635] text-[#062B1F] shadow-xs' : 'text-[#DFF4E4]/75'
-              }`}
-            >
-              {isFarmer ? (
-                <LayoutDashboard className="w-4 h-4" />
-              ) : isAdmin ? (
-                <ShieldCheck className="w-4 h-4" />
-              ) : (
-                <User className="w-4 h-4" />
-              )}
-            </div>
-            <span className={`text-[10px] tracking-tight leading-none ${isPortalActive ? 'font-bold' : 'font-medium'} truncate max-w-full`}>
-              {user?.role === 'fodder_supplier' ? 'Fodder' : isFarmer ? 'Farm' : isAdmin ? 'Admin' : 'Hub'}
-            </span>
-          </button>
-        </div>
-      </nav>
+              </button>
+            ))}
+          </div>
+        </nav>
+      </div>
     </>
   );
 };
+

@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react';
 
-export type LiquidGlassVariant = 'light' | 'mint' | 'dark' | 'frosted';
+export type LiquidGlassVariant = 'light' | 'mint' | 'dark' | 'frosted' | 'subtle' | 'elevated';
 
 interface LiquidGlassCardProps extends Omit<HTMLMotionProps<'div'>, 'children'> {
   children: React.ReactNode;
@@ -12,10 +12,12 @@ interface LiquidGlassCardProps extends Omit<HTMLMotionProps<'div'>, 'children'> 
 }
 
 const VARIANT_CLASS: Record<LiquidGlassVariant, string> = {
-  light: 'lg-glass-light text-[#0B261C]',
-  mint: 'lg-glass-mint text-[#0B261C]',
-  dark: 'lg-glass-dark text-white',
-  frosted: 'lg-glass-frosted text-white'
+  light: 'fb-glass text-[#0D1117] dark:text-[#F5F7FA]',
+  mint: 'fb-glass-subtle text-[#0D1117] dark:text-[#F5F7FA]',
+  subtle: 'fb-glass-subtle text-[#0D1117] dark:text-[#F5F7FA]',
+  elevated: 'fb-glass-elevated text-[#0D1117] dark:text-[#F5F7FA]',
+  dark: 'fb-glass-elevated text-[#0D1117] dark:text-[#F5F7FA]',
+  frosted: 'fb-glass text-[#0D1117] dark:text-[#F5F7FA]'
 };
 
 export const LiquidGlassCard: React.FC<LiquidGlassCardProps> = ({
@@ -56,8 +58,6 @@ export const LiquidGlassCard: React.FC<LiquidGlassCardProps> = ({
     onMouseLeave?.(e);
   };
 
-  const isDarkSurface = variant === 'dark' || variant === 'frosted';
-
   return (
     <motion.div
       ref={cardRef}
@@ -65,35 +65,57 @@ export const LiquidGlassCard: React.FC<LiquidGlassCardProps> = ({
       onMouseLeave={handleMouseLeave}
       whileHover={
         interactive && !prefersReducedMotion
-          ? { y: -3, transition: { type: 'spring', stiffness: 360, damping: 28 } }
+          ? { y: -2, transition: { type: 'spring', stiffness: 360, damping: 28 } }
           : undefined
       }
-      className={`relative rounded-2xl sm:rounded-3xl ${VARIANT_CLASS[variant]} ${
-        shimmer && !prefersReducedMotion ? 'lg-shimmer-beam' : ''
-      } ${className}`}
+      className={`relative rounded-2xl sm:rounded-3xl ${VARIANT_CLASS[variant]} ${className}`}
       {...rest}
     >
-      {/* Curved Optical Rim Highlight */}
+      {/* Top optical crystal rim highlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit] border border-white/25"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] border border-white/85 dark:border-white/24"
         style={{
-          maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 45%)',
-          WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 45%)'
+          maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0) 48%)',
+          WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0) 48%)'
         }}
       />
 
-      {/* Pointer-Tracking Specular Refraction Spot (desktop fine pointer) */}
+      {/* Glossy top convex wet-glass reflection band */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[46%] rounded-t-[inherit] opacity-85 dark:opacity-28"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.10) 58%, transparent 100%)'
+        }}
+      />
+
+      {/* Crisp diagonal glass refraction sheen */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-80 dark:opacity-38"
+        style={{
+          background:
+            'linear-gradient(132deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.12) 28%, transparent 56%)'
+        }}
+      />
+
       {specular && !prefersReducedMotion && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 hidden md:block"
           style={{
             opacity: spot.active ? 1 : 0,
-            background: isDarkSurface
-              ? `radial-gradient(280px circle at ${spot.x}% ${spot.y}%, rgba(168,230,53,0.16), rgba(255,255,255,0.08) 42%, transparent 72%)`
-              : `radial-gradient(280px circle at ${spot.x}% ${spot.y}%, rgba(255,255,255,0.68), rgba(168,230,53,0.10) 45%, transparent 74%)`
+            background: `radial-gradient(280px circle at ${spot.x}% ${spot.y}%, rgba(255,255,255,0.34), rgba(255,255,255,0.08) 45%, transparent 75%)`
           }}
+        />
+      )}
+
+      {shimmer && !prefersReducedMotion && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-5 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/95 dark:via-white/45 to-transparent"
         />
       )}
 

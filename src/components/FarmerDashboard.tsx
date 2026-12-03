@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { api } from '../services/api';
 import {
   Product,
@@ -143,6 +144,8 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
   onOpenSettings
 }) => {
   const { user, logout, updateUserProfile } = useAuth();
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
   const prefersReducedMotion = useReducedMotion();
 
   const [, setStats] = useState<any>(null);
@@ -740,8 +743,8 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
     <div className="relative pb-16">
       {/* Live Order Toast */}
       {orderToast && (
-        <div className="fixed bottom-24 right-4 left-4 sm:left-auto sm:right-6 md:bottom-6 z-50 lg-glass-dark text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-[#A8E635]/40 flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-[#A8E635] shrink-0" />
+        <div className="fixed bottom-24 right-4 left-4 sm:left-auto sm:right-6 md:bottom-6 z-50 fb-glass-elevated text-[#16181D] dark:text-[#F5F5F7] text-xs font-semibold px-4 py-3 rounded-2xl border border-[#B7E36D]/50 flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
           <span>{orderToast}</span>
         </div>
       )}
@@ -750,15 +753,15 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
       {newOrderBanner && (
         <div
           role="status"
-          className="mb-5 p-4 rounded-2xl lg-glass-dark border border-[#A8E635]/50 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="mb-5 p-4 rounded-2xl fb-glass-elevated border border-[#B7E36D]/50 text-[#16181D] dark:text-[#F5F5F7] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div className="flex items-center gap-3 text-xs sm:text-sm font-bold">
-            <div className="w-9 h-9 rounded-xl bg-[#A8E635] text-[#062B1F] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#B7E36D] text-[#16181D] flex items-center justify-center shrink-0">
               <Package className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-[#A8E635]">New Order Received! ({newOrderBanner.orderNumber})</div>
-              <div className="text-[11px] text-[#DFF4E4]/90 font-medium tabular-nums">
+              <div className="text-[#38765A] dark:text-[#B7E36D]">New Order Received! ({newOrderBanner.orderNumber})</div>
+              <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] font-medium tabular-nums">
                 {newOrderBanner.buyerName} placed an order for {formatCurrency(newOrderBanner.totalAmount)}{' '}
                 • {newOrderBanner.deliveryMethod === 'pickup' ? 'Farm Pickup' : 'Delivery'}
               </div>
@@ -778,7 +781,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
             <button
               type="button"
               onClick={() => setNewOrderBanner(null)}
-              className="p-1.5 rounded-lg hover:bg-white/15 text-white cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-slate-200/70 dark:hover:bg-white/10 text-[#525B66] dark:text-[#A1A1AA] cursor-pointer"
               aria-label="Dismiss new order alert"
             >
               <X className="w-4 h-4" />
@@ -788,7 +791,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
       )}
 
       <div className="flex flex-col lg:flex-row gap-6 items-start">
-        {/* Sticky Deep Forest Sidebar (plus Mobile Drawer) */}
+        {/* Sticky Liquid Glass Sidebar (plus Mobile Drawer) */}
         <LiquidGlassSidebar
           brandTitle="FarmBridge."
           sectionTitle={user?.role === 'fodder_supplier' ? 'SUPPLIER HUB' : 'FARMER HUB'}
@@ -799,6 +802,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
           onSelect={handleSidebarSelect}
           mobileOpen={mobileSidebarOpen}
           onCloseMobile={() => setMobileSidebarOpen(false)}
+          showThemeToggle={true}
           userSummary={{
             name: user?.name || 'Producer',
             subtitle: farmDisplayName,
@@ -807,7 +811,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
           footerAction={{
             id: 'farmer-sidebar-logout-btn',
             label: 'Log Out',
-            icon: <LogOut className="w-4 h-4 text-[#A8E635]" />,
+            icon: <LogOut className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />,
             onClick: () => logout()
           }}
         />
@@ -815,32 +819,32 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
         {/* Main Workspace Canvas */}
         <div className="flex-1 min-w-0 w-full space-y-4 sm:space-y-6">
           {/* Top Translucent Search & Quick Toolbar */}
-          <div className="lg-glass-dark rounded-2xl sm:rounded-3xl px-3 py-2.5 sm:px-4 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-white">
+          <div className="fb-glass rounded-2xl sm:rounded-3xl px-3 py-2.5 sm:px-4 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3 text-[#16181D] dark:text-[#F5F5F7]">
             <div className="flex items-center gap-2 flex-1 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileSidebarOpen(true)}
-                className="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer shrink-0"
+                className="lg:hidden p-2 rounded-xl fb-btn-glass text-[#16181D] dark:text-[#F5F5F7] cursor-pointer shrink-0"
                 aria-label="Open farmer hub menu"
               >
                 <Menu className="w-4 h-4" />
               </button>
 
               <div className="relative flex-1 max-w-md min-w-0">
-                <Search className="w-4 h-4 text-[#DFF4E4]/65 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#68717C] dark:text-[#8B929C] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={hubSearch}
                   onChange={(e) => setHubSearch(e.target.value)}
                   placeholder="Search orders, products, buyers..."
-                  className="w-full pl-9 pr-8 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl bg-white/10 border border-white/18 text-base sm:text-xs text-white placeholder:text-[#DFF4E4]/55 focus:outline-none focus:ring-2 focus:ring-[#A8E635]/60"
+                  className="w-full pl-9 pr-8 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl fb-input text-base sm:text-xs placeholder:text-[#68717C] dark:placeholder:text-[#8B929C]"
                 />
                 {hubSearch && (
                   <button
                     type="button"
                     onClick={() => setHubSearch('')}
                     aria-label="Clear search"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#DFF4E4]/70 hover:text-white cursor-pointer"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#68717C] hover:text-[#16181D] dark:text-[#8B929C] dark:hover:text-[#F5F5F7] cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -853,10 +857,10 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                 type="button"
                 id="farmer-edit-profile-btn"
                 onClick={() => setShowProfileModal(true)}
-                className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/18 border border-white/18 text-xs font-semibold text-white flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-2 rounded-xl fb-btn-glass text-xs font-semibold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Edit farm profile & 400x400 avatar"
               >
-                <UserIcon className="w-3.5 h-3.5 text-[#A8E635]" />
+                <UserIcon className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                 <span className="hidden sm:inline">Edit Profile</span>
               </button>
 
@@ -864,7 +868,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                 type="button"
                 id="farmer-request-advert-btn"
                 onClick={() => setShowAdvertModal(true)}
-                className="px-3 py-2 rounded-xl bg-linear-to-r from-[#F4D35E] to-[#E9B949] text-[#062B1F] text-xs font-extrabold flex items-center gap-1.5 shadow-md cursor-pointer whitespace-nowrap"
+                className="px-3 py-2 rounded-xl bg-[#F4D35E] hover:bg-[#eac447] text-[#16181D] text-xs font-extrabold flex items-center gap-1.5 shadow-xs cursor-pointer whitespace-nowrap"
               >
                 <Flame className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Promote ($1/day)</span>
@@ -888,11 +892,11 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                   type="button"
                   onClick={onOpenNotifications}
                   aria-label="Notifications"
-                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/18 text-white relative cursor-pointer"
+                  className="p-2 rounded-xl fb-btn-glass text-[#16181D] dark:text-[#F5F5F7] relative cursor-pointer"
                 >
                   <Bell className="w-4 h-4" />
                   {pendingOrders.length > 0 && (
-                    <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#A8E635] ring-2 ring-[#062B1F]" />
+                    <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#B7E36D] ring-2 ring-white dark:ring-[#181A1E]" />
                   )}
                 </button>
               )}
@@ -900,7 +904,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setShowProfileModal(true)}
-                className="hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/10 hover:bg-white/18 border border-white/18 cursor-pointer"
+                className="hidden sm:flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full fb-btn-glass cursor-pointer"
               >
                 <img
                   src={
@@ -908,28 +912,35 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                     'https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?auto=format&fit=crop&q=80&w=400'
                   }
                   alt={user?.name || 'Farmer'}
-                  className="w-6 h-6 rounded-full object-cover border border-[#A8E635]/70"
+                  className="w-6 h-6 rounded-full object-cover border border-[#B7E36D]/80"
                 />
-                <span className="text-xs font-bold text-white max-w-[120px] truncate">
+                <span className="text-xs font-bold text-[#16181D] dark:text-[#F5F5F7] max-w-[120px] truncate">
                   {farmDisplayName}
                 </span>
               </button>
             </div>
           </div>
 
-          {/* Sunrise Farmland Welcome Panorama + 4 Frosted KPI Cards */}
+          {/* Sunrise Farmland Welcome Panorama + 4 Near-Transparent Liquid Glass KPI Cards */}
           <motion.section
             initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
-            className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_24px_60px_-20px_rgba(6,43,31,0.45)] border border-white/25"
+            className="relative rounded-2xl sm:rounded-3xl overflow-hidden fb-glass"
           >
             <img
               src={heroFarmlandImg}
               alt="Farmland sunrise"
-              className="absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover object-right opacity-90 dark:opacity-55"
             />
-            <div className="absolute inset-0 bg-linear-to-r from-[#062B1F]/92 via-[#0B3D2B]/78 to-[#062B1F]/50" />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-white/64 via-white/40 to-white/12 dark:from-[#101114]/84 dark:via-[#101114]/56 dark:to-black/25 backdrop-blur-[2px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/45 via-transparent to-transparent dark:from-white/10"
+            />
 
             <div className="relative z-10 p-4 sm:p-7 space-y-4 sm:space-y-6">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
@@ -941,33 +952,33 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                         'https://images.unsplash.com/photo-1595273670150-bd0c3c392e46?auto=format&fit=crop&q=80&w=400'
                       }
                       alt={user?.name || 'Farm avatar'}
-                      className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-[#A8E635] shadow-lg bg-[#062B1F]"
+                      className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-[#B7E36D] shadow-lg bg-white/60 dark:bg-[#181A1E]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowProfileModal(true)}
-                      className="absolute inset-0 bg-[#062B1F]/65 rounded-2xl flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                      className="absolute inset-0 bg-[#101114]/65 rounded-2xl flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                       title="Change Profile Picture (400×400px)"
                     >
-                      <Camera className="w-5 h-5 text-[#A8E635]" />
+                      <Camera className="w-5 h-5 text-[#B7E36D]" />
                     </button>
                   </div>
 
                   <div className="space-y-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h1 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+                      <h1 className="text-xl sm:text-3xl font-extrabold text-[#0D1117] dark:text-white tracking-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)] dark:drop-shadow-none">
                         Welcome back,{' '}
-                        <span className="text-[#A8E635]">
+                        <span className="text-[#275E44] dark:text-[#B7E36D]">
                           {user?.name?.split(' ')[0] || 'Farmer'}!
                         </span>
                       </h1>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-[#A8E635]/20 text-[#A8E635] border border-[#A8E635]/40">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-[#B7E36D]/35 text-[#143324] border border-[#38765A]/25 dark:bg-[#B7E36D]/20 dark:text-[#B7E36D] dark:border-[#B7E36D]/40 backdrop-blur-sm">
                         {user?.role === 'fodder_supplier'
                           ? 'Verified Fodder Supplier'
                           : 'Verified Producer'}
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#DFF4E4]/90 truncate">
+                    <p className="text-xs sm:text-sm font-medium text-[#1F2732] dark:text-white/85 truncate drop-shadow-[0_1px_1px_rgba(255,255,255,0.65)] dark:drop-shadow-none">
                       Here&apos;s what&apos;s happening at <strong>{farmDisplayName}</strong> •{' '}
                       {user?.location?.city || 'Harare'}, {user?.location?.province || 'Harare'}
                     </p>
@@ -980,84 +991,84 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                     size="sm"
                     onClick={() => onViewFarm(user.id)}
                   >
-                    <ExternalLink className="w-3.5 h-3.5 text-[#A8E635]" />
+                    <ExternalLink className="w-3.5 h-3.5 text-[#275E44] dark:text-[#B7E36D]" />
                     <span>View Public Farm Store</span>
                   </LiquidGlassButton>
                 )}
               </div>
 
-              {/* 4 Frosted KPI Glass Cards */}
+              {/* 4 Translucent Liquid Glass KPI Cards */}
               <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-3.5">
-                <LiquidGlassCard variant="frosted" interactive className="p-3 sm:p-4">
+                <LiquidGlassCard variant="subtle" interactive className="p-3 sm:p-4 dark:bg-[#181A1E]/55! dark:border-white/18!">
                   <div className="flex items-start justify-between gap-2">
                     <div className="space-y-0.5 sm:space-y-1 min-w-0">
-                      <p className="text-[10px] sm:text-[11px] font-semibold text-[#DFF4E4]/85 truncate">
+                      <p className="text-[10px] sm:text-[11px] font-semibold text-[#2B3440] dark:text-white/75 truncate">
                         Total Sales Revenue
                       </p>
-                      <div className="text-lg sm:text-2xl font-extrabold text-white tabular-nums tracking-tight">
+                      <div className="text-lg sm:text-2xl font-extrabold text-[#0D1117] dark:text-white tabular-nums tracking-tight">
                         {formatCurrency(totalSalesRevenue)}
                       </div>
-                      <p className="text-[10px] sm:text-[11px] text-[#A8E635] font-semibold">
+                      <p className="text-[10px] sm:text-[11px] text-[#275E44] dark:text-[#B7E36D] font-bold">
                         From {completedOrdersCount} completed{' '}
                         {completedOrdersCount === 1 ? 'order' : 'orders'}
                       </p>
                     </div>
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#A8E635]/22 border border-[#A8E635]/40 flex items-center justify-center text-[#A8E635] shrink-0">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#B7E36D]/28 border border-white/60 dark:border-[#B7E36D]/35 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75)] flex items-center justify-center text-[#275E44] dark:text-[#B7E36D] shrink-0">
                       <DollarSign className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                   </div>
                 </LiquidGlassCard>
 
-                <LiquidGlassCard variant="frosted" interactive className="p-3 sm:p-4">
+                <LiquidGlassCard variant="subtle" interactive className="p-3 sm:p-4 dark:bg-[#181A1E]/55! dark:border-white/18!">
                   <div className="flex items-start justify-between gap-2">
                     <div className="space-y-0.5 sm:space-y-1 min-w-0">
-                      <p className="text-[10px] sm:text-[11px] font-semibold text-[#DFF4E4]/85 truncate">
+                      <p className="text-[10px] sm:text-[11px] font-semibold text-[#2B3440] dark:text-white/75 truncate">
                         Completed Orders
                       </p>
-                      <div className="text-lg sm:text-2xl font-extrabold text-white tabular-nums tracking-tight">
+                      <div className="text-lg sm:text-2xl font-extrabold text-[#0D1117] dark:text-white tabular-nums tracking-tight">
                         {completedOrdersCount}
                       </div>
-                      <p className="text-[10px] sm:text-[11px] text-[#DFF4E4]/80 font-medium">
+                      <p className="text-[10px] sm:text-[11px] text-[#475569] dark:text-white/70 font-medium">
                         {farmerOrders.length} total orders
                       </p>
                     </div>
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#A8E635]/22 border border-[#A8E635]/40 flex items-center justify-center text-[#A8E635] shrink-0">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#B7E36D]/28 border border-white/60 dark:border-[#B7E36D]/35 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75)] flex items-center justify-center text-[#275E44] dark:text-[#B7E36D] shrink-0">
                       <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                   </div>
                 </LiquidGlassCard>
 
-                <LiquidGlassCard variant="frosted" interactive className="p-3 sm:p-4">
+                <LiquidGlassCard variant="subtle" interactive className="p-3 sm:p-4 dark:bg-[#181A1E]/55! dark:border-white/18!">
                   <div className="flex items-start justify-between gap-2">
                     <div className="space-y-0.5 sm:space-y-1 min-w-0">
-                      <p className="text-[10px] sm:text-[11px] font-semibold text-[#DFF4E4]/85 truncate">Pending Orders</p>
-                      <div className="text-lg sm:text-2xl font-extrabold text-white tabular-nums tracking-tight">
+                      <p className="text-[10px] sm:text-[11px] font-semibold text-[#2B3440] dark:text-white/75 truncate">Pending Orders</p>
+                      <div className="text-lg sm:text-2xl font-extrabold text-[#0D1117] dark:text-white tabular-nums tracking-tight">
                         {pendingOrders.length}
                       </div>
-                      <p className="text-[10px] sm:text-[11px] text-[#F4D35E] font-semibold">
+                      <p className="text-[10px] sm:text-[11px] text-amber-700 dark:text-[#F4D35E] font-bold">
                         Requires action
                       </p>
                     </div>
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#F4D35E]/20 border border-[#F4D35E]/40 flex items-center justify-center text-[#F4D35E] shrink-0">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#F4D35E]/28 border border-white/60 dark:border-[#F4D35E]/35 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75)] flex items-center justify-center text-amber-700 dark:text-[#F4D35E] shrink-0">
                       <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                   </div>
                 </LiquidGlassCard>
 
-                <LiquidGlassCard variant="frosted" interactive className="p-3 sm:p-4">
+                <LiquidGlassCard variant="subtle" interactive className="p-3 sm:p-4 dark:bg-[#181A1E]/55! dark:border-white/18!">
                   <div className="flex items-start justify-between gap-2">
                     <div className="space-y-0.5 sm:space-y-1 min-w-0">
-                      <p className="text-[10px] sm:text-[11px] font-semibold text-[#DFF4E4]/85 truncate">
+                      <p className="text-[10px] sm:text-[11px] font-semibold text-[#2B3440] dark:text-white/75 truncate">
                         Active Products
                       </p>
-                      <div className="text-lg sm:text-2xl font-extrabold text-white tabular-nums tracking-tight">
+                      <div className="text-lg sm:text-2xl font-extrabold text-[#0D1117] dark:text-white tabular-nums tracking-tight">
                         {products.length}
                       </div>
-                      <p className="text-[10px] sm:text-[11px] text-[#A8E635] font-semibold">
+                      <p className="text-[10px] sm:text-[11px] text-[#275E44] dark:text-[#B7E36D] font-bold">
                         {products.filter((p) => p.availability === 'available').length} in stock
                       </p>
                     </div>
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#A8E635]/22 border border-[#A8E635]/40 flex items-center justify-center text-[#A8E635] shrink-0">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#B7E36D]/28 border border-white/60 dark:border-[#B7E36D]/35 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75)] flex items-center justify-center text-[#275E44] dark:text-[#B7E36D] shrink-0">
                       <Package className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
                   </div>
@@ -1075,8 +1086,8 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                 onClick={() => setActiveTab(tab.id as FarmerDashboardTab)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shrink-0 transition-all cursor-pointer ${
                   activeTab === tab.id
-                    ? 'lg-cta-lime text-[#062B1F]'
-                    : 'lg-glass-light text-[#0B3D2B]'
+                    ? 'fb-btn-accent text-[#16181D]'
+                    : 'fb-glass-subtle text-[#525B66] dark:text-[#A1A1AA]'
                 }`}
               >
                 {tab.icon}
@@ -1093,15 +1104,15 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                 <LiquidGlassCard variant="light" className="xl:col-span-2 p-3.5 sm:p-6 space-y-3 sm:space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
                     <div>
-                      <h2 className="font-extrabold text-[#062B1F] text-base flex items-center gap-2">
-                        <TrendingUp className="w-4 h-4 text-[#145A38]" />
+                      <h2 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base flex items-center gap-2">
+                        <TrendingUp className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                         <span>Sales Overview</span>
                       </h2>
-                      <p className="text-xs text-[#0B3D2B]/70">
+                      <p className="text-xs text-[#525B66] dark:text-[#A1A1AA]">
                         Completed harvest sales revenue across recent days
                       </p>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-[#DFF4E4] text-[#0B3D2B] text-xs font-bold border border-[#145A38]/20 tabular-nums">
+                    <span className="px-3 py-1 rounded-full bg-[#B7E36D]/25 text-[#38765A] dark:text-[#B7E36D] text-xs font-bold border border-[#B7E36D]/35 tabular-nums">
                       {completedOrdersCount} completed
                     </span>
                   </div>
@@ -1114,30 +1125,31 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                       >
                         <defs>
                           <linearGradient id="liquidGlassSalesGradient" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="5%" stopColor="#A8E635" stopOpacity={0.55} />
-                            <stop offset="65%" stopColor="#145A38" stopOpacity={0.18} />
-                            <stop offset="95%" stopColor="#145A38" stopOpacity={0.0} />
+                            <stop offset="5%" stopColor="#B7E36D" stopOpacity={isDark ? 0.45 : 0.5} />
+                            <stop offset="65%" stopColor={isDark ? '#B7E36D' : '#38765A'} stopOpacity={0.14} />
+                            <stop offset="95%" stopColor={isDark ? '#B7E36D' : '#38765A'} stopOpacity={0.0} />
                           </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#0B3D2B18" />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'} />
                         <XAxis
                           dataKey="name"
-                          tick={{ fontSize: 11, fill: '#0B3D2B' }}
+                          tick={{ fontSize: 11, fill: isDark ? '#A1A1AA' : '#525B66' }}
                           axisLine={false}
                           tickLine={false}
                         />
                         <YAxis
-                          tick={{ fontSize: 11, fill: '#0B3D2B' }}
+                          tick={{ fontSize: 11, fill: isDark ? '#A1A1AA' : '#525B66' }}
                           axisLine={false}
                           tickLine={false}
                           tickFormatter={(v) => `$${v}`}
                         />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: '#062B1F',
+                            backgroundColor: isDark ? 'rgba(24, 26, 30, 0.84)' : 'rgba(255, 255, 255, 0.78)',
+                            backdropFilter: 'blur(16px)',
                             borderRadius: '14px',
-                            border: '1px solid rgba(168,230,53,0.45)',
-                            color: '#FFFFFF',
+                            border: isDark ? '1px solid rgba(255,255,255,0.18)' : '1px solid rgba(255,255,255,0.88)',
+                            color: isDark ? '#F5F7FA' : '#0D1117',
                             fontSize: '12px'
                           }}
                           formatter={(val: number) => [formatCurrency(Number(val)), 'Completed Sales']}
@@ -1145,7 +1157,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                         <Area
                           type="monotone"
                           dataKey="sales"
-                          stroke="#145A38"
+                          stroke={isDark ? '#B7E36D' : '#38765A'}
                           strokeWidth={3}
                           fillOpacity={1}
                           fill="url(#liquidGlassSalesGradient)"
@@ -1158,14 +1170,14 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                 {/* Recent Orders Card */}
                 <LiquidGlassCard variant="light" className="p-5 flex flex-col justify-between space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-extrabold text-[#062B1F] text-sm flex items-center gap-2">
-                      <ShoppingBag className="w-4 h-4 text-[#145A38]" />
+                    <h2 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm flex items-center gap-2">
+                      <ShoppingBag className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                       <span>Recent Orders</span>
                     </h2>
                     <button
                       type="button"
                       onClick={() => setActiveTab('orders')}
-                      className="text-xs font-bold text-[#145A38] hover:text-[#062B1F] flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-bold text-[#38765A] dark:text-[#B7E36D] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <span>View All</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -1173,7 +1185,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                   </div>
 
                   {farmerOrders.length === 0 ? (
-                    <div className="py-10 text-center rounded-2xl bg-[#DFF4E4]/45 border border-[#145A38]/12 text-xs text-[#0B3D2B]/75">
+                    <div className="py-10 text-center rounded-2xl fb-glass-subtle text-xs text-[#525B66] dark:text-[#A1A1AA]">
                       Incoming buyer orders will appear here in real time.
                     </div>
                   ) : (
@@ -1185,7 +1197,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                         return (
                           <div
                             key={order.id}
-                            className="p-3 rounded-2xl bg-white/75 border border-[#0B3D2B]/10 space-y-2 hover:border-[#145A38]/30 transition-colors"
+                            className="p-3 rounded-2xl fb-glass-subtle space-y-2 hover:border-[#B7E36D]/45 transition-colors"
                           >
                             <div className="flex items-center justify-between gap-2.5">
                               <div className="flex items-center gap-2.5 min-w-0">
@@ -1194,18 +1206,18 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                     src={thumb}
                                     alt=""
                                     referrerPolicy="no-referrer"
-                                    className="w-10 h-10 rounded-xl object-cover shrink-0 bg-[#DFF4E4]"
+                                    className="w-10 h-10 rounded-xl object-cover shrink-0 bg-slate-200 dark:bg-white/10"
                                   />
                                 ) : (
-                                  <div className="w-10 h-10 rounded-xl bg-[#DFF4E4] flex items-center justify-center text-[#145A38] shrink-0">
+                                  <div className="w-10 h-10 rounded-xl bg-[#B7E36D]/20 flex items-center justify-center text-[#38765A] dark:text-[#B7E36D] shrink-0">
                                     <Package className="w-4 h-4" />
                                   </div>
                                 )}
                                 <div className="min-w-0">
-                                  <div className="font-bold text-[#062B1F] text-xs truncate">
+                                  <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs truncate">
                                     {order.items?.[0]?.productName || order.orderNumber}
                                   </div>
-                                  <div className="text-[11px] text-[#0B3D2B]/70 truncate tabular-nums">
+                                  <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] truncate tabular-nums">
                                     {order.orderNumber} • {order.buyerName} •{' '}
                                     {formatCurrency(order.totalAmount)}
                                   </div>
@@ -1225,14 +1237,14 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                   onClick={() =>
                                     handleUpdateOrderStatus(order, 'packaged', 'Order packed by farm')
                                   }
-                                  className="flex-1 py-1.5 rounded-xl bg-[#145A38] hover:bg-[#0B3D2B] text-white text-[11px] font-bold cursor-pointer transition-colors"
+                                  className="flex-1 py-1.5 rounded-xl bg-[#16181D] hover:bg-black dark:bg-[#B7E36D] dark:hover:bg-[#a6d658] text-white dark:text-[#101114] text-[11px] font-bold cursor-pointer transition-colors"
                                 >
                                   Mark Packaged
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => setActiveTab('orders')}
-                                  className="px-3 py-1.5 rounded-xl bg-[#DFF4E4] hover:bg-[#c8ebd0] text-[#062B1F] text-[11px] font-bold cursor-pointer"
+                                  className="px-3 py-1.5 rounded-xl fb-btn-glass text-[#16181D] dark:text-[#F5F5F7] text-[11px] font-bold cursor-pointer"
                                 >
                                   Manage
                                 </button>
@@ -1245,13 +1257,13 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                   )}
 
                   {/* Subtle Hot Deals Banner Trigger */}
-                  <div className="p-3.5 rounded-2xl bg-linear-to-r from-[#062B1F] to-[#145A38] text-white flex items-center justify-between gap-3">
+                  <div className="p-3.5 rounded-2xl fb-glass-subtle flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold flex items-center gap-1.5 text-[#F4D35E]">
+                      <div className="text-xs font-extrabold flex items-center gap-1.5 text-amber-700 dark:text-[#F4D35E]">
                         <Flame className="w-3.5 h-3.5" />
                         <span>Promote Your Harvest ($1/day)</span>
                       </div>
-                      <p className="text-[11px] text-[#DFF4E4]/80 truncate">
+                      <p className="text-[11px] text-[#2B3440] dark:text-white/75 truncate">
                         Feature produce in homepage Featured Deals
                       </p>
                     </div>
@@ -1270,14 +1282,14 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
               <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">
                 <LiquidGlassCard variant="light" className="xl:col-span-2 p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
                   <div className="flex items-center justify-between">
-                    <h2 className="font-extrabold text-[#062B1F] text-base flex items-center gap-2">
-                      <Package className="w-4 h-4 text-[#145A38]" />
+                    <h2 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base flex items-center gap-2">
+                      <Package className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                       <span>My Products</span>
                     </h2>
                     <button
                       type="button"
                       onClick={() => setActiveTab('products')}
-                      className="text-xs font-bold text-[#145A38] hover:text-[#062B1F] flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-bold text-[#38765A] dark:text-[#B7E36D] hover:underline flex items-center gap-1 cursor-pointer"
                     >
                       <span>View All ({products.length})</span>
                       <ChevronRight className="w-3.5 h-3.5" />
@@ -1285,9 +1297,9 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                   </div>
 
                   {filteredProducts.length === 0 ? (
-                    <div className="py-10 text-center rounded-2xl bg-[#DFF4E4]/40 border border-[#145A38]/12 space-y-2.5">
-                      <Package className="w-9 h-9 text-[#145A38]/50 mx-auto" />
-                      <p className="text-xs text-[#0B3D2B]/75">
+                    <div className="py-10 text-center rounded-2xl fb-glass-subtle space-y-2.5">
+                      <Package className="w-9 h-9 text-[#68717C] dark:text-[#8B929C] mx-auto" />
+                      <p className="text-xs text-[#525B66] dark:text-[#A1A1AA]">
                         {loading ? 'Loading farm inventory...' : 'No product listings found.'}
                       </p>
                       <LiquidGlassButton variant="emerald" size="sm" onClick={onOpenAddProduct}>
@@ -1301,9 +1313,9 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                         <div
                           key={prod.id}
                           onClick={() => onViewProduct(prod)}
-                          className="rounded-2xl bg-white/80 border border-[#0B3D2B]/10 overflow-hidden cursor-pointer hover:border-[#145A38]/40 hover:-translate-y-0.5 transition-all flex flex-col"
+                          className="rounded-2xl fb-glass-subtle overflow-hidden cursor-pointer hover:border-[#B7E36D]/50 hover:-translate-y-0.5 transition-all flex flex-col"
                         >
-                          <div className="aspect-[4/3] bg-[#DFF4E4] overflow-hidden">
+                          <div className="aspect-[4/3] bg-slate-200 dark:bg-white/10 overflow-hidden">
                             <img
                               src={prod.images?.[0]}
                               alt={prod.name}
@@ -1312,20 +1324,20 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                             />
                           </div>
                           <div className="p-2.5 sm:p-3 space-y-1 flex-1 flex flex-col justify-between">
-                            <div className="font-bold text-[#062B1F] text-xs line-clamp-1">
+                            <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs line-clamp-1">
                               {prod.name}
                             </div>
-                            <div className="text-[11px] font-extrabold text-[#145A38] tabular-nums">
+                            <div className="text-[11px] font-extrabold text-[#38765A] dark:text-[#B7E36D] tabular-nums">
                               {formatCurrency(prod.price)}{' '}
-                              <span className="font-medium text-[#0B3D2B]/65">/ {prod.unit}</span>
+                              <span className="font-medium text-[#68717C] dark:text-[#8B929C]">/ {prod.unit}</span>
                             </div>
                             <span
                               className={`inline-block w-fit px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                 prod.availability === 'available'
-                                  ? 'bg-[#DFF4E4] text-[#0B3D2B]'
+                                  ? 'bg-[#B7E36D]/25 text-[#38765A] dark:text-[#B7E36D]'
                                   : prod.availability === 'low_stock'
-                                    ? 'bg-[#F4D35E]/40 text-[#062B1F]'
-                                    : 'bg-stone-200 text-stone-700'
+                                    ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                                    : 'bg-slate-200 dark:bg-white/10 text-[#525B66] dark:text-[#A1A1AA]'
                               }`}
                             >
                               {prod.availability === 'available'
@@ -1343,16 +1355,16 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
 
                 {/* Right Column: Quick Actions + Rating Summary */}
                 <div className="space-y-4 sm:space-y-6">
-                  <LiquidGlassCard variant="mint" className="p-3.5 sm:p-5 space-y-3">
-                    <h2 className="font-extrabold text-[#062B1F] text-sm flex items-center gap-2">
-                      <Zap className="w-4 h-4 text-[#145A38]" />
+                  <LiquidGlassCard variant="light" className="p-3.5 sm:p-5 space-y-3">
+                    <h2 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm flex items-center gap-2">
+                      <Zap className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                       <span>Quick Actions</span>
                     </h2>
                     <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
                       <button
                         type="button"
                         onClick={onOpenAddProduct}
-                        className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl lg-cta-lime text-[#062B1F] font-bold text-xs flex items-center gap-2 cursor-pointer text-left"
+                        className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl fb-btn-accent text-[#16181D] font-bold text-xs flex items-center gap-2 cursor-pointer text-left"
                       >
                         <Plus className="w-4 h-4 shrink-0" />
                         <span>Add Product</span>
@@ -1360,25 +1372,25 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                       <button
                         type="button"
                         onClick={() => setActiveTab('posts')}
-                        className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white/85 hover:bg-white border border-[#0B3D2B]/12 text-[#062B1F] font-bold text-xs flex items-center gap-2 cursor-pointer text-left transition-colors"
+                        className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl fb-glass-subtle hover:border-[#B7E36D]/45 text-[#16181D] dark:text-[#F5F5F7] font-bold text-xs flex items-center gap-2 cursor-pointer text-left transition-colors"
                       >
-                        <ImagePlus className="w-4 h-4 text-[#145A38] shrink-0" />
+                        <ImagePlus className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                         <span>Upload Showcase</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setActiveTab('orders')}
-                        className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white/85 hover:bg-white border border-[#0B3D2B]/12 text-[#062B1F] font-bold text-xs flex items-center gap-2 cursor-pointer text-left transition-colors"
+                        className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl fb-glass-subtle hover:border-[#B7E36D]/45 text-[#16181D] dark:text-[#F5F5F7] font-bold text-xs flex items-center gap-2 cursor-pointer text-left transition-colors"
                       >
-                        <ShoppingBag className="w-4 h-4 text-[#145A38] shrink-0" />
+                        <ShoppingBag className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                         <span>View Orders</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setActiveTab('requests')}
-                        className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white/85 hover:bg-white border border-[#0B3D2B]/12 text-[#062B1F] font-bold text-xs flex items-center gap-2 cursor-pointer text-left transition-colors"
+                        className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl fb-glass-subtle hover:border-[#B7E36D]/45 text-[#16181D] dark:text-[#F5F5F7] font-bold text-xs flex items-center gap-2 cursor-pointer text-left transition-colors"
                       >
-                        <Megaphone className="w-4 h-4 text-[#145A38] shrink-0" />
+                        <Megaphone className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                         <span>Buyer Requests</span>
                       </button>
                     </div>
@@ -1387,15 +1399,15 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                   {/* Farmer Rating Summary Widget */}
                   <LiquidGlassCard variant="light" className="p-3.5 sm:p-5 space-y-3">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-extrabold text-[#062B1F] text-sm">Rating Summary</h3>
-                      <span className="text-[11px] font-semibold text-[#0B3D2B]/70 tabular-nums">
+                      <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm">Rating Summary</h3>
+                      <span className="text-[11px] font-semibold text-[#525B66] dark:text-[#A1A1AA] tabular-nums">
                         {ratingStats.totalRatings}{' '}
                         {ratingStats.totalRatings === 1 ? 'rating' : 'ratings'}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <div className="text-3xl font-black text-[#062B1F] tabular-nums">
+                      <div className="text-3xl font-black text-[#16181D] dark:text-[#F5F5F7] tabular-nums">
                         {ratingStats.totalRatings > 0 ? ratingStats.averageRating.toFixed(1) : '—'}
                       </div>
                       <div>
@@ -1407,12 +1419,12 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                 ratingStats.totalRatings > 0 &&
                                 st <= Math.round(ratingStats.averageRating)
                                   ? 'fill-[#F4D35E] text-[#F4D35E]'
-                                  : 'text-stone-300'
+                                  : 'text-slate-300 dark:text-white/15'
                               }`}
                             />
                           ))}
                         </div>
-                        <div className="text-[11px] text-[#0B3D2B]/70 mt-0.5">
+                        <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
                           {ratingStats.totalRatings > 0
                             ? 'Genuine completed-order average'
                             : 'No ratings yet'}
@@ -1429,16 +1441,16 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                             : 0;
                         return (
                           <div key={star} className="flex items-center gap-2 text-[11px]">
-                            <span className="w-7 font-semibold text-[#0B3D2B] tabular-nums">
+                            <span className="w-7 font-semibold text-[#525B66] dark:text-[#A1A1AA] tabular-nums">
                               {star}★
                             </span>
-                            <div className="flex-1 h-2 rounded-full bg-[#DFF4E4] overflow-hidden">
+                            <div className="flex-1 h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
                               <div
                                 className="h-full bg-[#F4D35E] rounded-full transition-all"
                                 style={{ width: `${pct}%` }}
                               />
                             </div>
-                            <span className="w-6 text-right font-bold text-[#0B3D2B]/75 tabular-nums">
+                            <span className="w-6 text-right font-bold text-[#525B66] dark:text-[#A1A1AA] tabular-nums">
                               {count}
                             </span>
                           </div>
@@ -1457,14 +1469,14 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
               <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="font-extrabold text-[#062B1F] text-base sm:text-lg">
+                    <h2 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base sm:text-lg">
                       Sales Revenue &amp; Performance Analytics
                     </h2>
-                    <p className="text-xs text-[#0B3D2B]/75">
+                    <p className="text-xs text-[#525B66] dark:text-[#A1A1AA]">
                       Calculated strictly from completed orders ({completedOrdersCount} fulfilled)
                     </p>
                   </div>
-                  <div className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl bg-[#062B1F] text-[#A8E635] font-extrabold text-xs sm:text-sm tabular-nums">
+                  <div className="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-2xl bg-[#16181D] dark:bg-[#24272C] border border-white/10 text-[#B7E36D] font-extrabold text-xs sm:text-sm tabular-nums">
                     Total Earned: {formatCurrency(totalSalesRevenue)}
                   </div>
                 </div>
@@ -1477,19 +1489,20 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                     >
                       <defs>
                         <linearGradient id="analyticsSalesGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#A8E635" stopOpacity={0.6} />
-                          <stop offset="95%" stopColor="#145A38" stopOpacity={0.0} />
+                          <stop offset="5%" stopColor="#B7E36D" stopOpacity={isDark ? 0.5 : 0.55} />
+                          <stop offset="95%" stopColor={isDark ? '#B7E36D' : '#38765A'} stopOpacity={0.0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#0B3D2B18" />
-                      <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#0B3D2B' }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fontSize: 11, fill: '#0B3D2B' }} axisLine={false} tickLine={false} tickFormatter={(v) => `$${v}`} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'} />
+                      <XAxis dataKey="name" tick={{ fontSize: 11, fill: isDark ? '#A1A1AA' : '#525B66' }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fontSize: 11, fill: isDark ? '#A1A1AA' : '#525B66' }} axisLine={false} tickLine={false} tickFormatter={(v) => `$${v}`} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: '#062B1F',
+                          backgroundColor: isDark ? 'rgba(24, 26, 30, 0.84)' : 'rgba(255, 255, 255, 0.78)',
+                          backdropFilter: 'blur(16px)',
                           borderRadius: '14px',
-                          border: '1px solid rgba(168,230,53,0.45)',
-                          color: '#FFFFFF',
+                          border: isDark ? '1px solid rgba(255,255,255,0.18)' : '1px solid rgba(255,255,255,0.88)',
+                          color: isDark ? '#F5F7FA' : '#0D1117',
                           fontSize: '12px'
                         }}
                         formatter={(val: number) => [formatCurrency(Number(val)), 'Completed Sales']}
@@ -1497,7 +1510,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                       <Area
                         type="monotone"
                         dataKey="sales"
-                        stroke="#145A38"
+                        stroke={isDark ? '#B7E36D' : '#38765A'}
                         strokeWidth={3}
                         fillOpacity={1}
                         fill="url(#analyticsSalesGrad)"
@@ -1508,27 +1521,27 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
               </LiquidGlassCard>
 
               <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 space-y-3 sm:space-y-4">
-                <h3 className="font-extrabold text-[#062B1F] text-base">
+                <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base">
                   Top Products by Completed Order Revenue
                 </h3>
                 {productRevenueMap.length === 0 ? (
-                  <p className="text-xs text-[#0B3D2B]/70 py-6 text-center rounded-2xl bg-[#DFF4E4]/40">
+                  <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] py-6 text-center rounded-2xl fb-glass-subtle">
                     Complete buyer orders to populate per-product revenue statistics.
                   </p>
                 ) : (
-                  <div className="divide-y divide-[#0B3D2B]/10">
+                  <div className="divide-y divide-slate-200/80 dark:divide-white/10">
                     {productRevenueMap.map((row) => (
                       <div
                         key={row.name}
                         className="py-3 flex items-center justify-between text-xs gap-4"
                       >
                         <div>
-                          <div className="font-bold text-[#062B1F]">{row.name}</div>
-                          <div className="text-[#0B3D2B]/70 tabular-nums">
+                          <div className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{row.name}</div>
+                          <div className="text-[#525B66] dark:text-[#A1A1AA] tabular-nums">
                             {row.units} units fulfilled
                           </div>
                         </div>
-                        <div className="font-extrabold text-[#145A38] text-sm tabular-nums">
+                        <div className="font-extrabold text-[#38765A] dark:text-[#B7E36D] text-sm tabular-nums">
                           {formatCurrency(row.revenue)}
                         </div>
                       </div>
@@ -1547,10 +1560,10 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                 className="p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div>
-                  <h2 className="text-base sm:text-lg font-extrabold text-[#062B1F]">
+                  <h2 className="text-base sm:text-lg font-extrabold text-[#16181D] dark:text-[#F5F5F7]">
                     Orders &amp; Payment Verification
                   </h2>
-                  <p className="text-xs text-[#0B3D2B]/75">
+                  <p className="text-xs text-[#525B66] dark:text-[#A1A1AA]">
                     Verify buyer Proof of Payment (POP), view delivery locations or pickup readiness,
                     and advance order stages.
                   </p>
@@ -1570,8 +1583,8 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                       onClick={() => setOrderFilter(f.id as any)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                         orderFilter === f.id
-                          ? 'bg-[#062B1F] text-[#A8E635]'
-                          : 'bg-[#DFF4E4]/65 text-[#0B3D2B] hover:bg-[#DFF4E4]'
+                          ? 'bg-[#16181D] dark:bg-[#B7E36D] text-[#B7E36D] dark:text-[#101114]'
+                          : 'fb-btn-glass text-[#525B66] dark:text-[#A1A1AA]'
                       }`}
                     >
                       {f.label}
@@ -1582,21 +1595,21 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
 
               {/* Rating Summary Strip */}
               <LiquidGlassCard
-                variant="mint"
+                variant="light"
                 className="p-3.5 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4"
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#F4D35E]/25 border border-[#F4D35E]/50 flex flex-col items-center justify-center shrink-0">
-                    <span className="text-base font-black text-[#062B1F] leading-none tabular-nums">
+                  <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex flex-col items-center justify-center shrink-0">
+                    <span className="text-base font-black text-[#16181D] dark:text-[#F5F5F7] leading-none tabular-nums">
                       {ratingStats.totalRatings > 0 ? ratingStats.averageRating.toFixed(1) : '—'}
                     </span>
                     <Star className="w-3.5 h-3.5 fill-[#F4D35E] text-[#F4D35E] mt-0.5" />
                   </div>
                   <div>
-                    <div className="font-bold text-[#062B1F] text-sm">
+                    <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm">
                       Completed Order Ratings ({ratingStats.totalRatings})
                     </div>
-                    <p className="text-xs text-[#0B3D2B]/75">
+                    <p className="text-xs text-[#525B66] dark:text-[#A1A1AA]">
                       {ratingStats.totalRatings > 0
                         ? `Average ${ratingStats.averageRating.toFixed(1)} out of 5 stars from verified buyers`
                         : 'Ratings submitted by buyers on completed orders appear here automatically.'}
@@ -1608,10 +1621,10 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                   {([5, 4, 3, 2, 1] as const).map((star) => (
                     <div
                       key={star}
-                      className="px-2 py-1.5 rounded-xl bg-white/80 border border-[#0B3D2B]/12 text-center tabular-nums"
+                      className="px-2 py-1.5 rounded-xl fb-glass-subtle text-center tabular-nums"
                     >
-                      <div className="font-bold text-[#0B3D2B]">{star}★</div>
-                      <div className="font-extrabold text-[#145A38]">
+                      <div className="font-bold text-[#525B66] dark:text-[#A1A1AA]">{star}★</div>
+                      <div className="font-extrabold text-[#38765A] dark:text-[#B7E36D]">
                         {ratingStats.distribution[star]}
                       </div>
                     </div>
@@ -1621,9 +1634,9 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
 
               {filteredOrders.length === 0 ? (
                 <LiquidGlassCard variant="light" className="text-center py-12">
-                  <Package className="w-10 h-10 text-[#145A38]/40 mx-auto mb-3" />
-                  <h3 className="font-bold text-[#062B1F] text-base">No matching orders</h3>
-                  <p className="text-xs text-[#0B3D2B]/70 mt-1">
+                  <Package className="w-10 h-10 text-[#68717C] dark:text-[#8B929C] mx-auto mb-3" />
+                  <h3 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-base">No matching orders</h3>
+                  <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-1">
                     {farmerOrders.length === 0
                       ? 'Your listings are visible to buyers on the marketplace. Incoming orders will show up here.'
                       : 'Try selecting a different status filter or clearing search.'}
@@ -1648,10 +1661,10 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                     return (
                       <LiquidGlassCard key={order.id} variant="light" className="p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
                         {/* Header Row */}
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#0B3D2B]/10 pb-3">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 dark:border-white/10 pb-3">
                           <div>
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="font-extrabold text-[#062B1F] text-base">
+                              <span className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base">
                                 {order.orderNumber}
                               </span>
                               <span
@@ -1665,17 +1678,17 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                 {payMethodLabel}: {payMeta.label}
                               </span>
                             </div>
-                            <div className="text-xs text-[#0B3D2B]/75 mt-1">
-                              Buyer: <strong>{order.buyerName}</strong> • {order.buyerPhone}
+                            <div className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-1">
+                              Buyer: <strong className="text-[#16181D] dark:text-[#F5F5F7]">{order.buyerName}</strong> • {order.buyerPhone}
                               {order.buyerEmail ? ` • ${order.buyerEmail}` : ''}
                             </div>
                           </div>
 
                           <div className="text-left sm:text-right tabular-nums">
-                            <div className="text-lg font-black text-[#062B1F]">
+                            <div className="text-lg font-black text-[#16181D] dark:text-[#F5F5F7]">
                               {formatCurrency(order.totalAmount)}
                             </div>
-                            <div className="text-[11px] text-[#0B3D2B]/60">
+                            <div className="text-[11px] text-[#68717C] dark:text-[#8B929C]">
                               {new Date(order.createdAt).toLocaleString(undefined, {
                                 month: 'short',
                                 day: 'numeric',
@@ -1688,26 +1701,26 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
 
                         {/* Stage Progress Indicator */}
                         {!isCancelled && (
-                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-[#DFF4E4]/55 p-3 rounded-2xl border border-[#145A38]/12">
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 fb-glass-subtle p-3 rounded-2xl">
                             {stages.map((st, idx) => {
                               const completed = currentStageIdx >= idx;
                               const isCurrent = currentStageIdx === idx;
                               return (
                                 <div key={st.key} className="flex flex-col items-start gap-1">
-                                  <div className="w-full h-1.5 rounded-full bg-[#0B3D2B]/15 overflow-hidden">
+                                  <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
                                     <div
                                       className={`h-full transition-all ${
-                                        completed ? 'w-full bg-[#145A38]' : 'w-0'
+                                        completed ? 'w-full bg-[#38765A] dark:bg-[#B7E36D]' : 'w-0'
                                       }`}
                                     />
                                   </div>
                                   <span
                                     className={`text-[11px] font-bold ${
                                       isCurrent
-                                        ? 'text-[#062B1F]'
+                                        ? 'text-[#16181D] dark:text-[#F5F5F7]'
                                         : completed
-                                          ? 'text-[#145A38]'
-                                          : 'text-[#0B3D2B]/45'
+                                          ? 'text-[#38765A] dark:text-[#B7E36D]'
+                                          : 'text-[#68717C] dark:text-[#8B929C]'
                                     }`}
                                   >
                                     {idx + 1}. {st.label}
@@ -1727,21 +1740,21 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                             .map((item, idx) => (
                               <div
                                 key={idx}
-                                className="flex items-center gap-2.5 p-2 rounded-xl bg-white/80 border border-[#0B3D2B]/10"
+                                className="flex items-center gap-2.5 p-2 rounded-xl fb-glass-subtle"
                               >
                                 <img
                                   src={item.productImage}
                                   alt=""
                                   referrerPolicy="no-referrer"
-                                  className="w-10 h-10 rounded-lg object-cover bg-[#DFF4E4] shrink-0"
+                                  className="w-10 h-10 rounded-lg object-cover bg-slate-200 dark:bg-white/10 shrink-0"
                                 />
                                 <div className="truncate text-xs">
-                                  <div className="font-bold text-[#062B1F] truncate">
+                                  <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] truncate">
                                     {item.productName}
                                   </div>
-                                  <div className="text-[#0B3D2B]/75 tabular-nums">
+                                  <div className="text-[#525B66] dark:text-[#A1A1AA] tabular-nums">
                                     {item.quantity} {item.unit} × {formatCurrency(item.price)} ={' '}
-                                    <strong>{formatCurrency(item.subtotal)}</strong>
+                                    <strong className="text-[#16181D] dark:text-[#F5F5F7]">{formatCurrency(item.subtotal)}</strong>
                                   </div>
                                 </div>
                               </div>
@@ -1750,13 +1763,13 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
 
                         {/* Fulfillment & POP Verification Grid */}
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
-                          <div className="bg-white/75 p-4 rounded-2xl border border-[#0B3D2B]/12 space-y-2">
+                          <div className="fb-glass-subtle p-4 rounded-2xl space-y-2">
                             <div className="flex items-center justify-between">
-                              <span className="font-bold text-[#062B1F] flex items-center gap-1.5">
+                              <span className="font-bold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5">
                                 {order.deliveryMethod === 'delivery' ? (
-                                  <Truck className="w-4 h-4 text-[#145A38]" />
+                                  <Truck className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                                 ) : (
-                                  <MapPin className="w-4 h-4 text-[#145A38]" />
+                                  <MapPin className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                                 )}
                                 {order.deliveryMethod === 'delivery'
                                   ? 'Home Delivery Location'
@@ -1768,7 +1781,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                   onClick={() =>
                                     setExpandedMapOrderId(isMapOpen ? null : order.id)
                                   }
-                                  className="text-[#145A38] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                                  className="text-[#38765A] dark:text-[#B7E36D] font-bold hover:underline flex items-center gap-1 cursor-pointer"
                                 >
                                   <Navigation className="w-3.5 h-3.5" />
                                   {isMapOpen ? 'Hide Map' : 'View Map'}
@@ -1777,21 +1790,21 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                             </div>
 
                             {order.deliveryMethod === 'delivery' ? (
-                              <div className="space-y-1 text-[#0B3D2B]/80">
+                              <div className="space-y-1 text-[#525B66] dark:text-[#A1A1AA]">
                                 <div>
-                                  <strong>Address:</strong>{' '}
+                                  <strong className="text-[#16181D] dark:text-[#F5F5F7]">Address:</strong>{' '}
                                   {order.deliveryLocation?.formattedAddress ||
                                     order.deliveryAddress ||
                                     'Address on file'}
                                 </div>
                                 {order.deliveryLocation?.instructions && (
                                   <div>
-                                    <strong>Instructions:</strong>{' '}
+                                    <strong className="text-[#16181D] dark:text-[#F5F5F7]">Instructions:</strong>{' '}
                                     {order.deliveryLocation.instructions}
                                   </div>
                                 )}
                                 {hasGpsCoords && (
-                                  <div className="font-mono text-[11px] text-[#0B3D2B]/65">
+                                  <div className="font-mono text-[11px] text-[#68717C] dark:text-[#8B929C]">
                                     GPS: {order.deliveryLocation!.lat!.toFixed(5)},{' '}
                                     {order.deliveryLocation!.lng!.toFixed(5)}
                                   </div>
@@ -1801,21 +1814,21 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                     <iframe
                                       title={`Map for ${order.orderNumber}`}
                                       src={`https://www.openstreetmap.org/export/embed.html?bbox=${order.deliveryLocation!.lng! - 0.015},${order.deliveryLocation!.lat! - 0.01},${order.deliveryLocation!.lng! + 0.015},${order.deliveryLocation!.lat! + 0.01}&layer=mapnik&marker=${order.deliveryLocation!.lat!},${order.deliveryLocation!.lng!}`}
-                                      className="w-full h-44 rounded-xl border border-[#0B3D2B]/20"
+                                      className="w-full h-44 rounded-xl border border-slate-200 dark:border-white/15"
                                     />
                                   </div>
                                 )}
                               </div>
                             ) : (
-                              <div className="space-y-1.5 text-[#0B3D2B]/80">
+                              <div className="space-y-1.5 text-[#525B66] dark:text-[#A1A1AA]">
                                 <div>
-                                  <strong>Pickup Point:</strong>{' '}
+                                  <strong className="text-[#16181D] dark:text-[#F5F5F7]">Pickup Point:</strong>{' '}
                                   {order.pickupLocation?.address ||
                                     user?.farmerProfile?.address ||
                                     'Direct Farm Gate'}
                                 </div>
                                 <div>
-                                  <strong>Collection Window:</strong>{' '}
+                                  <strong className="text-[#16181D] dark:text-[#F5F5F7]">Collection Window:</strong>{' '}
                                   {order.pickupTimeWindow ||
                                     order.pickupLocation?.readyAt ||
                                     'To be confirmed when ready'}
@@ -1823,7 +1836,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                 {(order.pickupInstructions ||
                                   order.pickupLocation?.instructions) && (
                                   <div>
-                                    <strong>Instructions:</strong>{' '}
+                                    <strong className="text-[#16181D] dark:text-[#F5F5F7]">Instructions:</strong>{' '}
                                     {order.pickupInstructions || order.pickupLocation?.instructions}
                                   </div>
                                 )}
@@ -1841,7 +1854,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                         })
                                       }
                                       placeholder="Ready time e.g. Today 2:00 PM – 5:00 PM"
-                                      className="px-2.5 py-1.5 bg-white border border-[#0B3D2B]/20 rounded-xl text-base sm:text-xs text-[#062B1F]"
+                                      className="px-2.5 py-1.5 fb-input rounded-xl text-base sm:text-xs"
                                     />
                                     <input
                                       type="text"
@@ -1855,7 +1868,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                         })
                                       }
                                       placeholder="Collection instructions (gate/shed)"
-                                      className="px-2.5 py-1.5 bg-white border border-[#0B3D2B]/20 rounded-xl text-base sm:text-xs text-[#062B1F]"
+                                      className="px-2.5 py-1.5 fb-input rounded-xl text-base sm:text-xs"
                                     />
                                   </div>
                                 )}
@@ -1863,16 +1876,16 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                             )}
 
                             {order.buyerNotes && (
-                              <div className="text-[#0B3D2B]/70 italic pt-1 border-t border-[#0B3D2B]/10">
+                              <div className="text-[#525B66] dark:text-[#A1A1AA] italic pt-1 border-t border-slate-200/80 dark:border-white/10">
                                 Buyer Note: &ldquo;{order.buyerNotes}&rdquo;
                               </div>
                             )}
                           </div>
 
-                          <div className="bg-white/75 p-3.5 sm:p-4 rounded-2xl border border-[#0B3D2B]/12 space-y-2.5">
+                          <div className="fb-glass-subtle p-3.5 sm:p-4 rounded-2xl space-y-2.5">
                             <div className="flex items-center justify-between">
-                              <span className="font-bold text-[#062B1F] flex items-center gap-1.5">
-                                <CreditCard className="w-4 h-4 text-[#145A38]" />
+                              <span className="font-bold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5">
+                                <CreditCard className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                                 Payment &amp; POP Verification
                               </span>
                               <span
@@ -1882,16 +1895,16 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                               </span>
                             </div>
 
-                            <div className="text-[#0B3D2B]/80 space-y-1">
+                            <div className="text-[#525B66] dark:text-[#A1A1AA] space-y-1">
                               <div>
-                                <strong>Method:</strong> {payMethodLabel}
+                                <strong className="text-[#16181D] dark:text-[#F5F5F7]">Method:</strong> {payMethodLabel}
                                 {order.paymentReference && (
-                                  <span className="ml-2 font-mono text-[11px] text-[#0B3D2B]/65">
+                                  <span className="ml-2 font-mono text-[11px] text-[#68717C] dark:text-[#8B929C]">
                                     Ref: {order.paymentReference}
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[11px] text-[#0B3D2B]/65">
+                              <div className="text-[11px] text-[#68717C] dark:text-[#8B929C]">
                                 {payMeta.description}
                               </div>
                             </div>
@@ -1901,9 +1914,9 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setViewingPopOrder(order)}
-                                  className="px-3 py-1.5 bg-white hover:bg-[#DFF4E4]/60 border border-[#0B3D2B]/20 text-[#062B1F] rounded-xl font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+                                  className="px-3 py-1.5 fb-btn-glass text-[#16181D] dark:text-[#F5F5F7] rounded-xl font-bold text-xs flex items-center gap-1.5 cursor-pointer"
                                 >
-                                  <FileCheck className="w-3.5 h-3.5 text-[#145A38]" />
+                                  <FileCheck className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                                   View POP
                                 </button>
                               )}
@@ -1913,7 +1926,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                   type="button"
                                   disabled={updatingOrderId === order.id}
                                   onClick={() => handleUpdatePaymentStatus(order, 'paid')}
-                                  className="px-3 py-1.5 bg-[#145A38] hover:bg-[#0B3D2B] text-white rounded-xl font-bold text-xs flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                                  className="px-3 py-1.5 bg-[#16181D] hover:bg-black dark:bg-[#B7E36D] dark:hover:bg-[#a6d658] text-white dark:text-[#101114] rounded-xl font-bold text-xs flex items-center gap-1 cursor-pointer disabled:opacity-50"
                                 >
                                   <Check className="w-3.5 h-3.5" />
                                   Confirm Payment
@@ -1932,7 +1945,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                       })
                                     }
                                     placeholder="Rejection reason..."
-                                    className="px-2.5 py-1.5 bg-white border border-[#0B3D2B]/20 rounded-xl text-base sm:text-xs flex-1 min-w-0"
+                                    className="px-2.5 py-1.5 fb-input rounded-xl text-base sm:text-xs flex-1 min-w-0"
                                   />
                                   <button
                                     type="button"
@@ -1944,7 +1957,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                         rejectReasonDrafts[order.id]
                                       )
                                     }
-                                    className="px-2.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-800 rounded-xl font-bold text-xs cursor-pointer"
+                                    className="px-2.5 py-1.5 bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 border border-rose-500/30 rounded-xl font-bold text-xs cursor-pointer"
                                   >
                                     Reject POP
                                   </button>
@@ -1973,15 +1986,15 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                             const hasRating = typeof ratingVal === 'number' && ratingVal >= 1;
 
                             return (
-                              <div className="p-3.5 rounded-2xl bg-[#DFF4E4]/45 border border-[#145A38]/15 text-xs space-y-1.5">
+                              <div className="p-3.5 rounded-2xl fb-glass-subtle text-xs space-y-1.5">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                   <div className="flex items-center gap-2">
-                                    <span className="font-bold text-[#062B1F] flex items-center gap-1">
+                                    <span className="font-bold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1">
                                       <Star className="w-3.5 h-3.5 text-[#F4D35E] fill-[#F4D35E]" />
                                       <span>Buyer Rating:</span>
                                     </span>
                                     {hasRating ? (
-                                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-[#F4D35E]/60 text-[#062B1F] font-bold text-[11px]">
+                                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-white/10 border border-amber-500/40 text-[#16181D] dark:text-[#F5F5F7] font-bold text-[11px]">
                                         <span className="flex items-center gap-0.5">
                                           {[1, 2, 3, 4, 5].map((st) => (
                                             <Star
@@ -1989,7 +2002,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                               className={`w-3 h-3 ${
                                                 st <= ratingVal!
                                                   ? 'fill-[#F4D35E] text-[#F4D35E]'
-                                                  : 'text-stone-300'
+                                                  : 'text-slate-300 dark:text-white/20'
                                               }`}
                                             />
                                           ))}
@@ -1997,16 +2010,16 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                         <span>{getRatingLabel(ratingVal!)}</span>
                                       </span>
                                     ) : (
-                                      <span className="px-2.5 py-0.5 rounded-full bg-white/80 text-[#0B3D2B]/70 font-bold text-[11px]">
+                                      <span className="px-2.5 py-0.5 rounded-full bg-slate-200/80 dark:bg-white/10 text-[#525B66] dark:text-[#A1A1AA] font-bold text-[11px]">
                                         Not Yet Rated
                                       </span>
                                     )}
                                   </div>
 
                                   {completionDate && (
-                                    <span className="text-[11px] text-[#0B3D2B]/70">
+                                    <span className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
                                       Completed:{' '}
-                                      <strong>
+                                      <strong className="text-[#16181D] dark:text-[#F5F5F7]">
                                         {new Date(completionDate).toLocaleDateString()}
                                       </strong>
                                     </span>
@@ -2014,7 +2027,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                 </div>
 
                                 {hasRating && commentText && (
-                                  <p className="text-[#062B1F] bg-white/90 px-3 py-2 rounded-xl border border-[#0B3D2B]/10">
+                                  <p className="text-[#16181D] dark:text-[#F5F5F7] bg-white/80 dark:bg-white/5 px-3 py-2 rounded-xl border border-slate-200/80 dark:border-white/10">
                                     &ldquo;{commentText}&rdquo;
                                   </p>
                                 )}
@@ -2023,10 +2036,10 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                           })()}
 
                         {/* Stage Transition Controls */}
-                        <div className="pt-2 border-t border-[#0B3D2B]/10 flex flex-wrap items-center justify-between gap-3">
+                        <div className="pt-2 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
                           {!isDone && !isCancelled ? (
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-xs font-semibold text-[#0B3D2B]/75 mr-1">
+                              <span className="text-xs font-semibold text-[#525B66] dark:text-[#A1A1AA] mr-1">
                                 Update Progress:
                               </span>
 
@@ -2042,7 +2055,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                       )
                                     }
                                     disabled={updatingOrderId === order.id}
-                                    className="px-3.5 py-1.5 bg-[#062B1F] hover:bg-[#145A38] text-[#A8E635] rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                                    className="px-3.5 py-1.5 bg-[#16181D] hover:bg-black dark:bg-[#B7E36D] dark:hover:bg-[#a6d658] text-[#B7E36D] dark:text-[#101114] rounded-xl text-xs font-bold transition-colors cursor-pointer"
                                   >
                                     Mark Packaged
                                   </button>
@@ -2056,7 +2069,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                       )
                                     }
                                     disabled={updatingOrderId === order.id}
-                                    className="px-3 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-800 rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                                    className="px-3 py-1.5 bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 border border-rose-500/30 rounded-xl text-xs font-bold transition-colors cursor-pointer"
                                   >
                                     Decline
                                   </button>
@@ -2076,7 +2089,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                         )
                                       }
                                       disabled={updatingOrderId === order.id}
-                                      className="px-3.5 py-1.5 bg-[#145A38] hover:bg-[#0B3D2B] text-white rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                                      className="px-3.5 py-1.5 bg-[#16181D] hover:bg-black dark:bg-[#B7E36D] dark:hover:bg-[#a6d658] text-white dark:text-[#101114] rounded-xl text-xs font-bold transition-colors cursor-pointer"
                                     >
                                       Mark Ready for Pickup
                                     </button>
@@ -2091,7 +2104,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                         )
                                       }
                                       disabled={updatingOrderId === order.id}
-                                      className="px-3.5 py-1.5 bg-[#F4D35E] hover:bg-[#e5c146] text-[#062B1F] rounded-xl text-xs font-bold transition-colors cursor-pointer"
+                                      className="px-3.5 py-1.5 bg-[#F4D35E] hover:bg-[#eab938] text-[#16181D] rounded-xl text-xs font-bold transition-colors cursor-pointer"
                                     >
                                       Mark Delivering
                                     </button>
@@ -2112,7 +2125,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                     )
                                   }
                                   disabled={updatingOrderId === order.id}
-                                  className="px-3.5 py-1.5 lg-cta-lime text-[#062B1F] rounded-xl text-xs font-extrabold transition-colors cursor-pointer"
+                                  className="px-3.5 py-1.5 fb-btn-accent text-[#16181D] rounded-xl text-xs font-extrabold transition-colors cursor-pointer"
                                 >
                                   {order.deliveryMethod === 'pickup'
                                     ? 'Mark Collected (Done)'
@@ -2121,7 +2134,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                               )}
                             </div>
                           ) : (
-                            <span className="text-xs font-semibold text-[#0B3D2B]/70">
+                            <span className="text-xs font-semibold text-[#525B66] dark:text-[#A1A1AA]">
                               {isDone ? 'Order completed' : 'Order closed'}
                             </span>
                           )}
@@ -2129,7 +2142,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                           <button
                             type="button"
                             onClick={() => onViewOrder(order)}
-                            className="text-xs font-bold text-[#145A38] hover:underline flex items-center gap-1 cursor-pointer"
+                            className="text-xs font-bold text-[#38765A] dark:text-[#B7E36D] hover:underline flex items-center gap-1 cursor-pointer"
                           >
                             Open Full Tracker
                             <ChevronRight className="w-3.5 h-3.5" />
@@ -2147,7 +2160,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
           {activeTab === 'products' && (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-lg font-extrabold text-[#062B1F]">
+                <h2 className="text-lg font-extrabold text-[#16181D] dark:text-[#F5F5F7]">
                   Your Agricultural Product Inventory
                 </h2>
                 <LiquidGlassButton variant="lime" size="sm" onClick={onOpenAddProduct}>
@@ -2158,7 +2171,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
 
               <LiquidGlassCard variant="light" className="overflow-hidden">
                 {/* Mobile Card List (below md) */}
-                <div className="md:hidden divide-y divide-[#0B3D2B]/10">
+                <div className="md:hidden divide-y divide-slate-200/80 dark:divide-white/10">
                   {filteredProducts.map((prod) => (
                     <div key={prod.id} className="p-3.5 space-y-2.5">
                       <div className="flex items-start justify-between gap-2.5">
@@ -2166,11 +2179,11 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                           <img
                             src={prod.images[0]}
                             alt=""
-                            className="w-12 h-12 rounded-xl object-cover bg-[#DFF4E4] shrink-0"
+                            className="w-12 h-12 rounded-xl object-cover bg-slate-200 dark:bg-white/10 shrink-0"
                           />
                           <div className="min-w-0">
-                            <div className="font-bold text-[#062B1F] text-sm truncate">{prod.name}</div>
-                            <div className="text-[11px] text-[#0B3D2B]/70 truncate">
+                            <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm truncate">{prod.name}</div>
+                            <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] truncate">
                               {prod.categoryName} · {prod.isOrganic ? 'Organic · ' : ''}Min {prod.minOrderQuantity} {prod.unit}
                             </div>
                           </div>
@@ -2180,10 +2193,10 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                           onClick={() => handleToggleProductStatus(prod.id, prod.availability)}
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 cursor-pointer ${
                             prod.availability === 'available'
-                              ? 'bg-[#DFF4E4] text-[#0B3D2B]'
+                              ? 'bg-[#B7E36D]/25 text-[#38765A] dark:text-[#B7E36D]'
                               : prod.availability === 'low_stock'
-                                ? 'bg-[#F4D35E]/35 text-[#062B1F]'
-                                : 'bg-stone-200 text-stone-700'
+                                ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                                : 'bg-slate-200 dark:bg-white/10 text-[#525B66] dark:text-[#A1A1AA]'
                           }`}
                         >
                           {prod.availability.replace(/_/g, ' ')}
@@ -2192,11 +2205,11 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
 
                       <div className="flex items-center justify-between gap-2 pt-1">
                         <div className="text-xs tabular-nums space-x-2">
-                          <span className="font-extrabold text-[#062B1F]">
+                          <span className="font-extrabold text-[#16181D] dark:text-[#F5F5F7]">
                             {formatCurrency(prod.price)}{' '}
-                            <span className="text-[#0B3D2B]/60 font-normal">/ {prod.unit}</span>
+                            <span className="text-[#68717C] dark:text-[#8B929C] font-normal">/ {prod.unit}</span>
                           </span>
-                          <span className={prod.quantityAvailable < 10 ? 'text-amber-700 font-bold' : 'text-[#0B3D2B]/80 font-semibold'}>
+                          <span className={prod.quantityAvailable < 10 ? 'text-amber-600 dark:text-amber-400 font-bold' : 'text-[#525B66] dark:text-[#A1A1AA] font-semibold'}>
                             · {prod.quantityAvailable} {prod.unit} left
                           </span>
                         </div>
@@ -2205,7 +2218,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                           <button
                             type="button"
                             onClick={() => onViewProduct(prod)}
-                            className="p-2 rounded-xl text-[#0B3D2B]/70 hover:text-[#062B1F] hover:bg-[#DFF4E4]/60 cursor-pointer"
+                            className="p-2 rounded-xl text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7] hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
                             title="Preview"
                           >
                             <Eye className="w-4 h-4" />
@@ -2213,7 +2226,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                           <button
                             type="button"
                             onClick={() => onEditProduct(prod)}
-                            className="p-2 rounded-xl text-[#145A38] hover:bg-[#DFF4E4]/60 cursor-pointer"
+                            className="p-2 rounded-xl text-[#38765A] dark:text-[#B7E36D] hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
                             title="Edit Listing"
                           >
                             <Edit2 className="w-4 h-4" />
@@ -2230,7 +2243,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteProdId(null)}
-                                className="px-2 py-1 rounded-lg bg-stone-200 text-stone-700 text-[11px] font-bold cursor-pointer"
+                                className="px-2 py-1 rounded-lg fb-btn-glass text-[11px] font-bold cursor-pointer"
                               >
                                 Cancel
                               </button>
@@ -2239,7 +2252,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteProdId(prod.id)}
-                              className="p-2 rounded-xl text-rose-500 hover:bg-rose-50 cursor-pointer"
+                              className="p-2 rounded-xl text-rose-500 hover:bg-rose-500/10 cursor-pointer"
                               title="Delete"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -2254,7 +2267,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                 {/* Desktop Table (md and up) */}
                 <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-[#062B1F] text-[#DFF4E4] font-bold uppercase tracking-wider text-[11px]">
+                    <thead className="bg-white/35 dark:bg-white/5 text-[#2B3440] dark:text-white/90 font-bold uppercase tracking-wider text-[11px] border-b border-white/60 dark:border-white/10">
                       <tr>
                         <th className="px-4 py-3.5">Product</th>
                         <th className="px-4 py-3.5">Category</th>
@@ -2264,41 +2277,41 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                         <th className="px-4 py-3.5 text-right">Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#0B3D2B]/10">
+                    <tbody className="divide-y divide-slate-900/6 dark:divide-white/10">
                       {filteredProducts.map((prod) => (
                         <tr
                           key={prod.id}
-                          className="hover:bg-[#DFF4E4]/35 transition-colors"
+                          className="hover:bg-white/35 dark:hover:bg-white/5 transition-colors"
                         >
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-3">
                               <img
                                 src={prod.images[0]}
                                 alt=""
-                                className="w-10 h-10 rounded-xl object-cover bg-[#DFF4E4] shrink-0"
+                                className="w-10 h-10 rounded-xl object-cover bg-slate-200 dark:bg-white/10 shrink-0"
                               />
                               <div>
-                                <div className="font-bold text-[#062B1F] text-sm">{prod.name}</div>
-                                <div className="text-[11px] text-[#0B3D2B]/65">
+                                <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm">{prod.name}</div>
+                                <div className="text-[11px] text-[#68717C] dark:text-[#8B929C]">
                                   {prod.isOrganic ? 'Organic • ' : ''}Min order:{' '}
                                   {prod.minOrderQuantity} {prod.unit}
                                 </div>
                               </div>
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-[#0B3D2B]/80 font-medium">
+                          <td className="px-4 py-3 text-[#525B66] dark:text-[#A1A1AA] font-medium">
                             {prod.categoryName}
                           </td>
-                          <td className="px-4 py-3 font-extrabold text-[#062B1F] tabular-nums">
+                          <td className="px-4 py-3 font-extrabold text-[#16181D] dark:text-[#F5F5F7] tabular-nums">
                             {formatCurrency(prod.price)}{' '}
-                            <span className="text-[#0B3D2B]/60 font-normal">/ {prod.unit}</span>
+                            <span className="text-[#68717C] dark:text-[#8B929C] font-normal">/ {prod.unit}</span>
                           </td>
                           <td className="px-4 py-3 font-semibold tabular-nums">
                             <span
                               className={
                                 prod.quantityAvailable < 10
-                                  ? 'text-amber-700 font-bold'
-                                  : 'text-[#062B1F]'
+                                  ? 'text-amber-600 dark:text-amber-400 font-bold'
+                                  : 'text-[#16181D] dark:text-[#F5F5F7]'
                               }
                             >
                               {prod.quantityAvailable} {prod.unit}
@@ -2310,10 +2323,10 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                               onClick={() => handleToggleProductStatus(prod.id, prod.availability)}
                               className={`px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                                 prod.availability === 'available'
-                                  ? 'bg-[#DFF4E4] text-[#0B3D2B] hover:bg-[#c8ebd0]'
+                                  ? 'bg-[#B7E36D]/25 text-[#38765A] dark:text-[#B7E36D] hover:bg-[#B7E36D]/35'
                                   : prod.availability === 'low_stock'
-                                    ? 'bg-[#F4D35E]/35 text-[#062B1F] hover:bg-[#F4D35E]/55'
-                                    : 'bg-stone-200 text-stone-700 hover:bg-stone-300'
+                                    ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300 hover:bg-amber-500/25'
+                                    : 'bg-slate-200 dark:bg-white/10 text-[#525B66] dark:text-[#A1A1AA]'
                               }`}
                               title="Click to toggle availability status"
                             >
@@ -2325,7 +2338,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onViewProduct(prod)}
-                                className="p-1.5 rounded-lg text-[#0B3D2B]/70 hover:text-[#062B1F] hover:bg-[#DFF4E4]/60 cursor-pointer"
+                                className="p-1.5 rounded-lg text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7] hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
                                 title="Preview"
                               >
                                 <Eye className="w-4 h-4" />
@@ -2333,7 +2346,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onEditProduct(prod)}
-                                className="p-1.5 rounded-lg text-[#145A38] hover:bg-[#DFF4E4]/60 cursor-pointer"
+                                className="p-1.5 rounded-lg text-[#38765A] dark:text-[#B7E36D] hover:bg-slate-100 dark:hover:bg-white/10 cursor-pointer"
                                 title="Edit Listing"
                               >
                                 <Edit2 className="w-4 h-4" />
@@ -2350,7 +2363,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => setConfirmDeleteProdId(null)}
-                                    className="px-2 py-1 rounded-lg bg-stone-200 text-stone-700 text-[11px] font-bold cursor-pointer"
+                                    className="px-2 py-1 rounded-lg fb-btn-glass text-[11px] font-bold cursor-pointer"
                                   >
                                     Cancel
                                   </button>
@@ -2359,7 +2372,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteProdId(prod.id)}
-                                  className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 cursor-pointer"
+                                  className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10 cursor-pointer"
                                   title="Delete"
                                 >
                                   <Trash2 className="w-4 h-4" />
@@ -2396,17 +2409,17 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
           {/* TAB: ADVERTISING & HOT DEALS */}
           {activeTab === 'advertising' && (
             <LiquidGlassCard variant="light" className="p-4 sm:p-8 space-y-5 sm:space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#0B3D2B]/10 pb-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-white/10 pb-5">
                 <div>
                   <div className="flex items-center gap-2">
                     <Flame className="w-5 h-5 text-[#E5A91A] fill-[#F4D35E]" />
-                    <h2 className="text-xl font-extrabold text-[#062B1F]">
+                    <h2 className="text-xl font-extrabold text-[#16181D] dark:text-[#F5F5F7]">
                       {user?.role === 'fodder_supplier'
                         ? 'Fodder & Feed Advertising Portal'
                         : 'Farmer Advertising & Hot Deals Portal'}
                     </h2>
                   </div>
-                  <p className="text-xs text-[#0B3D2B]/75 mt-1">
+                  <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-1">
                     Advertise your{' '}
                     {user?.role === 'fodder_supplier' ? 'fodder & animal feed' : 'produce'} on the
                     marketplace homepage with flat $1.00/day pricing and admin proof-of-payment
@@ -2424,32 +2437,32 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="p-4 rounded-2xl bg-[#F4D35E]/20 border border-[#F4D35E]/50 space-y-1.5">
-                  <div className="font-bold text-[#062B1F] text-xs flex items-center gap-1.5">
-                    <DollarSign className="w-4 h-4 text-[#145A38]" />
+                <div className="p-4 rounded-2xl bg-amber-500/12 border border-amber-500/25 space-y-1.5">
+                  <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs flex items-center gap-1.5">
+                    <DollarSign className="w-4 h-4 text-amber-600 dark:text-amber-300" />
                     <span>Affordable Flat Fee</span>
                   </div>
-                  <p className="text-xs text-[#0B3D2B]/80">
-                    Only <strong>$1.00 per day</strong> with a custom duration slider up to 30 days.
+                  <p className="text-xs text-[#525B66] dark:text-[#A1A1AA]">
+                    Only <strong className="text-[#16181D] dark:text-[#F5F5F7]">$1.00 per day</strong> with a custom duration slider up to 30 days.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#DFF4E4]/70 border border-[#145A38]/20 space-y-1.5">
-                  <div className="font-bold text-[#062B1F] text-xs flex items-center gap-1.5">
-                    <ShieldCheck className="w-4 h-4 text-[#145A38]" />
+                <div className="p-4 rounded-2xl bg-[#B7E36D]/15 border border-[#B7E36D]/30 space-y-1.5">
+                  <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs flex items-center gap-1.5">
+                    <ShieldCheck className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                     <span>Verified POP Approvals</span>
                   </div>
-                  <p className="text-xs text-[#0B3D2B]/80">
+                  <p className="text-xs text-[#525B66] dark:text-[#A1A1AA]">
                     Upload your EcoCash or InnBucks payment receipt for admin review.
                   </p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white/80 border border-[#0B3D2B]/12 space-y-1.5">
-                  <div className="font-bold text-[#062B1F] text-xs flex items-center gap-1.5">
-                    <Flame className="w-4 h-4 text-[#145A38]" />
+                <div className="p-4 rounded-2xl fb-glass-subtle space-y-1.5">
+                  <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs flex items-center gap-1.5">
+                    <Flame className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                     <span>Homepage Featured Visibility</span>
                   </div>
-                  <p className="text-xs text-[#0B3D2B]/80">
+                  <p className="text-xs text-[#525B66] dark:text-[#A1A1AA]">
                     Approved campaigns appear prominently in the Featured Advertisements section.
                   </p>
                 </div>
@@ -2461,7 +2474,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                   size="md"
                   onClick={() => setShowAdvertModal(true)}
                 >
-                  <Megaphone className="w-4 h-4 text-[#A8E635]" />
+                  <Megaphone className="w-4 h-4" />
                   <span>Open Ad Request Manager &amp; Status Trackers</span>
                 </LiquidGlassButton>
               </div>
@@ -2471,12 +2484,12 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
           {/* TAB: PROFILE & SETTINGS */}
           {activeTab === 'profile' && (
             <LiquidGlassCard variant="light" className="p-4 sm:p-8 space-y-5 sm:space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#0B3D2B]/10 pb-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-white/10 pb-5">
                 <div>
-                  <h2 className="text-xl font-extrabold text-[#062B1F]">
+                  <h2 className="text-xl font-extrabold text-[#16181D] dark:text-[#F5F5F7]">
                     Farm &amp; Producer Profile Settings
                   </h2>
-                  <p className="text-xs text-[#0B3D2B]/75 mt-1">
+                  <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-1">
                     Your public producer profile, protected identity details, and farm dispatch information
                   </p>
                 </div>
@@ -2514,77 +2527,77 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
               </div>
 
               {inlineProfileSuccess && (
-                <div className="p-3.5 rounded-2xl bg-[#DFF4E4]/90 border border-[#145A38]/25 text-[#062B1F] font-bold text-xs flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#145A38] shrink-0" />
+                <div className="p-3.5 rounded-2xl bg-[#B7E36D]/20 border border-[#B7E36D]/40 text-[#16181D] dark:text-[#F5F5F7] font-bold text-xs flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                   <span>{inlineProfileSuccess}</span>
                 </div>
               )}
 
               {inlineProfileError && (
-                <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-800 font-semibold text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                <div className="p-3.5 rounded-2xl bg-rose-500/12 border border-rose-500/30 text-rose-700 dark:text-rose-300 font-semibold text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
                   <span>{inlineProfileError}</span>
                 </div>
               )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-5 rounded-2xl bg-[#DFF4E4]/45 border border-[#145A38]/15 space-y-4 text-xs">
-                  <div className="font-bold text-[#062B1F] text-sm flex items-center justify-between gap-2">
+                <div className="p-5 rounded-2xl fb-glass-subtle space-y-4 text-xs">
+                  <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm flex items-center justify-between gap-2">
                     <span className="flex items-center gap-2">
-                      <Lock className="w-4 h-4 text-[#145A38]" />
+                      <Lock className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                       <span>Producer Identity &amp; Contacts</span>
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/80 text-[#0B3D2B] border border-[#0B3D2B]/15">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold fb-btn-glass">
                       Protected
                     </span>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2 py-1.5 border-b border-[#0B3D2B]/10">
-                      <span className="text-[#0B3D2B]/70 flex items-center gap-1.5">
-                        <UserIcon className="w-3.5 h-3.5 text-[#145A38]" />
+                    <div className="flex items-center justify-between gap-2 py-1.5 border-b border-slate-200/80 dark:border-white/10">
+                      <span className="text-[#525B66] dark:text-[#A1A1AA] flex items-center gap-1.5">
+                        <UserIcon className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                         Producer Full Name:
                       </span>
-                      <span className="font-bold text-[#062B1F] inline-flex items-center gap-1.5">
+                      <span className="font-bold text-[#16181D] dark:text-[#F5F5F7] inline-flex items-center gap-1.5">
                         <span>{user?.name}</span>
-                        <Lock className="w-3 h-3 text-[#0B3D2B]/50" />
+                        <Lock className="w-3 h-3 text-[#68717C] dark:text-[#8B929C]" />
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 py-1.5 border-b border-[#0B3D2B]/10">
-                      <span className="text-[#0B3D2B]/70 flex items-center gap-1.5">
-                        <Phone className="w-3.5 h-3.5 text-[#145A38]/60" />
+                    <div className="flex items-center justify-between gap-2 py-1.5 border-b border-slate-200/80 dark:border-white/10">
+                      <span className="text-[#525B66] dark:text-[#A1A1AA] flex items-center gap-1.5">
+                        <Phone className="w-3.5 h-3.5 text-[#68717C] dark:text-[#8B929C]" />
                         Contact Phone:
                       </span>
-                      <span className="font-bold text-[#062B1F] inline-flex items-center gap-1.5">
+                      <span className="font-bold text-[#16181D] dark:text-[#F5F5F7] inline-flex items-center gap-1.5">
                         <span>{user?.phone || 'Not set'}</span>
-                        <Lock className="w-3 h-3 text-[#0B3D2B]/50" />
+                        <Lock className="w-3 h-3 text-[#68717C] dark:text-[#8B929C]" />
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 py-1.5 border-b border-[#0B3D2B]/10">
-                      <span className="text-[#0B3D2B]/70 flex items-center gap-1.5">
-                        <Phone className="w-3.5 h-3.5 text-[#145A38]" />
+                    <div className="flex items-center justify-between gap-2 py-1.5 border-b border-slate-200/80 dark:border-white/10">
+                      <span className="text-[#525B66] dark:text-[#A1A1AA] flex items-center gap-1.5">
+                        <Phone className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                         WhatsApp Direct:
                       </span>
-                      <span className="font-bold text-[#062B1F]">
+                      <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">
                         {user?.farmerProfile?.whatsapp || user?.phone || 'Not set'}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between gap-2 py-1.5">
-                      <span className="text-[#0B3D2B]/70 flex items-center gap-1.5">
-                        <Mail className="w-3.5 h-3.5 text-[#145A38]/60" />
+                      <span className="text-[#525B66] dark:text-[#A1A1AA] flex items-center gap-1.5">
+                        <Mail className="w-3.5 h-3.5 text-[#68717C] dark:text-[#8B929C]" />
                         Email Address:
                       </span>
-                      <span className="font-semibold text-[#062B1F] truncate max-w-[200px]">
+                      <span className="font-semibold text-[#16181D] dark:text-[#F5F5F7] truncate max-w-[200px]">
                         {user?.email}
                       </span>
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-[#0B3D2B]/10 space-y-2.5">
-                    <p className="text-[11px] text-[#0B3D2B]/80 leading-relaxed">
+                  <div className="pt-2 border-t border-slate-200/80 dark:border-white/10 space-y-2.5">
+                    <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] leading-relaxed">
                       Full name and phone number can only be changed through FarmBridge Support.
                     </p>
                     {isSellerRole(user?.role) && (
@@ -2592,44 +2605,44 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                         type="button"
                         id="farmer-contact-support-btn"
                         onClick={() => setShowSupportModal(true)}
-                        className="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-[#DFF4E4] border border-[#145A38]/25 text-[#062B1F] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        className="w-full py-2.5 px-3 rounded-xl fb-btn-glass font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        <Headphones className="w-3.5 h-3.5 text-[#145A38]" />
+                        <Headphones className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                         <span>Contact Support to Update Details</span>
                       </button>
                     )}
                   </div>
                 </div>
 
-                <div className="p-5 rounded-2xl bg-[#DFF4E4]/45 border border-[#145A38]/15 space-y-4 text-xs">
-                  <div className="font-bold text-[#062B1F] text-sm flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-[#145A38]" />
+                <div className="p-5 rounded-2xl fb-glass-subtle space-y-4 text-xs">
+                  <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                     <span>Farm Location &amp; Land Area</span>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between py-1.5 border-b border-[#0B3D2B]/10">
-                      <span className="text-[#0B3D2B]/70">Farm Brand Name:</span>
-                      <span className="font-bold text-[#062B1F]">{farmDisplayName}</span>
+                    <div className="flex items-center justify-between py-1.5 border-b border-slate-200/80 dark:border-white/10">
+                      <span className="text-[#525B66] dark:text-[#A1A1AA]">Farm Brand Name:</span>
+                      <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{farmDisplayName}</span>
                     </div>
 
-                    <div className="flex items-center justify-between py-1.5 border-b border-[#0B3D2B]/10">
-                      <span className="text-[#0B3D2B]/70">Province &amp; City:</span>
-                      <span className="font-bold text-[#062B1F]">
+                    <div className="flex items-center justify-between py-1.5 border-b border-slate-200/80 dark:border-white/10">
+                      <span className="text-[#525B66] dark:text-[#A1A1AA]">Province &amp; City:</span>
+                      <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">
                         {user?.location?.city || 'Harare'}, {user?.location?.province || 'Harare'}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between py-1.5 border-b border-[#0B3D2B]/10">
-                      <span className="text-[#0B3D2B]/70">Farm Size / Area:</span>
-                      <span className="font-bold text-[#062B1F]">
+                    <div className="flex items-center justify-between py-1.5 border-b border-slate-200/80 dark:border-white/10">
+                      <span className="text-[#525B66] dark:text-[#A1A1AA]">Farm Size / Area:</span>
+                      <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">
                         {user?.farmerProfile?.farmSize || '15 Hectares'}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between py-1.5">
-                      <span className="text-[#0B3D2B]/70">Dispatch Address:</span>
-                      <span className="font-semibold text-[#062B1F] text-right truncate max-w-[200px]">
+                      <span className="text-[#525B66] dark:text-[#A1A1AA]">Dispatch Address:</span>
+                      <span className="font-semibold text-[#16181D] dark:text-[#F5F5F7] text-right truncate max-w-[200px]">
                         {user?.farmerProfile?.address || 'Direct Farm Gate'}
                       </span>
                     </div>
@@ -2641,13 +2654,13 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
               {isProfileEditExpanded && (
                 <form
                   onSubmit={handleSaveInlineProfile}
-                  className="p-3.5 sm:p-5 rounded-2xl bg-white/80 border border-[#145A38]/20 space-y-3.5 sm:space-y-4 text-xs"
+                  className="p-3.5 sm:p-5 rounded-2xl fb-glass-subtle space-y-3.5 sm:space-y-4 text-xs"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-[#0B3D2B]/10 pb-3">
-                    <div className="font-extrabold text-[#062B1F] text-sm">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-200/80 dark:border-white/10 pb-3">
+                    <div className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm">
                       Edit Editable Farm &amp; Dispatch Information
                     </div>
-                    <span className="text-[11px] text-[#0B3D2B]/65">
+                    <span className="text-[11px] text-[#68717C] dark:text-[#8B929C]">
                       Name &amp; phone stay locked for buyer trust
                     </span>
                   </div>
@@ -2655,8 +2668,8 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                   {/* Read-only locked fields reminder */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="font-bold text-[#062B1F] mb-1 flex items-center gap-1">
-                        <Lock className="w-3 h-3 text-[#145A38]" />
+                      <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] mb-1 flex items-center gap-1">
+                        <Lock className="w-3 h-3 text-[#38765A] dark:text-[#B7E36D]" />
                         <span>Producer Full Name</span>
                       </label>
                       <input
@@ -2664,12 +2677,12 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                         value={user?.name || ''}
                         disabled
                         readOnly
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-stone-100 border border-[#062B1F]/10 text-base sm:text-xs text-[#062B1F]/70 cursor-not-allowed"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-base sm:text-xs text-[#68717C] dark:text-[#8B929C] cursor-not-allowed"
                       />
                     </div>
                     <div>
-                      <label className="font-bold text-[#062B1F] mb-1 flex items-center gap-1">
-                        <Lock className="w-3 h-3 text-[#145A38]" />
+                      <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] mb-1 flex items-center gap-1">
+                        <Lock className="w-3 h-3 text-[#38765A] dark:text-[#B7E36D]" />
                         <span>Contact Phone Number</span>
                       </label>
                       <input
@@ -2677,27 +2690,27 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                         value={user?.phone || ''}
                         disabled
                         readOnly
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-stone-100 border border-[#062B1F]/10 text-base sm:text-xs text-[#062B1F]/70 cursor-not-allowed"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-base sm:text-xs text-[#68717C] dark:text-[#8B929C] cursor-not-allowed"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="font-bold text-[#062B1F] block mb-1">
+                      <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                         Farm / Business Name *
                       </label>
                       <input
                         type="text"
                         value={editFarmName}
                         onChange={(e) => setEditFarmName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                        className="w-full px-3.5 py-2.5 rounded-xl fb-input text-base sm:text-xs"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="font-bold text-[#062B1F] block mb-1">
+                      <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                         Farm Size / Area
                       </label>
                       <input
@@ -2705,16 +2718,16 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                         value={editFarmSize}
                         onChange={(e) => setEditFarmSize(e.target.value)}
                         placeholder="e.g. 25 Hectares"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                        className="w-full px-3.5 py-2.5 rounded-xl fb-input text-base sm:text-xs"
                       />
                     </div>
 
                     <div>
-                      <label className="font-bold text-[#062B1F] block mb-1">Province *</label>
+                      <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Province *</label>
                       <select
                         value={editProvince}
                         onChange={(e) => setEditProvince(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                        className="w-full px-3.5 py-2.5 rounded-xl fb-input text-base sm:text-xs"
                       >
                         {[
                           'Harare',
@@ -2736,20 +2749,20 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                     </div>
 
                     <div>
-                      <label className="font-bold text-[#062B1F] block mb-1">
+                      <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                         City / District *
                       </label>
                       <input
                         type="text"
                         value={editCity}
                         onChange={(e) => setEditCity(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                        className="w-full px-3.5 py-2.5 rounded-xl fb-input text-base sm:text-xs"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="font-bold text-[#062B1F] block mb-1">
+                      <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                         WhatsApp Direct
                       </label>
                       <input
@@ -2757,12 +2770,12 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                         value={editWhatsapp}
                         onChange={(e) => setEditWhatsapp(e.target.value)}
                         placeholder="+263 77 ..."
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                        className="w-full px-3.5 py-2.5 rounded-xl fb-input text-base sm:text-xs"
                       />
                     </div>
 
                     <div>
-                      <label className="font-bold text-[#062B1F] block mb-1">
+                      <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                         Dispatch / Collection Address *
                       </label>
                       <input
@@ -2770,14 +2783,14 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                         value={editAddress}
                         onChange={(e) => setEditAddress(e.target.value)}
                         placeholder="Plot number, road, farm gate..."
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                        className="w-full px-3.5 py-2.5 rounded-xl fb-input text-base sm:text-xs"
                         required
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="font-bold text-[#062B1F] block mb-1">
+                    <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                       Farm Bio / Description
                     </label>
                     <textarea
@@ -2785,7 +2798,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                       value={editBio}
                       onChange={(e) => setEditBio(e.target.value)}
                       placeholder="Describe your farm practices, harvest freshness, and delivery options..."
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                      className="w-full px-3.5 py-2.5 rounded-xl fb-input text-base sm:text-xs"
                     />
                   </div>
 
@@ -2818,12 +2831,12 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
               )}
 
               {/* Account Management / Danger Zone */}
-              <div className="pt-5 border-t border-[#0B3D2B]/10 flex items-center justify-between gap-4">
+              <div className="pt-5 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0B3D2B]/55">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#68717C] dark:text-[#8B929C]">
                     Account Management
                   </div>
-                  <p className="text-[11px] text-[#0B3D2B]/70">
+                  <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
                     Need to permanently close your FarmBridge account? Active buyer orders must be
                     completed first.
                   </p>
@@ -2832,7 +2845,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
                   type="button"
                   id="farmer-settings-delete-account-btn"
                   onClick={() => setShowDeleteAccountModal(true)}
-                  className="text-xs font-medium text-rose-600 hover:text-rose-700 hover:underline shrink-0 cursor-pointer"
+                  className="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline shrink-0 cursor-pointer"
                 >
                   Delete Account
                 </button>
@@ -2852,23 +2865,23 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
             ? `Buyer: ${viewingPopOrder.buyerName} • ${getPaymentMethodLabel(viewingPopOrder.paymentMethod)}`
             : ''
         }
-        icon={<Receipt className="w-5 h-5 text-[#A8E635]" />}
+        icon={<Receipt className="w-5 h-5 text-[#B7E36D]" />}
         maxWidthClass="max-w-xl"
       >
         {viewingPopOrder && (
           <div className="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
-            <div className="grid grid-cols-2 gap-3 text-xs bg-[#DFF4E4]/50 p-3.5 rounded-2xl border border-[#145A38]/15 tabular-nums">
+            <div className="grid grid-cols-2 gap-3 text-xs fb-glass-subtle p-3.5 rounded-2xl tabular-nums text-[#525B66] dark:text-[#A1A1AA]">
               <div>
-                <strong>Amount Due:</strong> {formatCurrency(viewingPopOrder.totalAmount)}
+                <strong className="text-[#16181D] dark:text-[#F5F5F7]">Amount Due:</strong> {formatCurrency(viewingPopOrder.totalAmount)}
               </div>
               <div>
-                <strong>Reference:</strong> {viewingPopOrder.paymentReference || 'N/A'}
+                <strong className="text-[#16181D] dark:text-[#F5F5F7]">Reference:</strong> {viewingPopOrder.paymentReference || 'N/A'}
               </div>
               <div>
-                <strong>File:</strong> {viewingPopOrder.proofOfPaymentFileName || 'Payment Receipt'}
+                <strong className="text-[#16181D] dark:text-[#F5F5F7]">File:</strong> {viewingPopOrder.proofOfPaymentFileName || 'Payment Receipt'}
               </div>
               <div>
-                <strong>Status:</strong>{' '}
+                <strong className="text-[#16181D] dark:text-[#F5F5F7]">Status:</strong>{' '}
                 {
                   getPaymentStatusMeta(
                     viewingPopOrder.paymentStatus,
@@ -2878,7 +2891,7 @@ export const FarmerDashboard: React.FC<FarmerDashboardProps> = ({
               </div>
             </div>
 
-            <div className="max-h-96 overflow-auto rounded-2xl border border-[#0B3D2B]/15 bg-[#062B1F] flex items-center justify-center p-2">
+            <div className="max-h-96 overflow-auto rounded-2xl border border-slate-200 dark:border-white/10 bg-[#101114] flex items-center justify-center p-2">
               {viewingPopOrder.proofOfPaymentUrl?.startsWith('data:application/pdf') ? (
                 <iframe
                   src={viewingPopOrder.proofOfPaymentUrl}

@@ -384,7 +384,7 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
       isOpen
       onClose={onClose}
       maxWidthClass="max-w-2xl"
-      icon={<Flame className="w-5 h-5 text-[#F4D35E] fill-[#F4D35E]" />}
+      icon={<Flame className="w-5 h-5 text-amber-500 fill-amber-500" />}
       title="Hot Deals & Featured Promotions ($1/Day)"
       subtitle="Boost your harvest visibility on the marketplace homepage with verified admin approval"
     >
@@ -392,18 +392,18 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
       <span id="close-farmer-advert-modal-btn" className="sr-only" onClick={onClose} />
 
       {/* Tab Toggle Navigation */}
-      <div className="px-6 pt-3 bg-[#DFF4E4]/55 border-b border-[#145A38]/15 flex items-center gap-2 text-xs font-bold shrink-0">
+      <div className="px-4 sm:px-6 pt-3 bg-[#F5F6F8]/80 dark:bg-[#1F2227]/80 border-b border-slate-900/8 dark:border-white/10 flex items-center gap-2 text-xs font-bold shrink-0 overflow-x-auto">
         <button
           id="tab-request-advert-btn"
           type="button"
           onClick={() => setActiveTab('create')}
-          className={`px-4 py-2.5 rounded-t-2xl transition-all border-b-2 flex items-center gap-1.5 cursor-pointer ${
+          className={`px-4 py-2.5 rounded-t-2xl transition-all border-b-2 flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
             activeTab === 'create'
-              ? 'bg-white border-[#145A38] text-[#062B1F] shadow-xs'
-              : 'border-transparent text-[#0B3D2B]/70 hover:text-[#062B1F]'
+              ? 'bg-white dark:bg-[#24272C] border-[#38765A] dark:border-[#B7E36D] text-[#16181D] dark:text-[#F5F5F7] shadow-xs'
+              : 'border-transparent text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7]'
           }`}
         >
-          <Megaphone className="w-4 h-4 text-[#145A38]" />
+          <Megaphone className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
           <span>Request New Advertisement</span>
         </button>
 
@@ -411,15 +411,15 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
           id="tab-my-campaigns-btn"
           type="button"
           onClick={() => setActiveTab('my_campaigns')}
-          className={`px-4 py-2.5 rounded-t-2xl transition-all border-b-2 flex items-center gap-2 cursor-pointer ${
+          className={`px-4 py-2.5 rounded-t-2xl transition-all border-b-2 flex items-center gap-2 whitespace-nowrap cursor-pointer ${
             activeTab === 'my_campaigns'
-              ? 'bg-white border-[#145A38] text-[#062B1F] shadow-xs'
-              : 'border-transparent text-[#0B3D2B]/70 hover:text-[#062B1F]'
+              ? 'bg-white dark:bg-[#24272C] border-[#38765A] dark:border-[#B7E36D] text-[#16181D] dark:text-[#F5F5F7] shadow-xs'
+              : 'border-transparent text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7]'
           }`}
         >
-          <Clock className="w-4 h-4 text-[#145A38]" />
+          <Clock className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
           <span>Advertising Requests &amp; State</span>
-          <span className="px-1.5 py-0.5 rounded-full bg-[#062B1F] text-[#A8E635] text-[10px] tabular-nums">
+          <span className="px-1.5 py-0.5 rounded-full bg-[#B7E36D] text-[#101114] text-[10px] font-extrabold tabular-nums">
             {myAds.length}
           </span>
         </button>
@@ -427,17 +427,17 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
 
       {/* Tab 1: Create Request */}
       {activeTab === 'create' && (
-        <form onSubmit={handleSubmitAd} className="p-6 space-y-6 text-xs">
+        <form onSubmit={handleSubmitAd} className="p-4 sm:p-6 space-y-5 text-xs">
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <div className="p-3.5 rounded-xl bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 font-semibold flex items-center gap-2">
+              <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {formSuccess && (
-            <div className="p-4 rounded-xl bg-[#DFF4E4] border border-[#145A38]/30 text-[#062B1F] font-bold flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-[#145A38] shrink-0" />
+            <div className="p-4 rounded-xl bg-[#B7E36D]/20 border border-[#38765A]/25 dark:border-[#B7E36D]/35 text-[#16181D] dark:text-[#F5F5F7] font-bold flex items-center gap-2">
+              <CheckCircle2 className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
               <span>
                 Advertising request submitted successfully! Status is now:{' '}
                 <strong>Pending Admin Review</strong>
@@ -446,21 +446,21 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
           )}
 
           {/* Step 1: Select Produce */}
-          <div className="bg-[#DFF4E4]/45 p-4 rounded-2xl border border-[#145A38]/15 space-y-3">
-            <div className="flex items-center justify-between">
-              <label className="font-bold text-[#062B1F] flex items-center gap-1.5 text-xs uppercase tracking-wider">
-                <Tag className="w-4 h-4 text-[#145A38]" />
+          <div className="fb-glass-subtle p-4 rounded-2xl space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5 text-xs uppercase tracking-wider">
+                <Tag className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                 <span>1. Select Produce to Feature</span>
               </label>
               {hasProducts && (
-                <div className="flex items-center gap-1 bg-white/80 p-0.5 rounded-xl border border-[#0B3D2B]/12 text-[11px]">
+                <div className="flex items-center gap-1 fb-glass-subtle p-0.5 rounded-xl text-[11px]">
                   <button
                     type="button"
                     onClick={() => setProduceMode('catalog')}
                     className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                       produceMode === 'catalog'
-                        ? 'bg-[#062B1F] text-[#A8E635]'
-                        : 'text-[#0B3D2B]/70'
+                        ? 'bg-[#B7E36D] text-[#101114]'
+                        : 'text-[#525B66] dark:text-[#A1A1AA]'
                     }`}
                   >
                     Listed Products
@@ -470,8 +470,8 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                     onClick={() => setProduceMode('custom')}
                     className={`px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                       produceMode === 'custom'
-                        ? 'bg-[#062B1F] text-[#A8E635]'
-                        : 'text-[#0B3D2B]/70'
+                        ? 'bg-[#B7E36D] text-[#101114]'
+                        : 'text-[#525B66] dark:text-[#A1A1AA]'
                     }`}
                   >
                     Custom Harvest
@@ -490,8 +490,8 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                       onClick={() => setSelectedProductId(prod.id)}
                       className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center gap-3 ${
                         isSelected
-                          ? 'bg-[#DFF4E4] border-[#145A38] ring-2 ring-[#A8E635]/60 shadow-xs'
-                          : 'bg-white/85 border-[#0B3D2B]/12 hover:border-[#145A38]/40'
+                          ? 'bg-[#B7E36D]/16 border-[#38765A] dark:border-[#B7E36D] ring-1 ring-[#B7E36D]/60 shadow-xs'
+                          : 'bg-white/80 dark:bg-white/5 border-slate-900/10 dark:border-white/10 hover:border-[#38765A]/45 dark:hover:border-[#B7E36D]/45'
                       }`}
                     >
                       <img
@@ -500,16 +500,16 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                           'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800'
                         }
                         alt={prod.name}
-                        className="w-12 h-12 rounded-xl object-cover bg-white shrink-0"
+                        className="w-12 h-12 rounded-xl object-cover bg-white dark:bg-[#24272C] shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <div className="font-bold text-[#062B1F] truncate">{prod.name}</div>
-                        <div className="text-[#0B3D2B]/70 text-[11px] tabular-nums">
+                        <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] truncate">{prod.name}</div>
+                        <div className="text-[#525B66] dark:text-[#A1A1AA] text-[11px] tabular-nums">
                           ${prod.price.toFixed(2)} / {prod.unit} • Stock: {prod.quantityAvailable}
                         </div>
                       </div>
                       {isSelected && (
-                        <div className="w-5 h-5 rounded-full bg-[#145A38] text-[#A8E635] flex items-center justify-center shrink-0">
+                        <div className="w-5 h-5 rounded-full bg-[#B7E36D] text-[#101114] flex items-center justify-center shrink-0">
                           <Check className="w-3.5 h-3.5" />
                         </div>
                       )}
@@ -518,16 +518,16 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                 })}
               </div>
             ) : (
-              <div className="space-y-3 bg-white/85 p-4 rounded-2xl border border-[#0B3D2B]/12">
-                <div className="flex items-center gap-1.5 text-[#0B3D2B]/75 text-[11px]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#145A38] shrink-0" />
+              <div className="space-y-3 bg-white/80 dark:bg-white/5 p-4 rounded-2xl border border-slate-900/10 dark:border-white/10">
+                <div className="flex items-center gap-1.5 text-[#525B66] dark:text-[#A1A1AA] text-[11px]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                   <span>
                     Promote your harvest, bulk produce, or seasonal special direct to customers:
                   </span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="font-bold text-[#062B1F] block mb-1">
+                    <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                       Produce / Harvest Name *
                     </label>
                     <input
@@ -535,16 +535,16 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                       value={customProduceName}
                       onChange={(e) => setCustomProduceName(e.target.value)}
                       placeholder="e.g. Farm-Fresh Roma Tomatoes or Butternut"
-                      className="w-full px-3 py-2 rounded-xl border border-[#0B3D2B]/20 text-[#062B1F] font-semibold"
+                      className="fb-input w-full px-3 py-2 rounded-xl font-semibold text-base sm:text-xs"
                       required={produceMode === 'custom' || !hasProducts}
                     />
                   </div>
                   <div>
-                    <label className="font-bold text-[#062B1F] block mb-1">Category</label>
+                    <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Category</label>
                     <select
                       value={customCategory}
                       onChange={(e) => setCustomCategory(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-[#0B3D2B]/20 text-[#062B1F] bg-white"
+                      className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs"
                     >
                       <option value="Vegetables">Vegetables</option>
                       <option value="Fruits">Fruits</option>
@@ -559,7 +559,7 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="font-bold text-[#062B1F] block mb-1">
+                    <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                       Regular Price ($)
                     </label>
                     <input
@@ -568,17 +568,17 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                       value={customPrice}
                       onChange={(e) => setCustomPrice(e.target.value)}
                       placeholder="1.50"
-                      className="w-full px-3 py-2 rounded-xl border border-[#0B3D2B]/20 text-[#062B1F] font-bold"
+                      className="fb-input w-full px-3 py-2 rounded-xl font-bold tabular-nums text-base sm:text-xs"
                     />
                   </div>
                   <div>
-                    <label className="font-bold text-[#062B1F] block mb-1">Unit of Sale</label>
+                    <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Unit of Sale</label>
                     <input
                       type="text"
                       value={customUnit}
                       onChange={(e) => setCustomUnit(e.target.value)}
                       placeholder="kg, crate, bag, bunch"
-                      className="w-full px-3 py-2 rounded-xl border border-[#0B3D2B]/20 text-[#062B1F]"
+                      className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs"
                     />
                   </div>
                 </div>
@@ -587,20 +587,20 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
           </div>
 
           {/* Step 2: Campaign Duration Slider */}
-          <div className="bg-[#F4D35E]/20 p-5 rounded-3xl border border-[#F4D35E]/60 space-y-4">
-            <div className="flex items-center justify-between">
+          <div className="bg-amber-500/12 p-4 sm:p-5 rounded-3xl border border-amber-500/30 space-y-4">
+            <div className="flex items-center justify-between gap-3">
               <div>
-                <label className="font-extrabold text-[#062B1F] text-sm flex items-center gap-2">
-                  <Sliders className="w-4 h-4 text-[#145A38]" />
+                <label className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm flex items-center gap-2">
+                  <Sliders className="w-4 h-4 text-amber-600 dark:text-amber-300" />
                   <span>2. Campaign Duration &amp; Pricing Slider</span>
                 </label>
-                <p className="text-[#0B3D2B]/75 text-xs">
+                <p className="text-[#525B66] dark:text-[#A1A1AA] text-xs">
                   Flat promotional fee of <strong>$1.00 per day</strong> (Range: 1 to 30 days)
                 </p>
               </div>
-              <div className="text-right tabular-nums">
-                <div className="text-2xl font-black text-[#062B1F]">${totalFee.toFixed(2)}</div>
-                <div className="text-[11px] text-[#0B3D2B]/75 font-semibold">
+              <div className="text-right tabular-nums shrink-0">
+                <div className="text-2xl font-black text-[#16181D] dark:text-[#F5F5F7]">${totalFee.toFixed(2)}</div>
+                <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] font-semibold">
                   {days} {days === 1 ? 'day' : 'days'} @ $1/day
                 </div>
               </div>
@@ -615,14 +615,14 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                 step={1}
                 value={days}
                 onChange={(e) => setDays(Number(e.target.value))}
-                className="w-full h-2.5 bg-[#0B3D2B]/20 rounded-lg appearance-none cursor-pointer accent-[#145A38]"
+                className="w-full h-2.5 bg-slate-900/15 dark:bg-white/15 rounded-lg appearance-none cursor-pointer accent-[#38765A] dark:accent-[#B7E36D]"
               />
-              <div className="flex justify-between text-[11px] text-[#0B3D2B]/75 font-bold px-1 tabular-nums">
+              <div className="flex justify-between text-[11px] text-[#525B66] dark:text-[#A1A1AA] font-bold px-1 tabular-nums">
                 <span>1 Day ($1)</span>
                 <span>7 Days ($7)</span>
                 <span>14 Days ($14)</span>
                 <span>21 Days ($21)</span>
-                <span>30 Days ($30 max)</span>
+                <span>30 Days ($30)</span>
               </div>
             </div>
           </div>
@@ -630,19 +630,19 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
           {/* Step 3: Headline & Discount */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="font-bold text-[#062B1F] block mb-1">Deal Headline *</label>
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Deal Headline *</label>
               <input
                 type="text"
                 value={dealHeadline}
                 onChange={(e) => setDealHeadline(e.target.value)}
                 placeholder="e.g. 🔥 Flash 25% Off Farm-Fresh Roma Tomatoes!"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] font-semibold focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                className="fb-input w-full px-3.5 py-2.5 rounded-xl font-semibold text-base sm:text-xs"
                 required
               />
             </div>
 
             <div>
-              <label className="font-bold text-[#062B1F] block mb-1">
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                 Special Discount (%)
               </label>
               <div className="flex items-center gap-2">
@@ -653,8 +653,8 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                     onClick={() => handleDiscountChange(pct)}
                     className={`px-3 py-2 rounded-xl text-xs font-bold transition-all flex-1 cursor-pointer tabular-nums ${
                       discountPercentage === pct
-                        ? 'bg-[#062B1F] text-[#A8E635] shadow-xs'
-                        : 'bg-[#DFF4E4]/65 text-[#062B1F] hover:bg-[#DFF4E4]'
+                        ? 'bg-[#B7E36D] text-[#101114] shadow-xs'
+                        : 'fb-glass-subtle text-[#16181D] dark:text-[#F5F5F7] hover:bg-slate-900/8 dark:hover:bg-white/10'
                     }`}
                   >
                     {pct}%
@@ -666,22 +666,22 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="font-bold text-[#062B1F] block mb-1">
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                 Special Discount Price ($)
               </label>
               <div className="relative">
-                <DollarSign className="w-3.5 h-3.5 text-[#145A38] absolute left-3 top-1/2 -translate-y-1/2" />
+                <DollarSign className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="number"
                   step="0.01"
                   value={specialPrice}
                   onChange={(e) => setSpecialPrice(e.target.value)}
                   placeholder="1.20"
-                  className="w-full pl-8 pr-3 py-2 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] font-bold"
+                  className="fb-input w-full pl-8 pr-3 py-2 rounded-xl font-bold tabular-nums text-base sm:text-xs"
                 />
               </div>
               {produceMode === 'catalog' && selectedProduct && (
-                <p className="text-[10px] text-[#0B3D2B]/65 mt-1 tabular-nums">
+                <p className="text-[10px] text-[#525B66] dark:text-[#A1A1AA] mt-1 tabular-nums">
                   Standard regular price: ${selectedProduct.price.toFixed(2)} /{' '}
                   {selectedProduct.unit}
                 </p>
@@ -689,7 +689,7 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
             </div>
 
             <div>
-              <label className="font-bold text-[#062B1F] block mb-1">
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                 Deal Highlights / Promotion Notes
               </label>
               <input
@@ -697,47 +697,47 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                 value={dealDescription}
                 onChange={(e) => setDealDescription(e.target.value)}
                 placeholder="e.g. Plump sweet produce picked daily. Minimum order 10kg."
-                className="w-full px-3.5 py-2 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F]"
+                className="fb-input w-full px-3.5 py-2 rounded-xl text-base sm:text-xs"
               />
             </div>
           </div>
 
           {/* Step 4: POP Upload */}
-          <div className="bg-[#DFF4E4]/45 p-5 rounded-3xl border border-[#145A38]/15 space-y-4">
-            <div className="flex items-center justify-between">
-              <label className="font-extrabold text-[#062B1F] text-xs uppercase tracking-wider flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#145A38]" />
+          <div className="fb-glass-subtle p-4 sm:p-5 rounded-3xl space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-xs uppercase tracking-wider flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                 <span>3. Payment Method &amp; Proof of Payment (POP)</span>
               </label>
-              <span className="text-[#145A38] font-extrabold text-xs tabular-nums">
+              <span className="text-[#38765A] dark:text-[#B7E36D] font-extrabold text-xs tabular-nums">
                 Pay Exactly: ${totalFee.toFixed(2)}
               </span>
             </div>
 
-            <div className="p-3.5 bg-white/90 rounded-2xl border border-[#145A38]/20 text-[#062B1F] text-xs space-y-1">
-              <div className="font-bold text-[#145A38] mb-1 flex items-center gap-1.5">
-                <Info className="w-3.5 h-3.5 text-[#145A38]" />
+            <div className="p-3.5 bg-white/80 dark:bg-white/5 rounded-2xl border border-slate-900/10 dark:border-white/10 text-[#16181D] dark:text-[#F5F5F7] text-xs space-y-1">
+              <div className="font-bold text-[#38765A] dark:text-[#B7E36D] mb-1 flex items-center gap-1.5">
+                <Info className="w-3.5 h-3.5" />
                 <span>Direct FarmBridge Advertising Accounts:</span>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
                 <div>
-                  <strong>EcoCash Biller Code:</strong> 99482 (FarmBridge Ads) or 0772 900 112
+                  <strong className="text-[#16181D] dark:text-[#F5F5F7]">EcoCash Biller Code:</strong> 99482 (FarmBridge Ads) or 0772 900 112
                 </div>
                 <div>
-                  <strong>InnBucks Account:</strong> @AGROX-ADS (#99812)
+                  <strong className="text-[#16181D] dark:text-[#F5F5F7]">InnBucks Account:</strong> @AGROX-ADS (#99812)
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="font-bold text-[#062B1F] block mb-1">
+                <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                   Payment Method Used
                 </label>
                 <select
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value as any)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#0B3D2B]/20 text-[#062B1F] bg-white/90"
+                  className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
                 >
                   <option value="ecocash">EcoCash Mobile Money</option>
                   <option value="onemoney">OneMoney Mobile Wallet</option>
@@ -748,7 +748,7 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
               </div>
 
               <div>
-                <label className="font-bold text-[#062B1F] block mb-1">
+                <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                   Transaction Ref / Reference No.
                 </label>
                 <input
@@ -756,13 +756,13 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                   value={paymentReference}
                   onChange={(e) => setPaymentReference(e.target.value)}
                   placeholder="e.g. EC-88912-7741 or INB9904"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#0B3D2B]/20 text-[#062B1F] font-mono"
+                  className="fb-input w-full px-3.5 py-2.5 rounded-xl font-mono text-base sm:text-xs"
                 />
               </div>
             </div>
 
             <div>
-              <label className="font-bold text-[#062B1F] block mb-1">
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                 Upload Proof of Payment (POP Screenshot / PDF / Receipt) *
               </label>
 
@@ -772,8 +772,8 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                     {popUrl.startsWith('data:application/pdf') ||
                     popFileName.toLowerCase().endsWith('.pdf') ||
                     popUrl.toLowerCase().includes('.pdf') ? (
-                      <div className="w-20 h-20 rounded-xl border-2 border-[#145A38] shadow-xs bg-[#DFF4E4] flex flex-col items-center justify-center text-[#062B1F] p-2 text-center">
-                        <FileText className="w-7 h-7 text-[#145A38] mb-1" />
+                      <div className="w-20 h-20 rounded-xl border-2 border-[#38765A] dark:border-[#B7E36D] shadow-xs bg-[#B7E36D]/20 flex flex-col items-center justify-center text-[#16181D] dark:text-[#F5F5F7] p-2 text-center">
+                        <FileText className="w-7 h-7 text-[#38765A] dark:text-[#B7E36D] mb-1" />
                         <span className="text-[9px] font-bold leading-tight truncate w-full">
                           PDF POP
                         </span>
@@ -782,10 +782,10 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                       <img
                         src={popUrl}
                         alt="Proof of payment"
-                        className="w-20 h-20 rounded-xl object-cover border-2 border-[#145A38] shadow-xs bg-white"
+                        className="w-20 h-20 rounded-xl object-cover border-2 border-[#38765A] dark:border-[#B7E36D] shadow-xs bg-white dark:bg-[#24272C]"
                       />
                     )}
-                    <div className="absolute inset-0 bg-[#062B1F]/55 rounded-xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-[10px] font-bold">
+                    <div className="absolute inset-0 bg-black/55 rounded-xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white text-[10px] font-bold">
                       POP Ready
                     </div>
                   </div>
@@ -804,10 +804,10 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={isCompressingPop}
-                      className="px-4 py-2.5 bg-white hover:bg-[#DFF4E4]/50 text-[#062B1F] border-2 border-dashed border-[#145A38]/45 rounded-xl font-bold flex items-center gap-2 transition-colors flex-1 justify-center cursor-pointer disabled:opacity-50"
+                      className="fb-btn-glass px-4 py-2.5 border-2 border-dashed border-slate-900/20 dark:border-white/20 hover:border-[#38765A] dark:hover:border-[#B7E36D] rounded-xl font-bold flex items-center gap-2 transition-colors flex-1 justify-center cursor-pointer disabled:opacity-50"
                     >
-                      <Upload className="w-4 h-4 text-[#145A38]" />
-                      <span>
+                      <Upload className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
+                      <span className="truncate">
                         {isCompressingPop
                           ? `Uploading (${popUploadProgress}%)...`
                           : popFileName
@@ -819,7 +819,7 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                       <button
                         type="button"
                         onClick={handleCancelPopUpload}
-                        className="px-3 py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-[11px] hover:bg-rose-100 cursor-pointer shrink-0"
+                        className="px-3 py-2.5 rounded-xl bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/25 font-bold text-[11px] hover:bg-rose-500/25 cursor-pointer shrink-0"
                       >
                         Cancel
                       </button>
@@ -827,13 +827,13 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                   </div>
 
                   {popUploadNotice && !isCompressingPop && (
-                    <div className="text-[11px] text-[#145A38] font-bold flex items-center gap-1">
+                    <div className="text-[11px] text-[#38765A] dark:text-[#B7E36D] font-bold flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                       <span>{popUploadNotice}</span>
                     </div>
                   )}
 
-                  <div className="flex items-center gap-2 text-[11px] text-[#0B3D2B]/70 flex-wrap">
+                  <div className="flex items-center gap-2 text-[11px] text-[#525B66] dark:text-[#A1A1AA] flex-wrap">
                     <span className="font-bold">Sample POP:</span>
                     {SAMPLE_POP_RECEIPTS.map((s, idx) => (
                       <button
@@ -843,7 +843,7 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                           setPopUrl(s.url);
                           setPopFileName(s.name);
                         }}
-                        className="text-[#145A38] underline hover:text-[#062B1F] truncate cursor-pointer"
+                        className="text-[#38765A] dark:text-[#B7E36D] underline hover:opacity-80 truncate cursor-pointer"
                       >
                         {s.name}
                       </button>
@@ -855,10 +855,10 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
           </div>
 
           {/* Submit */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#0B3D2B]/10">
-            <div className="text-[#0B3D2B] text-xs tabular-nums">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-900/8 dark:border-white/10">
+            <div className="text-[#525B66] dark:text-[#A1A1AA] text-xs tabular-nums">
               Total Campaign Cost:{' '}
-              <strong className="text-[#062B1F] text-base">${totalFee.toFixed(2)}</strong> ({days}{' '}
+              <strong className="text-[#16181D] dark:text-[#F5F5F7] text-base">${totalFee.toFixed(2)}</strong> ({days}{' '}
               days)
             </div>
             <div className="flex items-center gap-2">
@@ -884,15 +884,15 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
 
       {/* Tab 2: My Campaigns */}
       {activeTab === 'my_campaigns' && (
-        <div className="p-6 space-y-4 text-xs">
+        <div className="p-4 sm:p-6 space-y-4 text-xs">
           <div className="flex items-center justify-between">
-            <h3 className="font-extrabold text-[#062B1F] text-sm">
+            <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm">
               Your Advertisement Requests History
             </h3>
             <button
               type="button"
               onClick={loadMyAds}
-              className="text-xs text-[#145A38] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs text-[#38765A] dark:text-[#B7E36D] font-bold hover:underline flex items-center gap-1 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Refresh Status
@@ -900,14 +900,14 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
           </div>
 
           {loadingAds ? (
-            <div className="py-12 text-center text-[#0B3D2B]/65">
+            <div className="py-12 text-center text-[#525B66] dark:text-[#A1A1AA]">
               Loading campaign statuses...
             </div>
           ) : myAds.length === 0 ? (
-            <div className="py-12 text-center text-[#0B3D2B]/75 bg-[#DFF4E4]/40 rounded-2xl border border-[#145A38]/15 space-y-2.5">
-              <Megaphone className="w-8 h-8 text-[#145A38]/40 mx-auto" />
-              <p className="font-bold text-[#062B1F]">No advertisement requests yet</p>
-              <p className="text-xs text-[#0B3D2B]/70">
+            <div className="py-12 text-center text-[#525B66] dark:text-[#A1A1AA] fb-glass-subtle rounded-2xl space-y-2.5">
+              <Megaphone className="w-8 h-8 text-[#525B66]/45 dark:text-[#A1A1AA]/45 mx-auto" />
+              <p className="font-bold text-[#16181D] dark:text-[#F5F5F7]">No advertisement requests yet</p>
+              <p className="text-xs">
                 Create your first $1/day Hot Deal to feature on the homepage.
               </p>
               <LiquidGlassButton
@@ -936,23 +936,23 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                 return (
                   <div
                     key={ad.id}
-                    className="bg-white/85 rounded-2xl border border-[#0B3D2B]/12 p-4 shadow-xs space-y-3"
+                    className="fb-glass-subtle rounded-2xl p-4 shadow-xs space-y-3"
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#0B3D2B]/10 pb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-900/8 dark:border-white/10 pb-3">
                       <div className="flex items-center gap-3">
                         {ad.productImage && (
                           <img
                             src={ad.productImage}
                             alt=""
                             referrerPolicy="no-referrer"
-                            className="w-12 h-12 rounded-xl object-cover bg-[#DFF4E4]"
+                            className="w-12 h-12 rounded-xl object-cover bg-white dark:bg-[#24272C]"
                           />
                         )}
                         <div>
-                          <div className="font-bold text-[#062B1F] text-sm">{ad.dealHeadline}</div>
-                          <div className="text-[11px] text-[#0B3D2B]/70 tabular-nums">
+                          <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm">{ad.dealHeadline}</div>
+                          <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] tabular-nums">
                             {ad.productName} • {daysCount} Days • Total:{' '}
-                            <strong>${totalCost.toFixed(2)}</strong>
+                            <strong className="text-[#16181D] dark:text-[#F5F5F7]">${totalCost.toFixed(2)}</strong>
                           </div>
                         </div>
                       </div>
@@ -971,30 +971,30 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-[#DFF4E4]/45 p-3 rounded-xl border border-[#145A38]/12 text-[11px] tabular-nums">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-white/70 dark:bg-white/5 p-3 rounded-xl border border-slate-900/8 dark:border-white/10 text-[11px] tabular-nums">
                       <div>
-                        <div className="text-[#0B3D2B]/65 font-medium">Start Date</div>
-                        <div className="font-bold text-[#062B1F]">
+                        <div className="text-[#525B66] dark:text-[#A1A1AA] font-medium">Start Date</div>
+                        <div className="font-bold text-[#16181D] dark:text-[#F5F5F7]">
                           {formatAdDate(lifecycle.startDateIso)}
                         </div>
                       </div>
                       <div>
-                        <div className="text-[#0B3D2B]/65 font-medium">Expiry Date</div>
-                        <div className="font-bold text-[#062B1F]">
+                        <div className="text-[#525B66] dark:text-[#A1A1AA] font-medium">Expiry Date</div>
+                        <div className="font-bold text-[#16181D] dark:text-[#F5F5F7]">
                           {formatAdDate(lifecycle.endDateIso)}
                         </div>
                       </div>
                       <div>
-                        <div className="text-[#0B3D2B]/65 font-medium">Remaining</div>
+                        <div className="text-[#525B66] dark:text-[#A1A1AA] font-medium">Remaining</div>
                         <div
                           className={`font-bold ${
                             lifecycle.effectiveStatus === 'active'
-                              ? 'text-[#145A38]'
+                              ? 'text-[#38765A] dark:text-[#B7E36D]'
                               : isExpired
-                                ? 'text-stone-500'
+                                ? 'text-[#525B66] dark:text-[#A1A1AA]'
                                 : isRejected
-                                  ? 'text-rose-600'
-                                  : 'text-amber-700'
+                                  ? 'text-rose-600 dark:text-rose-400'
+                                  : 'text-amber-700 dark:text-amber-300'
                           }`}
                         >
                           {lifecycle.remainingLabel}
@@ -1002,14 +1002,14 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-3 bg-white/70 rounded-xl border border-[#0B3D2B]/10 space-y-2">
+                    <div className="p-3 bg-white/60 dark:bg-white/4 rounded-xl border border-slate-900/8 dark:border-white/10 space-y-2">
                       <div className="flex items-center justify-between text-[11px] font-bold">
-                        <span className="text-[#145A38]">1. Pending</span>
+                        <span className="text-[#38765A] dark:text-[#B7E36D]">1. Pending</span>
                         <span
                           className={
                             isUnderReview || isApprovedOrActive || isExpired
-                              ? 'text-[#145A38]'
-                              : 'text-[#0B3D2B]/40'
+                              ? 'text-[#38765A] dark:text-[#B7E36D]'
+                              : 'text-[#525B66]/45 dark:text-[#A1A1AA]/45'
                           }
                         >
                           2. Approved / Active
@@ -1017,39 +1017,39 @@ export const FarmerAdvertModal: React.FC<FarmerAdvertModalProps> = ({
                         <span
                           className={
                             isExpired
-                              ? 'text-[#062B1F]'
+                              ? 'text-[#16181D] dark:text-[#F5F5F7]'
                               : isRejected
-                                ? 'text-rose-700'
-                                : 'text-[#0B3D2B]/40'
+                                ? 'text-rose-600 dark:text-rose-400'
+                                : 'text-[#525B66]/45 dark:text-[#A1A1AA]/45'
                           }
                         >
                           3. {isRejected ? 'Rejected' : 'Expired'}
                         </span>
                       </div>
 
-                      <div className="w-full bg-[#0B3D2B]/15 h-2 rounded-full overflow-hidden">
+                      <div className="w-full bg-slate-900/12 dark:bg-white/12 h-2 rounded-full overflow-hidden">
                         <div
                           className={`h-full transition-all ${
                             isRejected
                               ? 'w-full bg-rose-500'
                               : isExpired
-                                ? 'w-full bg-stone-400'
+                                ? 'w-full bg-slate-400 dark:bg-white/40'
                                 : isApprovedOrActive
-                                  ? 'w-2/3 bg-[#145A38]'
-                                  : 'w-1/3 bg-[#F4D35E]'
+                                  ? 'w-2/3 bg-[#38765A] dark:bg-[#B7E36D]'
+                                  : 'w-1/3 bg-amber-400'
                           }`}
                         />
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#0B3D2B]/75">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
                       <div>
-                        <strong>POP Reference:</strong> {ad.paymentReference || 'Direct Receipt'} (
+                        <strong className="text-[#16181D] dark:text-[#F5F5F7]">POP Reference:</strong> {ad.paymentReference || 'Direct Receipt'} (
                         {ad.paymentMethod})
                         {ad.proofOfPaymentFileName && ` • ${ad.proofOfPaymentFileName}`}
                       </div>
                       {(ad.adminNotes || ad.adminFeedback) && (
-                        <div className="p-2 rounded-lg bg-[#DFF4E4]/60 text-[#062B1F] italic w-full border border-[#145A38]/15">
+                        <div className="p-2 rounded-lg bg-[#B7E36D]/15 text-[#16181D] dark:text-[#F5F5F7] italic w-full border border-[#38765A]/20 dark:border-[#B7E36D]/25">
                           <strong>Admin Feedback:</strong> &ldquo;
                           {ad.adminNotes || ad.adminFeedback}&rdquo;
                         </div>

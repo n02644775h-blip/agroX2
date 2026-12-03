@@ -271,9 +271,9 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
       maxWidthClass="max-w-2xl"
       icon={
         isFodderSupplier ? (
-          <Wheat className="w-5 h-5 text-[#F4D35E]" />
+          <Wheat className="w-5 h-5 text-amber-600 dark:text-amber-300" />
         ) : (
-          <Sprout className="w-5 h-5 text-[#A8E635]" />
+          <Sprout className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D]" />
         )
       }
       title={
@@ -283,24 +283,24 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
     >
       <span id="close-farmer-profile-modal-btn" className="sr-only" onClick={onClose} />
 
-      <form onSubmit={handleSubmit} className="p-6 space-y-6 text-xs">
+      <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-5 text-xs">
         {errorMsg && (
-          <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+          <div className="p-3.5 rounded-xl bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 font-semibold flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="p-3.5 rounded-xl bg-[#DFF4E4] border border-[#145A38]/25 text-[#062B1F] font-bold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#145A38] shrink-0" />
+          <div className="p-3.5 rounded-xl bg-[#B7E36D]/20 border border-[#38765A]/25 dark:border-[#B7E36D]/35 text-[#16181D] dark:text-[#F5F5F7] font-bold flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
             <span>Changes saved successfully!</span>
           </div>
         )}
 
         {/* 1. Avatar Editor */}
-        <div className="bg-[#DFF4E4]/45 p-4 rounded-2xl border border-[#145A38]/15 space-y-3">
-          <label className="font-bold text-[#062B1F] block text-xs uppercase tracking-wider">
+        <div className="fb-glass-subtle p-4 rounded-2xl space-y-3">
+          <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block text-xs uppercase tracking-wider">
             Profile Picture / Farm Avatar
           </label>
           <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -308,27 +308,27 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
               <img
                 src={avatar}
                 alt="Profile preview"
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-[#145A38] shadow-md bg-white"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-[#B7E36D]/60 shadow-md bg-white dark:bg-[#24272C]"
               />
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="absolute inset-0 bg-[#062B1F]/55 rounded-2xl flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                className="absolute inset-0 bg-black/55 rounded-2xl flex flex-col items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                 title="Upload custom photo"
               >
-                <Camera className="w-5 h-5 mb-0.5 text-[#A8E635]" />
+                <Camera className="w-5 h-5 mb-0.5 text-[#B7E36D]" />
                 <span className="text-[10px] font-bold">Change</span>
               </button>
             </div>
 
-            <div className="flex-1 space-y-2 w-full">
+            <div className="flex-1 space-y-2 w-full min-w-0">
               <div className="flex items-center gap-2">
                 <input
                   type="text"
                   value={avatar}
                   onChange={(e) => setAvatar(e.target.value)}
                   placeholder="Enter image URL or choose preset below"
-                  className="flex-1 px-3 py-2 bg-white rounded-xl border border-[#0B3D2B]/20 text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                  className="fb-input flex-1 px-3 py-2 rounded-xl text-base sm:text-xs"
                 />
                 <input
                   type="file"
@@ -341,12 +341,12 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
                   type="button"
                   disabled={isUploadingAvatar}
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-3 py-2 bg-white hover:bg-[#DFF4E4]/60 text-[#062B1F] border border-[#0B3D2B]/20 rounded-xl font-semibold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer disabled:opacity-50"
+                  className="fb-btn-glass px-3 py-2 rounded-xl font-semibold flex items-center gap-1.5 shrink-0 cursor-pointer disabled:opacity-50 min-h-[40px]"
                 >
                   {isUploadingAvatar ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#145A38]" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#38765A] dark:text-[#B7E36D]" />
                   ) : (
-                    <Upload className="w-3.5 h-3.5 text-[#145A38]" />
+                    <Upload className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                   )}
                   <span>{isUploadingAvatar ? `${avatarUploadProgress}%` : 'Upload'}</span>
                 </button>
@@ -354,16 +354,16 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
 
               {isUploadingAvatar && (
                 <div className="flex items-center gap-2 text-[11px]">
-                  <div className="flex-1 h-1.5 rounded-full bg-white overflow-hidden">
+                  <div className="flex-1 h-1.5 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
                     <div
-                      className="h-full bg-[#145A38] transition-all duration-150"
+                      className="h-full bg-[#38765A] dark:bg-[#B7E36D] transition-all duration-150"
                       style={{ width: `${avatarUploadProgress}%` }}
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => avatarAbortRef.current?.abort()}
-                    className="px-2 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-700 font-bold text-[10px] cursor-pointer"
+                    className="px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/25 text-rose-700 dark:text-rose-300 font-bold text-[10px] cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -371,7 +371,7 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
               )}
 
               {avatarUploadedNotice && !isUploadingAvatar && (
-                <div className="text-[11px] font-bold text-[#145A38] flex items-center gap-1">
+                <div className="text-[11px] font-bold text-[#38765A] dark:text-[#B7E36D] flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                   <span>{avatarUploadedNotice}</span>
                 </div>
@@ -381,22 +381,22 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
                 <button
                   type="button"
                   onClick={() => void processAvatarFile(failedAvatarFile)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#145A38] text-white font-bold text-[11px] cursor-pointer"
+                  className="fb-btn-accent inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold text-[11px] cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Retry Photo Upload</span>
                 </button>
               )}
 
-              <div className="flex items-center justify-between text-[11px] text-[#0B3D2B]/70">
-                <span className="inline-flex items-center gap-1 text-[#145A38] font-medium">
-                  <Sparkles className="w-3 h-3 text-[#145A38]" />
+              <div className="flex items-center justify-between text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
+                <span className="inline-flex items-center gap-1 text-[#38765A] dark:text-[#B7E36D] font-medium">
+                  <Sparkles className="w-3 h-3" />
                   Recommended size: <strong>400 × 400px (Square 1:1)</strong>
                 </span>
               </div>
 
               <div className="flex items-center gap-2 pt-1 overflow-x-auto pb-1">
-                <span className="text-[10px] font-bold text-[#0B3D2B]/55 uppercase shrink-0">
+                <span className="text-[10px] font-bold text-[#525B66] dark:text-[#A1A1AA] uppercase shrink-0">
                   Presets:
                 </span>
                 {PRESET_AVATARS.map((preset, i) => (
@@ -406,8 +406,8 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
                     onClick={() => setAvatar(preset.url)}
                     className={`w-7 h-7 rounded-lg overflow-hidden border-2 transition-transform shrink-0 cursor-pointer ${
                       avatar === preset.url
-                        ? 'border-[#145A38] scale-110 shadow-xs'
-                        : 'border-white/70 opacity-75 hover:opacity-100'
+                        ? 'border-[#B7E36D] scale-110 shadow-xs'
+                        : 'border-slate-900/10 dark:border-white/20 opacity-75 hover:opacity-100'
                     }`}
                     title={preset.label}
                   >
@@ -423,11 +423,11 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="font-bold text-[#062B1F] flex items-center gap-1.5">
-                <UserIcon className="w-3.5 h-3.5 text-[#145A38]" />
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5">
+                <UserIcon className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                 <span>Producer Full Name</span>
               </label>
-              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-700 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-md border border-amber-500/25">
                 <Lock className="w-2.5 h-2.5" />
                 Locked
               </span>
@@ -438,15 +438,15 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
               value={name}
               disabled
               readOnly
-              className="w-full px-3.5 py-2.5 rounded-xl bg-stone-100 border border-[#0B3D2B]/12 text-[#062B1F]/70 font-semibold cursor-not-allowed"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 text-[#525B66] dark:text-[#A1A1AA] font-semibold cursor-not-allowed text-base sm:text-xs"
             />
-            <p className="text-[10px] text-[#0B3D2B]/65 mt-1">
+            <p className="text-[10px] text-[#525B66] dark:text-[#A1A1AA] mt-1">
               Protected identity field — contact FarmBridge Support to request changes.
             </p>
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
               Public Farm / Brand Name *
             </label>
             <input
@@ -455,10 +455,10 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
               value={farmName}
               onChange={(e) => setFarmName(e.target.value)}
               placeholder="e.g. GreenFields Organic Farm"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] font-semibold focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="fb-input w-full px-3.5 py-2.5 rounded-xl font-semibold text-base sm:text-xs"
               required
             />
-            <p className="text-[10px] text-[#0B3D2B]/65 mt-1">
+            <p className="text-[10px] text-[#525B66] dark:text-[#A1A1AA] mt-1">
               Displayed across product listings, search results, and public store pages.
             </p>
           </div>
@@ -468,72 +468,72 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="font-bold text-[#062B1F] block">Contact Phone</label>
-              <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-amber-800">
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block">Contact Phone</label>
+              <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-amber-700 dark:text-amber-300">
                 <Lock className="w-2.5 h-2.5" />
                 Locked
               </span>
             </div>
             <div className="relative">
-              <Phone className="w-3.5 h-3.5 text-[#145A38]/50 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Phone className="w-3.5 h-3.5 text-[#525B66] dark:text-[#A1A1AA] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="tel"
                 value={phone || 'Not provided'}
                 disabled
                 readOnly
-                className="w-full pl-8 pr-3 py-2 rounded-xl bg-stone-100 border border-[#0B3D2B]/12 text-[#062B1F]/70 cursor-not-allowed"
+                className="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 text-[#525B66] dark:text-[#A1A1AA] cursor-not-allowed text-base sm:text-xs"
               />
             </div>
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">WhatsApp Direct</label>
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">WhatsApp Direct</label>
             <div className="relative">
-              <Phone className="w-3.5 h-3.5 text-[#145A38] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Phone className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="tel"
                 value={whatsapp}
                 onChange={(e) => setWhatsapp(e.target.value)}
                 placeholder="+263 71 890 1234"
-                className="w-full pl-8 pr-3 py-2 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F]"
+                className="fb-input w-full pl-8 pr-3 py-2 rounded-xl text-base sm:text-xs"
               />
             </div>
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">Email Address</label>
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Email Address</label>
             <div className="relative">
-              <Mail className="w-3.5 h-3.5 text-[#0B3D2B]/50 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Mail className="w-3.5 h-3.5 text-[#525B66] dark:text-[#A1A1AA] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="email"
                 value={user?.email || ''}
                 disabled
                 readOnly
-                className="w-full pl-8 pr-3 py-2 rounded-xl border border-[#0B3D2B]/12 bg-stone-100 text-stone-500 cursor-not-allowed"
+                className="w-full pl-8 pr-3 py-2 rounded-xl border border-slate-900/10 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-[#525B66] dark:text-[#A1A1AA] cursor-not-allowed text-base sm:text-xs"
               />
             </div>
           </div>
         </div>
 
-        <div className="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="flex items-start gap-2 text-[11px] text-amber-900 font-medium">
-            <Lock className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
+        <div className="p-3 rounded-xl bg-amber-500/12 border border-amber-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-start gap-2 text-[11px] text-amber-800 dark:text-amber-200 font-medium">
+            <Lock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-300 shrink-0 mt-0.5" />
             <span>Full name and phone number can only be changed through FarmBridge Support.</span>
           </div>
           <button
             type="button"
             id="farmer-modal-contact-support-btn"
             onClick={() => setShowSupportModal(true)}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-[#145A38] text-[#062B1F] hover:text-white border border-amber-300 font-bold text-[11px] transition-colors shrink-0 cursor-pointer"
+            className="fb-btn-glass inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-[11px] transition-colors shrink-0 cursor-pointer"
           >
-            <Headphones className="w-3.5 h-3.5" />
+            <Headphones className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
             <span>Contact Support to Update Details</span>
           </button>
         </div>
 
         {/* 4. Bio */}
         <div>
-          <label className="font-bold text-[#062B1F] block mb-1">
+          <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
             About Your Farm &amp; Practices
           </label>
           <textarea
@@ -541,24 +541,24 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
             value={bio}
             onChange={(e) => setBio(e.target.value)}
             placeholder="Tell buyers about your agricultural methods, soil care, harvesting schedule, and quality guarantees..."
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+            className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
           />
         </div>
 
         {/* 5. Location */}
-        <div className="bg-[#DFF4E4]/45 p-4 rounded-2xl border border-[#145A38]/15 space-y-3">
-          <div className="font-bold text-[#062B1F] flex items-center gap-1.5 text-xs uppercase tracking-wider">
-            <MapPin className="w-4 h-4 text-[#145A38]" />
+        <div className="fb-glass-subtle p-4 rounded-2xl space-y-3">
+          <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5 text-xs uppercase tracking-wider">
+            <MapPin className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
             <span>Location &amp; Farm Dispatch Hub</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="font-semibold text-[#062B1F] block mb-1">Province</label>
+              <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Province</label>
               <select
                 value={province}
                 onChange={(e) => setProvince(e.target.value)}
-                className="w-full px-3 py-2 bg-white rounded-xl border border-[#0B3D2B]/20 text-[#062B1F]"
+                className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs"
               >
                 {PROVINCES.map((p) => (
                   <option key={p} value={p}>
@@ -569,7 +569,7 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
             </div>
 
             <div>
-              <label className="font-semibold text-[#062B1F] block mb-1">
+              <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                 City / District
               </label>
               <input
@@ -577,12 +577,12 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="e.g. Harare North"
-                className="w-full px-3 py-2 bg-white rounded-xl border border-[#0B3D2B]/20 text-[#062B1F]"
+                className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs"
               />
             </div>
 
             <div>
-              <label className="font-semibold text-[#062B1F] block mb-1">
+              <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                 Farm Land Area / Size
               </label>
               <input
@@ -590,13 +590,13 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
                 value={farmSize}
                 onChange={(e) => setFarmSize(e.target.value)}
                 placeholder="e.g. 20 Hectares"
-                className="w-full px-3 py-2 bg-white rounded-xl border border-[#0B3D2B]/20 text-[#062B1F]"
+                className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs"
               />
             </div>
           </div>
 
           <div>
-            <label className="font-semibold text-[#062B1F] block mb-1">
+            <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
               Physical Farm Gate / Dispatch Address
             </label>
             <input
@@ -604,12 +604,12 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Plot 14, Golden Valley Agri Corridor, Old Mazowe Rd"
-              className="w-full px-3.5 py-2 bg-white rounded-xl border border-[#0B3D2B]/20 text-[#062B1F]"
+              className="fb-input w-full px-3.5 py-2 rounded-xl text-base sm:text-xs"
             />
           </div>
 
           <div>
-            <label className="font-semibold text-[#062B1F] block mb-1">
+            <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
               Default Farm Pickup Instructions (for buyers collecting at farm)
             </label>
             <textarea
@@ -617,14 +617,14 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
               value={pickupInstructions}
               onChange={(e) => setPickupInstructions(e.target.value)}
               placeholder="e.g. Gate opens 7:00 AM – 5:00 PM Mon–Sat. Call 15 mins before arrival at the main shed."
-              className="w-full px-3.5 py-2 bg-white rounded-xl border border-[#0B3D2B]/20 text-[#062B1F]"
+              className="fb-input w-full px-3.5 py-2 rounded-xl text-base sm:text-xs"
             />
           </div>
         </div>
 
         {/* 6. Practices */}
         <div>
-          <label className="font-bold text-[#062B1F] block mb-1.5">
+          <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1.5">
             Farming Practices Badges
           </label>
           <div className="flex flex-wrap gap-2">
@@ -637,11 +637,11 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
                   onClick={() => togglePractice(tag)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                     active
-                      ? 'bg-[#062B1F] text-[#A8E635] shadow-xs'
-                      : 'bg-white/80 text-[#0B3D2B] hover:bg-[#DFF4E4]/60 border border-[#0B3D2B]/15'
+                      ? 'bg-[#B7E36D] text-[#101114] shadow-xs'
+                      : 'fb-glass-subtle text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7]'
                   }`}
                 >
-                  {active && <CheckCircle2 className="w-3.5 h-3.5 text-[#A8E635]" />}
+                  {active && <CheckCircle2 className="w-3.5 h-3.5 text-[#101114]" />}
                   <span>{tag}</span>
                 </button>
               );
@@ -650,15 +650,15 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
         </div>
 
         {/* 7. Payout Details */}
-        <div className="bg-[#DFF4E4]/45 p-4 rounded-2xl border border-[#145A38]/15 space-y-3">
-          <div className="font-bold text-[#062B1F] flex items-center gap-1.5 text-xs uppercase tracking-wider">
-            <CreditCard className="w-4 h-4 text-[#145A38]" />
+        <div className="fb-glass-subtle p-4 rounded-2xl space-y-3">
+          <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5 text-xs uppercase tracking-wider">
+            <CreditCard className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
             <span>Receiving Payout Credentials</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label className="font-semibold text-[#062B1F] block mb-1">
+              <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                 EcoCash Merchant / No.
               </label>
               <input
@@ -666,34 +666,34 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
                 value={ecocash}
                 onChange={(e) => setEcocash(e.target.value)}
                 placeholder="e.g. 0772 123 456"
-                className="w-full px-3 py-2 bg-white rounded-xl border border-[#0B3D2B]/20 text-[#062B1F]"
+                className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs"
               />
             </div>
 
             <div>
-              <label className="font-semibold text-[#062B1F] block mb-1">OneMoney No.</label>
+              <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">OneMoney No.</label>
               <input
                 type="text"
                 value={onemoney}
                 onChange={(e) => setOnemoney(e.target.value)}
                 placeholder="e.g. 0712 345 678"
-                className="w-full px-3 py-2 bg-white rounded-xl border border-[#0B3D2B]/20 text-[#062B1F]"
+                className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs"
               />
             </div>
 
             <div>
-              <label className="font-semibold text-[#062B1F] block mb-1">InnBucks Handle</label>
+              <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">InnBucks Handle</label>
               <input
                 type="text"
                 value={innbucks}
                 onChange={(e) => setInnbucks(e.target.value)}
                 placeholder="e.g. INB-8839"
-                className="w-full px-3 py-2 bg-white rounded-xl border border-[#0B3D2B]/20 text-[#062B1F]"
+                className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs"
               />
             </div>
 
             <div>
-              <label className="font-semibold text-[#062B1F] block mb-1">
+              <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                 Bank Name &amp; Acc No.
               </label>
               <input
@@ -701,14 +701,14 @@ export const FarmerProfileModal: React.FC<FarmerProfileModalProps> = ({
                 value={bankInfo}
                 onChange={(e) => setBankInfo(e.target.value)}
                 placeholder="e.g. CABS 100492812"
-                className="w-full px-3 py-2 bg-white rounded-xl border border-[#0B3D2B]/20 text-[#062B1F]"
+                className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs"
               />
             </div>
           </div>
         </div>
 
         {/* Actions */}
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#0B3D2B]/10">
+        <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-900/8 dark:border-white/10">
           <LiquidGlassButton type="button" variant="light" size="sm" onClick={onClose} disabled={isSaving}>
             Cancel
           </LiquidGlassButton>

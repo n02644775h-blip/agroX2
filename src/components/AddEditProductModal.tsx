@@ -348,7 +348,7 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
       isOpen
       onClose={onClose}
       maxWidthClass="max-w-2xl"
-      icon={<Package className="w-5 h-5 text-[#A8E635]" />}
+      icon={<Package className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D]" />}
       title={
         product
           ? 'Edit Agricultural Listing'
@@ -360,8 +360,8 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
     >
       <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 sm:space-y-5 text-xs">
         {successNotice && (
-          <div className="p-3.5 rounded-2xl bg-[#DFF4E4] border border-[#145A38]/25 text-[#062B1F] font-bold flex items-center gap-2.5">
-            <CheckCircle2 className="w-5 h-5 text-[#145A38] shrink-0" />
+          <div className="p-3.5 rounded-2xl bg-[#B7E36D]/20 border border-[#38765A]/25 dark:border-[#B7E36D]/35 text-[#16181D] dark:text-[#F5F5F7] font-bold flex items-center gap-2.5">
+            <CheckCircle2 className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
             <span>
               Listing uploaded and published successfully! Syncing live across the marketplace...
             </span>
@@ -369,15 +369,15 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
         )}
 
         {errorMsg && (
-          <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-semibold flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+          <div className="p-3 rounded-xl bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 font-semibold flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
               Produce / Variety Name *
             </label>
             <input
@@ -386,19 +386,19 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Fresh Red Roma Tomatoes, Boer Goat Buck"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25 font-medium"
+              className="fb-input w-full px-3.5 py-2.5 rounded-xl font-medium text-base sm:text-xs"
               required
             />
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">Category *</label>
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Category *</label>
             <div className="relative">
               <select
                 id="product-category-select"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[#0B3D2B]/20 text-[#062B1F] bg-white/85 focus:outline-none focus:ring-2 focus:ring-[#145A38]/25 font-medium appearance-none pr-8 cursor-pointer"
+                className="fb-input w-full px-3.5 py-2.5 rounded-xl font-medium appearance-none pr-8 cursor-pointer text-base sm:text-xs"
               >
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.id}>
@@ -406,14 +406,14 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
                   </option>
                 ))}
               </select>
-              <ChevronDown className="w-4 h-4 text-[#0B3D2B]/55 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <ChevronDown className="w-4 h-4 text-[#525B66] dark:text-[#A1A1AA] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
           </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">Price ($ USD) *</label>
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Price ($ USD) *</label>
             <input
               type="number"
               step="0.01"
@@ -421,17 +421,17 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
               value={price}
               onChange={(e) => setPrice(e.target.value)}
               placeholder="1.50"
-              className="w-full px-3 py-2 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] font-bold"
+              className="fb-input w-full px-3 py-2 rounded-xl font-bold tabular-nums text-base sm:text-xs"
               required
             />
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">Unit of Measure *</label>
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Unit of Measure *</label>
             <select
               value={unit}
               onChange={(e) => setUnit(e.target.value as ProductUnit)}
-              className="w-full px-3 py-2 rounded-xl border border-[#0B3D2B]/20 text-[#062B1F] bg-white/85 font-medium"
+              className="fb-input w-full px-3 py-2 rounded-xl font-medium text-base sm:text-xs"
             >
               <option value="kg">Kilogram (kg)</option>
               <option value="bale">Bale (Hay / Lucerne / Straw)</option>
@@ -454,37 +454,37 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">Available Quantity *</label>
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Available Quantity *</label>
             <input
               type="number"
               min="0"
               value={quantityAvailable}
               onChange={(e) => setQuantityAvailable(e.target.value)}
               placeholder="50"
-              className="w-full px-3 py-2 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] font-bold"
+              className="fb-input w-full px-3 py-2 rounded-xl font-bold tabular-nums text-base sm:text-xs"
               required
             />
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">Min Order Qty</label>
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Min Order Qty</label>
             <input
               type="number"
               min="1"
               value={minOrderQuantity}
               onChange={(e) => setMinOrderQuantity(e.target.value)}
               placeholder="1"
-              className="w-full px-3 py-2 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F]"
+              className="fb-input w-full px-3 py-2 rounded-xl tabular-nums text-base sm:text-xs"
             />
           </div>
         </div>
 
         {category === 'cat-breeding' && (
-          <div className="p-3.5 rounded-2xl bg-[#DFF4E4] border border-[#145A38]/25 text-[#062B1F] text-xs flex items-start gap-2.5">
-            <Sparkles className="w-4 h-4 text-[#145A38] shrink-0 mt-0.5" />
+          <div className="p-3.5 rounded-2xl fb-glass-subtle text-[#16181D] dark:text-[#F5F5F7] text-xs flex items-start gap-2.5 border border-[#B7E36D]/30">
+            <Sparkles className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0 mt-0.5" />
             <div>
               <strong className="block font-bold">Crossbreed &amp; Hybrid Listing Advice</strong>
-              <span>
+              <span className="text-[#525B66] dark:text-[#A1A1AA]">
                 Highlight parent genetics (e.g. Kuroiler × Roadrunner, Boer × Matabele),
                 age/stage, vaccination status, and expected hybrid performance.
               </span>
@@ -493,7 +493,7 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
         )}
 
         <div>
-          <label className="font-bold text-[#062B1F] block mb-1">
+          <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
             Product Description &amp; Harvest / Lineage Notes
           </label>
           <textarea
@@ -501,16 +501,16 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Describe breed characteristics, pedigree, vaccinations, growth rate, soil/organic practices, and collection details..."
-            className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+            className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
           />
         </div>
 
-        <div className="space-y-2.5 sm:space-y-3 bg-[#DFF4E4]/45 p-3 sm:p-4 rounded-2xl border border-[#145A38]/15">
+        <div className="space-y-2.5 sm:space-y-3 fb-glass-subtle p-3 sm:p-4 rounded-2xl">
           <div className="flex items-center justify-between gap-2">
-            <label className="font-bold text-[#062B1F] block">
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block">
               Product Photo
             </label>
-            <span className="text-[10px] sm:text-[11px] text-[#145A38] font-semibold flex items-center gap-1">
+            <span className="text-[10px] sm:text-[11px] text-[#38765A] dark:text-[#B7E36D] font-semibold flex items-center gap-1">
               <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> Auto-compressed
             </span>
           </div>
@@ -520,23 +520,23 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
               <img
                 src={previewObjectUrl || imageUrl}
                 alt="Produce preview"
-                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-[#145A38] bg-white shadow-md"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-[#B7E36D]/60 bg-white dark:bg-[#24272C] shadow-md"
               />
               {isUploadingPhoto && (
-                <div className="absolute inset-0 bg-[#062B1F]/75 rounded-2xl flex flex-col items-center justify-center text-white text-[10px] font-bold">
-                  <Loader2 className="w-5 h-5 animate-spin mb-1 text-[#A8E635]" />
+                <div className="absolute inset-0 bg-black/70 rounded-2xl flex flex-col items-center justify-center text-white text-[10px] font-bold">
+                  <Loader2 className="w-5 h-5 animate-spin mb-1 text-[#B7E36D]" />
                   <span className="tabular-nums">{uploadProgress}%</span>
                 </div>
               )}
             </div>
 
-            <div className="flex-1 space-y-2.5 w-full">
+            <div className="flex-1 space-y-2.5 w-full min-w-0">
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={handleCaptureCamera}
                   disabled={isUploadingPhoto}
-                  className="flex items-center gap-1.5 px-3.5 py-2 bg-[#145A38] hover:bg-[#0B3D2B] disabled:opacity-50 text-white rounded-xl font-bold text-xs shadow-xs transition-all cursor-pointer"
+                  className="fb-btn-accent flex items-center gap-1.5 px-3.5 py-2 disabled:opacity-50 rounded-xl font-bold text-xs shadow-xs transition-all cursor-pointer"
                 >
                   <CameraIcon className="w-3.5 h-3.5" />
                   <span>Take Photo</span>
@@ -546,14 +546,14 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
                   type="button"
                   onClick={handleCapturePhotos}
                   disabled={isUploadingPhoto}
-                  className="flex items-center gap-1.5 px-3.5 py-2 bg-[#062B1F] hover:bg-[#0B3D2B] disabled:opacity-50 text-white rounded-xl font-bold text-xs shadow-xs transition-all cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 py-2 bg-[#16181D] hover:bg-[#24272C] dark:bg-white/12 dark:hover:bg-white/20 disabled:opacity-50 text-white rounded-xl font-bold text-xs shadow-xs transition-all cursor-pointer"
                 >
-                  <ImageIcon className="w-3.5 h-3.5 text-[#A8E635]" />
+                  <ImageIcon className="w-3.5 h-3.5 text-[#B7E36D]" />
                   <span>Gallery</span>
                 </button>
 
-                <label className="flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#0B3D2B]/20 hover:bg-[#DFF4E4]/50 text-[#062B1F] rounded-xl font-bold text-xs cursor-pointer shadow-xs transition-all">
-                  <Upload className="w-3.5 h-3.5 text-[#145A38]" />
+                <label className="fb-btn-glass flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs cursor-pointer transition-all">
+                  <Upload className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                   <span>Upload File</span>
                   <input
                     ref={fileInputRef}
@@ -571,23 +571,23 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
               </div>
 
               {isUploadingPhoto && (
-                <div className="p-2.5 rounded-xl bg-white/90 border border-[#145A38]/20 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#062B1F]">
+                <div className="p-2.5 rounded-xl bg-white/80 dark:bg-white/8 border border-slate-900/10 dark:border-white/12 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#16181D] dark:text-[#F5F5F7]">
                     <span className="truncate">{uploadStatusNote || 'Uploading photo...'}</span>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="tabular-nums font-bold text-[#145A38]">{uploadProgress}%</span>
+                      <span className="tabular-nums font-bold text-[#38765A] dark:text-[#B7E36D]">{uploadProgress}%</span>
                       <button
                         type="button"
                         onClick={handleCancelPhotoUpload}
-                        className="px-2 py-0.5 rounded-md bg-rose-50 border border-rose-200 text-rose-700 font-bold text-[10px] cursor-pointer"
+                        className="px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/25 text-rose-700 dark:text-rose-300 font-bold text-[10px] cursor-pointer"
                       >
                         Cancel
                       </button>
                     </div>
                   </div>
-                  <div className="w-full h-1.5 rounded-full bg-[#DFF4E4] overflow-hidden">
+                  <div className="w-full h-1.5 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
                     <div
-                      className="h-full bg-[#145A38] transition-all duration-150"
+                      className="h-full bg-[#38765A] dark:bg-[#B7E36D] transition-all duration-150"
                       style={{ width: `${uploadProgress}%` }}
                     />
                   </div>
@@ -595,15 +595,15 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
               )}
 
               {photoUploadedBanner && !isUploadingPhoto && (
-                <div className="p-2 rounded-xl bg-[#DFF4E4] border border-[#145A38]/25 text-[#062B1F] text-[11px] font-bold flex items-center justify-between gap-2">
+                <div className="p-2 rounded-xl bg-[#B7E36D]/20 border border-[#38765A]/25 dark:border-[#B7E36D]/35 text-[#16181D] dark:text-[#F5F5F7] text-[11px] font-bold flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#145A38] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                     <span>{photoUploadedBanner}</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => setPhotoUploadedBanner('')}
-                    className="text-[#145A38] hover:text-[#062B1F] cursor-pointer"
+                    className="text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white cursor-pointer"
                   >
                     <X className="w-3 h-3" />
                   </button>
@@ -615,7 +615,7 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
                   <button
                     type="button"
                     onClick={() => void handleProcessFile(failedPhotoFile)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#145A38] text-white font-bold text-[11px] hover:bg-[#0B3D2B] cursor-pointer"
+                    className="fb-btn-accent inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold text-[11px] cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>Retry Photo Upload</span>
@@ -637,8 +637,8 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
                 }}
                 className={`border-2 border-dashed rounded-xl p-2.5 text-center transition-all cursor-pointer ${
                   isDragging
-                    ? 'border-[#145A38] bg-[#DFF4E4] text-[#062B1F]'
-                    : 'border-[#0B3D2B]/20 hover:border-[#145A38] bg-white/75 text-[#0B3D2B]/70'
+                    ? 'border-[#B7E36D] bg-[#B7E36D]/15 text-[#16181D] dark:text-[#F5F5F7]'
+                    : 'border-slate-900/15 dark:border-white/15 hover:border-[#38765A] dark:hover:border-[#B7E36D] bg-white/60 dark:bg-white/5 text-[#525B66] dark:text-[#A1A1AA]'
                 }`}
                 onClick={() => fileInputRef.current?.click()}
               >
@@ -652,13 +652,13 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
                 placeholder="Or paste direct image URL (e.g. https://...)"
-                className="w-full px-3 py-1.5 rounded-xl border border-[#0B3D2B]/20 bg-white text-[#062B1F] text-xs focus:outline-none focus:ring-1 focus:ring-[#145A38]"
+                className="fb-input w-full px-3 py-1.5 rounded-xl text-base sm:text-xs"
               />
             </div>
           </div>
 
           <div className="pt-1">
-            <span className="text-[11px] font-bold text-[#0B3D2B]/80 block mb-1.5">
+            <span className="text-[11px] font-bold text-[#525B66] dark:text-[#A1A1AA] block mb-1.5">
               Quick Sample Produce Images:
             </span>
             <div className="flex gap-2 overflow-x-auto pb-1.5">
@@ -673,8 +673,8 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
                   }}
                   className={`relative w-12 h-12 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
                     imageUrl === img.url
-                      ? 'border-[#145A38] ring-2 ring-[#A8E635] scale-105'
-                      : 'border-white/70 opacity-75 hover:opacity-100'
+                      ? 'border-[#38765A] dark:border-[#B7E36D] ring-2 ring-[#B7E36D] scale-105'
+                      : 'border-slate-900/10 dark:border-white/20 opacity-75 hover:opacity-100'
                   }`}
                 >
                   <img src={img.url} alt={img.label} className="w-full h-full object-cover" />
@@ -686,44 +686,44 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
               Harvest / Collection Date
             </label>
             <input
               type="date"
               value={harvestDate}
               onChange={(e) => setHarvestDate(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F]"
+              className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs"
             />
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
               Best Before / Expiry (Optional)
             </label>
             <input
               type="date"
               value={expiryDate}
               onChange={(e) => setExpiryDate(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F]"
+              className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs"
             />
           </div>
         </div>
 
-        <label className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#DFF4E4]/65 border border-[#145A38]/20 cursor-pointer">
+        <label className="flex items-center gap-3 p-3.5 rounded-2xl fb-glass-subtle border border-[#38765A]/15 dark:border-[#B7E36D]/20 cursor-pointer">
           <input
             type="checkbox"
             checked={isOrganic}
             onChange={(e) => setIsOrganic(e.target.checked)}
-            className="w-4 h-4 text-[#145A38] rounded-sm focus:ring-[#145A38]"
+            className="w-4 h-4 accent-[#38765A] dark:accent-[#B7E36D] rounded-sm"
           />
           <div>
-            <span className="font-bold text-[#062B1F] text-xs flex items-center gap-1">
-              <Leaf className="w-3.5 h-3.5 text-[#145A38]" />
+            <span className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs flex items-center gap-1">
+              <Leaf className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
               100% Organic Certified / Grown without Synthetic Chemicals
             </span>
-            <p className="text-[11px] text-[#0B3D2B]/70">
-              Adds the verified green organic badge to your listing
+            <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
+              Adds the verified organic badge to your listing
             </p>
           </div>
         </label>

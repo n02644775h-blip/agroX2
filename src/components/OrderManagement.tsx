@@ -124,7 +124,6 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
     setLoading(true);
 
     const mergeOrders = (incoming: Order[]) => {
-      // Enforce party scoping for privacy (location & POPs visible only to buyer, seller, or admin)
       const scoped = incoming.filter(
         o => user.role === 'admin' || o.buyerId === user.id || o.farmerId === user.id
       );
@@ -466,20 +465,20 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
   return (
     <div className="space-y-4 sm:space-y-6 pb-8 sm:pb-16">
       {actionToast && (
-        <div className="fixed bottom-24 right-4 left-4 sm:left-auto sm:right-6 md:bottom-6 z-50 lg-glass-dark text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-[#A8E635]/40 flex items-center gap-2">
-          <CheckCircle className="w-4 h-4 text-[#A8E635] shrink-0" />
+        <div className="fixed bottom-24 right-4 left-4 sm:left-auto sm:right-6 md:bottom-6 z-50 fb-glass-elevated text-[#16181D] dark:text-[#F5F5F7] text-xs font-semibold px-4 py-3 rounded-2xl border border-[#B7E36D]/45 flex items-center gap-2">
+          <CheckCircle className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
           <span>{actionToast}</span>
         </div>
       )}
 
       {/* Header Bar */}
-      <LiquidGlassCard variant="mint" className="p-3.5 sm:p-6">
+      <LiquidGlassCard variant="subtle" className="p-3.5 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
           <div>
-            <h1 className="text-lg sm:text-2xl font-extrabold text-[#062B1F] tracking-tight">
+            <h1 className="text-lg sm:text-2xl font-extrabold text-[#16181D] dark:text-[#F5F5F7] tracking-tight">
               {isSeller ? 'Farmer Orders & Fulfillment' : 'My Orders & Tracking'}
             </h1>
-            <p className="text-xs text-[#0B3D2B]/75 mt-0.5 sm:mt-1">
+            <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-0.5 sm:mt-1">
               {isSeller
                 ? 'Verify payments, review delivery/pickup details, and update order tracking stages.'
                 : 'Track your order progress from Received to Done and manage your payment records.'}
@@ -487,7 +486,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-white/65 backdrop-blur-md p-1 sm:p-1.5 rounded-2xl border border-white/80 shadow-xs">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-slate-200/75 dark:bg-white/6 backdrop-blur-md p-1 sm:p-1.5 rounded-2xl border border-slate-900/8 dark:border-white/10">
             {[
               { id: 'all', label: 'All Orders' },
               { id: 'received', label: 'Received' },
@@ -501,8 +500,8 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                 onClick={() => setStatusFilter(tab.id as any)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 whitespace-nowrap transition-all cursor-pointer ${
                   statusFilter === tab.id
-                    ? 'bg-[#062B1F] text-[#A8E635] shadow-sm'
-                    : 'text-[#0B3D2B]/80 hover:bg-white/80'
+                    ? 'bg-[#B7E36D] text-[#101114] shadow-xs'
+                    : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -514,10 +513,10 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
 
       {!authLoading && !user ? (
         <LiquidGlassCard variant="light" className="p-10 sm:p-12 text-center space-y-4">
-          <FileText className="w-12 h-12 text-[#145A38] mx-auto" />
+          <FileText className="w-12 h-12 text-[#38765A] dark:text-[#B7E36D] mx-auto" />
           <div className="space-y-1.5">
-            <h3 className="font-extrabold text-[#062B1F] text-lg">Sign in to view your orders</h3>
-            <p className="text-xs text-[#0B3D2B]/70 max-w-md mx-auto">
+            <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-lg">Sign in to view your orders</h3>
+            <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] max-w-md mx-auto">
               Access your live order progress, delivery tracking, farm pickup instructions, and uploaded payment records.
             </p>
           </div>
@@ -533,14 +532,14 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
           )}
         </LiquidGlassCard>
       ) : loading && orders.length === 0 ? (
-        <LiquidGlassCard variant="light" className="py-16 text-center text-xs text-[#0B3D2B]/65">
+        <LiquidGlassCard variant="light" className="py-16 text-center text-xs text-[#525B66] dark:text-[#A1A1AA]">
           Loading order details...
         </LiquidGlassCard>
       ) : filteredOrders.length === 0 ? (
         <LiquidGlassCard variant="light" className="p-12 text-center space-y-3">
-          <FileText className="w-12 h-12 text-[#145A38]/40 mx-auto" />
-          <h3 className="font-bold text-[#062B1F] text-base">No orders found</h3>
-          <p className="text-xs text-[#0B3D2B]/70 max-w-sm mx-auto">
+          <FileText className="w-12 h-12 text-[#68717C]/50 dark:text-[#8B929C]/50 mx-auto" />
+          <h3 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-base">No orders found</h3>
+          <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] max-w-sm mx-auto">
             {isSeller
               ? 'You have not received any orders matching this filter yet.'
               : 'Browse fresh farm produce and fodder on the marketplace to place your order.'}
@@ -550,7 +549,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 items-start">
           {/* Order List Sidebar */}
           <LiquidGlassCard variant="light" className="p-3 sm:p-5 space-y-2.5 sm:space-y-3">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0B3D2B]/65 px-1">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#68717C] dark:text-[#8B929C] px-1">
               Orders ({filteredOrders.length})
             </h2>
             <div className="space-y-2 sm:space-y-2.5 lg:max-h-[75vh] lg:overflow-y-auto lg:pr-1">
@@ -566,18 +565,18 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                     onClick={() => setSelectedOrderId(order.id)}
                     className={`w-full text-left p-3 sm:p-4 rounded-2xl border transition-all cursor-pointer space-y-1.5 sm:space-y-2 ${
                       isSelected
-                        ? 'bg-[#DFF4E4]/90 border-[#145A38] shadow-md ring-1 ring-[#145A38]/40'
-                        : 'bg-white/75 border-white/80 hover:bg-white'
+                        ? 'bg-[#B7E36D]/14 border-[#38765A]/45 dark:border-[#B7E36D]/60 shadow-sm'
+                        : 'fb-glass-subtle hover:border-slate-900/20 dark:hover:border-white/20'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-extrabold text-[#062B1F] text-sm">{order.orderNumber}</span>
-                      <span className="font-black text-[#145A38] text-sm tabular-nums">
+                      <span className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm">{order.orderNumber}</span>
+                      <span className="font-black text-[#38765A] dark:text-[#B7E36D] text-sm tabular-nums">
                         ${Number(order.totalAmount || 0).toFixed(2)}
                       </span>
                     </div>
 
-                    <div className="text-xs text-[#0B3D2B]/75 truncate">
+                    <div className="text-xs text-[#525B66] dark:text-[#A1A1AA] truncate">
                       {isSeller ? `Buyer: ${order.buyerName}` : `Seller: ${order.farmName}`}
                     </div>
 
@@ -611,15 +610,15 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
             return (
               <LiquidGlassCard variant="light" className="lg:col-span-2 p-3.5 sm:p-8 space-y-4 sm:space-y-6">
                 {/* Order Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#062B1F]/10 pb-3.5 sm:pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-900/10 dark:border-white/10 pb-3.5 sm:pb-4">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h2 className="text-lg sm:text-xl font-extrabold text-[#062B1F]">{selectedOrder.orderNumber}</h2>
+                      <h2 className="text-lg sm:text-xl font-extrabold text-[#16181D] dark:text-[#F5F5F7]">{selectedOrder.orderNumber}</h2>
                       <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${statusMeta.badgeClass}`}>
                         {statusMeta.label}
                       </span>
                     </div>
-                    <div className="text-xs text-[#0B3D2B]/65 mt-1">
+                    <div className="text-xs text-[#68717C] dark:text-[#8B929C] mt-1">
                       Placed on {formatOrderDateTime(selectedOrder.createdAt)}
                     </div>
                   </div>
@@ -636,7 +635,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                         )
                       }
                     >
-                      <MessageSquare className="w-4 h-4 text-[#145A38]" />
+                      <MessageSquare className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                       <span>Chat with {isFarmerOwner ? 'Buyer' : 'Seller'}</span>
                     </LiquidGlassButton>
 
@@ -650,7 +649,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                           size="xs"
                           onClick={() => onOpenReviewModal(selectedOrder)}
                         >
-                          <Star className="w-4 h-4 fill-[#062B1F]" />
+                          <Star className="w-4 h-4 fill-[#101114]" />
                           <span>Rate Your Order</span>
                         </LiquidGlassButton>
                       )}
@@ -658,18 +657,18 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                 </div>
 
                 {/* Visual Order Progress Tracker */}
-                <div className="bg-white/65 backdrop-blur-md rounded-2xl p-3.5 sm:p-5 border border-white/80 space-y-3 sm:space-y-4">
+                <div className="fb-glass-subtle rounded-2xl p-3.5 sm:p-5 space-y-3 sm:space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-extrabold text-[#062B1F] text-xs uppercase tracking-wider">
+                    <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-xs uppercase tracking-wider">
                       Order Progress Tracking
                     </h3>
-                    <span className="text-[11px] font-semibold text-[#145A38]">
+                    <span className="text-[11px] font-semibold text-[#38765A] dark:text-[#B7E36D]">
                       {selectedOrder.deliveryMethod === 'pickup' ? 'Farm Pickup Flow' : 'Home Delivery Flow'}
                     </span>
                   </div>
 
                   <div className="relative flex items-start justify-between max-w-xl mx-auto py-2">
-                    <div className="absolute top-[22px] sm:top-[26px] left-4 right-4 h-1 bg-[#062B1F]/10 z-0 rounded-full" />
+                    <div className="absolute top-[22px] sm:top-[26px] left-4 right-4 h-1 bg-slate-900/10 dark:bg-white/12 z-0 rounded-full" />
                     {stages.map((step, idx) => {
                       const isStepDone = currentIdx >= idx && canonical !== 'cancelled';
                       const isCurrent = currentIdx === idx;
@@ -678,15 +677,15 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                           <div
                             className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[11px] sm:text-xs font-bold transition-all ${
                               isStepDone
-                                ? 'bg-linear-to-br from-[#A8E635] to-[#145A38] text-[#062B1F] ring-2 sm:ring-4 ring-[#DFF4E4] shadow-md'
-                                : 'bg-white/85 border border-[#062B1F]/15 text-[#0B3D2B]/50'
+                                ? 'bg-[#B7E36D] text-[#101114] ring-2 sm:ring-4 ring-[#B7E36D]/25 shadow-sm'
+                                : 'bg-white dark:bg-[#24272C] border border-slate-900/15 dark:border-white/15 text-[#68717C] dark:text-[#8B929C]'
                             }`}
                           >
-                            {isStepDone ? <CheckCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#062B1F]" /> : idx + 1}
+                            {isStepDone ? <CheckCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#101114]" /> : idx + 1}
                           </div>
                           <span
                             className={`text-[9px] sm:text-[11px] leading-tight mt-1.5 font-semibold break-words ${
-                              isCurrent ? 'text-[#062B1F] font-extrabold' : 'text-[#0B3D2B]/65'
+                              isCurrent ? 'text-[#16181D] dark:text-white font-extrabold' : 'text-[#525B66] dark:text-[#A1A1AA]'
                             }`}
                           >
                             {step.label}
@@ -698,7 +697,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
 
                   {/* Farmer Stage Controls */}
                   {isFarmerOwner && canonical !== 'done' && canonical !== 'cancelled' && (
-                    <div className="pt-3 border-t border-[#062B1F]/10 space-y-3">
+                    <div className="pt-3 border-t border-slate-900/10 dark:border-white/10 space-y-3">
                       {selectedOrder.deliveryMethod === 'pickup' && canonical === 'packaged' && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                           <input
@@ -706,20 +705,20 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                             value={pickupWindowInput}
                             onChange={e => setPickupWindowInput(e.target.value)}
                             placeholder="Collection time window (e.g. Today 2pm - 5pm)"
-                            className="px-3 py-2 bg-white/90 border border-[#062B1F]/15 rounded-xl text-xs text-[#062B1F]"
+                            className="px-3 py-2 fb-input rounded-xl text-base sm:text-xs"
                           />
                           <input
                             type="text"
                             value={pickupInstrInput}
                             onChange={e => setPickupInstrInput(e.target.value)}
                             placeholder="Pickup gate / collection instructions"
-                            className="px-3 py-2 bg-white/90 border border-[#062B1F]/15 rounded-xl text-xs text-[#062B1F]"
+                            className="px-3 py-2 fb-input rounded-xl text-base sm:text-xs"
                           />
                         </div>
                       )}
 
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-bold text-[#062B1F] mr-1">Update Stage:</span>
+                        <span className="text-xs font-bold text-[#16181D] dark:text-[#F5F5F7] mr-1">Update Stage:</span>
                         {canonical === 'received' && (
                           <LiquidGlassButton
                             type="button"
@@ -757,7 +756,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                         {(canonical === 'delivering' || canonical === 'ready_for_pickup') && (
                           <LiquidGlassButton
                             type="button"
-                            variant="emerald"
+                            variant="lime"
                             size="xs"
                             disabled={updatingId === selectedOrder.id}
                             onClick={() =>
@@ -780,13 +779,13 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                   )}
 
                   {/* Status Timeline History Log */}
-                  <div className="space-y-1.5 pt-2 border-t border-[#062B1F]/10">
+                  <div className="space-y-1.5 pt-2 border-t border-slate-900/10 dark:border-white/10">
                     {(selectedOrder.statusHistory || []).map((hist, i) => (
-                      <div key={i} className="flex items-center justify-between text-xs text-[#0B3D2B]/75">
-                        <span className="font-medium capitalize text-[#062B1F]">
+                      <div key={i} className="flex items-center justify-between text-xs text-[#525B66] dark:text-[#A1A1AA]">
+                        <span className="font-medium capitalize text-[#16181D] dark:text-[#F5F5F7]">
                           • {hist.note || String(hist.status || '').replace(/_/g, ' ')}
                         </span>
-                        <span className="text-[11px] text-[#0B3D2B]/55 tabular-nums">
+                        <span className="text-[11px] text-[#68717C] dark:text-[#8B929C] tabular-nums">
                           {formatOrderTime(hist.timestamp)}
                         </span>
                       </div>
@@ -795,10 +794,10 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                 </div>
 
                 {/* Payment & Proof of Payment Card */}
-                <div className="p-5 rounded-2xl bg-white/65 backdrop-blur-md border border-white/80 space-y-3 text-xs">
+                <div className="p-5 rounded-2xl fb-glass-subtle space-y-3 text-xs">
                   <div className="flex items-center justify-between flex-wrap gap-2">
-                    <div className="font-extrabold text-[#062B1F] flex items-center gap-1.5 text-sm">
-                      <CreditCard className="w-4 h-4 text-[#145A38]" />
+                    <div className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5 text-sm">
+                      <CreditCard className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                       Payment &amp; Proof of Payment (POP)
                     </div>
                     <span className={`px-2.5 py-1 rounded-full text-xs font-bold border ${payMeta.badgeClass}`}>
@@ -806,40 +805,40 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[#062B1F] tabular-nums">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[#16181D] dark:text-[#F5F5F7] tabular-nums">
                     <div>
-                      <span className="text-[#0B3D2B]/60 block text-[11px]">Payment Method</span>
+                      <span className="text-[#68717C] dark:text-[#8B929C] block text-[11px]">Payment Method</span>
                       <strong>{getPaymentMethodLabel(selectedOrder.paymentMethod)}</strong>
                     </div>
                     <div>
-                      <span className="text-[#0B3D2B]/60 block text-[11px]">Order Total</span>
+                      <span className="text-[#68717C] dark:text-[#8B929C] block text-[11px]">Order Total</span>
                       <strong>${Number(selectedOrder.totalAmount || 0).toFixed(2)}</strong>
                       {selectedOrder.deliveryFee !== undefined && (
-                        <span className="text-[#0B3D2B]/65 text-[11px]">
+                        <span className="text-[#68717C] dark:text-[#8B929C] text-[11px]">
                           {' '}
                           (incl. ${Number(selectedOrder.deliveryFee || 0).toFixed(2)} delivery)
                         </span>
                       )}
                     </div>
                     <div>
-                      <span className="text-[#0B3D2B]/60 block text-[11px]">Reference</span>
+                      <span className="text-[#68717C] dark:text-[#8B929C] block text-[11px]">Reference</span>
                       <span className="font-mono font-semibold">
                         {selectedOrder.paymentReference || '—'}
                       </span>
                     </div>
                   </div>
 
-                  <div className="text-[11px] text-[#0B3D2B]/70">{payMeta.description}</div>
+                  <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">{payMeta.description}</div>
 
                   {selectedOrder.paymentRejectionReason && payMeta.normalized === 'rejected' && (
-                    <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-800 font-semibold flex items-center gap-2">
+                    <div className="p-2.5 rounded-xl bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 font-semibold flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 shrink-0" />
                       <span>Rejection Reason: {selectedOrder.paymentRejectionReason}</span>
                     </div>
                   )}
 
                   {popError && (
-                    <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-800 font-semibold">
+                    <div className="p-2.5 rounded-xl bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 font-semibold">
                       {popError}
                     </div>
                   )}
@@ -853,7 +852,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                         size="xs"
                         onClick={() => setViewingPopOrder(selectedOrder)}
                       >
-                        <FileCheck className="w-4 h-4 text-[#145A38]" />
+                        <FileCheck className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                         <span>View Uploaded POP ({selectedOrder.proofOfPaymentFileName || 'Receipt'})</span>
                       </LiquidGlassButton>
                     )}
@@ -863,13 +862,13 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                       selectedOrder.paymentMethod &&
                       selectedOrder.paymentMethod !== 'cash_on_delivery' &&
                       payMeta.normalized !== 'paid' && (
-                        <div className="flex flex-wrap items-center gap-2 w-full pt-2 border-t border-[#062B1F]/10">
+                        <div className="flex flex-wrap items-center gap-2 w-full pt-2 border-t border-slate-900/10 dark:border-white/10">
                           <input
                             type="text"
                             value={popRefInput}
                             onChange={e => setPopRefInput(e.target.value)}
                             placeholder="Transaction reference (optional)"
-                            className="px-3 py-2 bg-white/90 border border-[#062B1F]/15 rounded-xl text-xs font-mono text-[#062B1F]"
+                            className="px-3 py-2 fb-input rounded-xl text-base sm:text-xs font-mono"
                           />
                           <input
                             ref={popFileInputRef}
@@ -937,10 +936,10 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
 
                     {/* Farmer POP Verification Controls */}
                     {isFarmerOwner && payMeta.normalized !== 'paid' && (
-                      <div className="flex flex-wrap items-center gap-2 w-full pt-2 border-t border-[#062B1F]/10">
+                      <div className="flex flex-wrap items-center gap-2 w-full pt-2 border-t border-slate-900/10 dark:border-white/10">
                         <LiquidGlassButton
                           type="button"
-                          variant="emerald"
+                          variant="lime"
                           size="xs"
                           disabled={updatingId === selectedOrder.id}
                           onClick={() => handleVerifyPayment(selectedOrder, 'paid')}
@@ -956,7 +955,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                               value={rejectReasonInput}
                               onChange={e => setRejectReasonInput(e.target.value)}
                               placeholder="Reason if rejecting..."
-                              className="px-3 py-2 bg-white/90 border border-[#062B1F]/15 rounded-xl text-xs flex-1 min-w-[160px] text-[#062B1F]"
+                              className="px-3 py-2 fb-input rounded-xl text-base sm:text-xs flex-1 min-w-[160px]"
                             />
                             <LiquidGlassButton
                               type="button"
@@ -976,25 +975,25 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
 
                 {/* Items Breakdown */}
                 <div className="space-y-3">
-                  <h3 className="font-extrabold text-[#062B1F] text-sm">Items Ordered</h3>
-                  <div className="divide-y divide-[#062B1F]/10 border border-white/80 rounded-2xl overflow-hidden bg-white/75 backdrop-blur-md">
+                  <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm">Items Ordered</h3>
+                  <div className="divide-y divide-slate-900/8 dark:divide-white/10 fb-glass-subtle rounded-2xl overflow-hidden">
                     {(selectedOrder.items || []).map((item, idx) => (
-                      <div key={idx} className="p-3.5 flex items-center justify-between hover:bg-white/60 transition-colors">
+                      <div key={idx} className="p-3.5 flex items-center justify-between hover:bg-slate-900/3 dark:hover:bg-white/4 transition-colors">
                         <div className="flex items-center gap-3">
                           <img
                             src={item.productImage}
                             alt={item.productName}
                             referrerPolicy="no-referrer"
-                            className="w-12 h-12 rounded-xl object-cover bg-[#DFF4E4]"
+                            className="w-12 h-12 rounded-xl object-cover bg-slate-200 dark:bg-[#24272C]"
                           />
                           <div>
-                            <div className="font-bold text-[#062B1F] text-sm">{item.productName}</div>
-                            <div className="text-xs text-[#0B3D2B]/70 tabular-nums">
+                            <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm">{item.productName}</div>
+                            <div className="text-xs text-[#525B66] dark:text-[#A1A1AA] tabular-nums">
                               {item.quantity} {item.unit} × ${Number(item.price || 0).toFixed(2)}
                             </div>
                           </div>
                         </div>
-                        <div className="text-sm font-extrabold text-[#062B1F] tabular-nums">
+                        <div className="text-sm font-extrabold text-[#16181D] dark:text-[#F5F5F7] tabular-nums">
                           ${Number(item.subtotal || 0).toFixed(2)}
                         </div>
                       </div>
@@ -1004,75 +1003,75 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
 
                 {/* Fulfillment & Contact Card */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                  <div className="p-4 rounded-2xl bg-white/65 border border-white/80 space-y-2 text-[#062B1F]">
+                  <div className="p-4 rounded-2xl fb-glass-subtle space-y-2 text-[#16181D] dark:text-[#F5F5F7]">
                     <div className="font-extrabold flex items-center gap-1.5">
                       {selectedOrder.deliveryMethod === 'delivery' ? (
-                        <Truck className="w-4 h-4 text-[#145A38]" />
+                        <Truck className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                       ) : (
-                        <MapPin className="w-4 h-4 text-[#145A38]" />
+                        <MapPin className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                       )}
                       {selectedOrder.deliveryMethod === 'delivery' ? 'Home Delivery Details' : 'Pickup at Farm Details'}
                     </div>
                     {selectedOrder.deliveryMethod === 'delivery' ? (
                       <>
-                        <div>
-                          <strong>Address:</strong>{' '}
+                        <div className="text-[#525B66] dark:text-[#A1A1AA]">
+                          <strong className="text-[#16181D] dark:text-[#F5F5F7]">Address:</strong>{' '}
                           {selectedOrder.deliveryLocation?.formattedAddress || selectedOrder.deliveryAddress || 'On file'}
                         </div>
                         {selectedOrder.deliveryLocation?.instructions && (
-                          <div>
-                            <strong>Instructions:</strong> {selectedOrder.deliveryLocation.instructions}
+                          <div className="text-[#525B66] dark:text-[#A1A1AA]">
+                            <strong className="text-[#16181D] dark:text-[#F5F5F7]">Instructions:</strong> {selectedOrder.deliveryLocation.instructions}
                           </div>
                         )}
                         {hasGps && (
                           <div className="space-y-1.5 pt-1">
-                            <div className="flex items-center gap-1 text-[11px] font-mono text-[#0B3D2B]/70">
-                              <Navigation className="w-3 h-3 text-[#145A38]" />
+                            <div className="flex items-center gap-1 text-[11px] font-mono text-[#68717C] dark:text-[#8B929C]">
+                              <Navigation className="w-3 h-3 text-[#38765A] dark:text-[#B7E36D]" />
                               GPS: {selectedOrder.deliveryLocation!.lat!.toFixed(5)},{' '}
                               {selectedOrder.deliveryLocation!.lng!.toFixed(5)}
                             </div>
                             <iframe
                               title="Confirmed Delivery Map"
                               src={`https://www.openstreetmap.org/export/embed.html?bbox=${selectedOrder.deliveryLocation!.lng! - 0.015},${selectedOrder.deliveryLocation!.lat! - 0.01},${selectedOrder.deliveryLocation!.lng! + 0.015},${selectedOrder.deliveryLocation!.lat! + 0.01}&layer=mapnik&marker=${selectedOrder.deliveryLocation!.lat!},${selectedOrder.deliveryLocation!.lng!}`}
-                              className="w-full h-36 rounded-xl border border-[#062B1F]/15"
+                              className="w-full h-36 rounded-xl border border-slate-900/12 dark:border-white/12"
                             />
                           </div>
                         )}
                       </>
                     ) : (
                       <>
-                        <div>
-                          <strong>Pickup Location:</strong>{' '}
+                        <div className="text-[#525B66] dark:text-[#A1A1AA]">
+                          <strong className="text-[#16181D] dark:text-[#F5F5F7]">Pickup Location:</strong>{' '}
                           {selectedOrder.pickupLocation?.address || selectedOrder.farmName}
                         </div>
-                        <div>
-                          <strong>Ready Window:</strong>{' '}
+                        <div className="text-[#525B66] dark:text-[#A1A1AA]">
+                          <strong className="text-[#16181D] dark:text-[#F5F5F7]">Ready Window:</strong>{' '}
                           {selectedOrder.pickupTimeWindow || selectedOrder.pickupLocation?.readyAt || 'Confirmed when ready'}
                         </div>
                         {(selectedOrder.pickupInstructions || selectedOrder.pickupLocation?.instructions) && (
-                          <div>
-                            <strong>Collection Instructions:</strong>{' '}
+                          <div className="text-[#525B66] dark:text-[#A1A1AA]">
+                            <strong className="text-[#16181D] dark:text-[#F5F5F7]">Collection Instructions:</strong>{' '}
                             {selectedOrder.pickupInstructions || selectedOrder.pickupLocation?.instructions}
                           </div>
                         )}
                       </>
                     )}
                     {selectedOrder.buyerNotes && (
-                      <div className="text-[#0B3D2B]/70 italic pt-1 border-t border-[#062B1F]/10">
+                      <div className="text-[#68717C] dark:text-[#8B929C] italic pt-1 border-t border-slate-900/10 dark:border-white/10">
                         "Note: {selectedOrder.buyerNotes}"
                       </div>
                     )}
                   </div>
 
-                  <div className="p-4 rounded-2xl bg-white/65 border border-white/80 space-y-1.5 text-[#062B1F]">
+                  <div className="p-4 rounded-2xl fb-glass-subtle space-y-1.5 text-[#16181D] dark:text-[#F5F5F7]">
                     <div className="font-extrabold flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-[#145A38]" />
+                      <ShieldCheck className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                       Producer &amp; Buyer Information
                     </div>
-                    <div><strong>Farm:</strong> {selectedOrder.farmName}</div>
-                    <div><strong>Farmer:</strong> {selectedOrder.farmerName}</div>
-                    <div><strong>Buyer:</strong> {selectedOrder.buyerName} ({selectedOrder.buyerPhone})</div>
-                    <div className="text-[#145A38] font-extrabold pt-1 tabular-nums">
+                    <div className="text-[#525B66] dark:text-[#A1A1AA]"><strong className="text-[#16181D] dark:text-[#F5F5F7]">Farm:</strong> {selectedOrder.farmName}</div>
+                    <div className="text-[#525B66] dark:text-[#A1A1AA]"><strong className="text-[#16181D] dark:text-[#F5F5F7]">Farmer:</strong> {selectedOrder.farmerName}</div>
+                    <div className="text-[#525B66] dark:text-[#A1A1AA]"><strong className="text-[#16181D] dark:text-[#F5F5F7]">Buyer:</strong> {selectedOrder.buyerName} ({selectedOrder.buyerPhone})</div>
+                    <div className="text-[#38765A] dark:text-[#B7E36D] font-extrabold pt-1 tabular-nums">
                       Total Amount: ${Number(selectedOrder.totalAmount || 0).toFixed(2)}
                     </div>
                   </div>
@@ -1088,13 +1087,13 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
 
                   if (isBuyerOwner && !hasRating) {
                     return (
-                      <div className="p-4 rounded-2xl bg-[#F4D35E]/20 border border-[#F4D35E]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="p-4 rounded-2xl bg-amber-500/12 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="space-y-0.5">
-                          <div className="font-bold text-[#062B1F] text-xs flex items-center gap-1.5">
+                          <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs flex items-center gap-1.5">
                             <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
                             <span>Order Completed — Share Your Feedback</span>
                           </div>
-                          <p className="text-[11px] text-[#0B3D2B]/75">
+                          <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
                             Let {selectedOrder.farmName} and other buyers know how your order went.
                           </p>
                         </div>
@@ -1104,7 +1103,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                           size="xs"
                           onClick={() => onOpenReviewModal(selectedOrder)}
                         >
-                          <Star className="w-3.5 h-3.5 fill-[#062B1F]" />
+                          <Star className="w-3.5 h-3.5 fill-[#101114]" />
                           <span>Rate Your Order</span>
                         </LiquidGlassButton>
                       </div>
@@ -1112,18 +1111,18 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                   }
 
                   return (
-                    <div className="p-4 rounded-2xl bg-white/65 border border-white/80 space-y-2 text-xs text-[#062B1F]">
+                    <div className="p-4 rounded-2xl fb-glass-subtle space-y-2 text-xs text-[#16181D] dark:text-[#F5F5F7]">
                       <div className="flex items-center justify-between flex-wrap gap-2">
                         <span className="font-bold flex items-center gap-1.5">
                           <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
                           <span>{isBuyerOwner ? 'Your Rating' : 'Buyer Rating'}</span>
                         </span>
                         {hasRating ? (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#F4D35E]/25 border border-[#F4D35E]/50 text-[#062B1F] font-bold text-[11px]">
+                          <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[#16181D] dark:text-amber-300 font-bold text-[11px]">
                             {getRatingLabel(ratingVal!)}
                           </span>
                         ) : (
-                          <span className="px-2.5 py-0.5 rounded-full bg-black/5 text-[#0B3D2B]/65 font-bold text-[11px]">
+                          <span className="px-2.5 py-0.5 rounded-full bg-slate-900/6 dark:bg-white/10 text-[#68717C] dark:text-[#8B929C] font-bold text-[11px]">
                             Not Yet Rated
                           </span>
                         )}
@@ -1135,26 +1134,26 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                               <Star
                                 key={st}
                                 className={`w-4 h-4 ${
-                                  st <= ratingVal! ? 'fill-amber-400 text-amber-400' : 'text-[#062B1F]/20'
+                                  st <= ratingVal! ? 'fill-amber-400 text-amber-400' : 'text-slate-300 dark:text-white/20'
                                 }`}
                               />
                             ))}
                             {ratedDate && (
-                              <span className="text-[11px] text-[#0B3D2B]/55 ml-2">
+                              <span className="text-[11px] text-[#68717C] dark:text-[#8B929C] ml-2">
                                 Submitted {new Date(ratedDate).toLocaleDateString()}
                               </span>
                             )}
                           </div>
                           {commentText ? (
-                            <p className="text-[#062B1F] bg-white/85 p-3 rounded-xl border border-[#062B1F]/10">
+                            <p className="text-[#16181D] dark:text-[#F5F5F7] bg-white dark:bg-[#24272C] p-3 rounded-xl border border-slate-900/10 dark:border-white/10">
                               "{commentText}"
                             </p>
                           ) : (
-                            <p className="text-[11px] text-[#0B3D2B]/55 italic">No written review provided.</p>
+                            <p className="text-[11px] text-[#68717C] dark:text-[#8B929C] italic">No written review provided.</p>
                           )}
                         </>
                       ) : (
-                        <p className="text-[11px] text-[#0B3D2B]/65">
+                        <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
                           The buyer has not rated this completed order yet.
                         </p>
                       )}
@@ -1173,12 +1172,12 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
         onClose={() => setViewingPopOrder(null)}
         title={viewingPopOrder ? `Proof of Payment — ${viewingPopOrder.orderNumber}` : 'Proof of Payment'}
         subtitle={viewingPopOrder?.proofOfPaymentFileName || 'Submitted payment receipt'}
-        icon={<Receipt className="w-5 h-5 text-[#A8E635]" />}
+        icon={<Receipt className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D]" />}
         maxWidthClass="max-w-xl"
       >
         {viewingPopOrder && (
           <div className="p-4 sm:p-6 space-y-4">
-            <div className="max-h-72 sm:max-h-96 overflow-auto rounded-2xl border border-[#062B1F]/15 bg-[#062B1F] flex items-center justify-center p-2">
+            <div className="max-h-72 sm:max-h-96 overflow-auto rounded-2xl border border-slate-900/12 dark:border-white/12 bg-[#101114] flex items-center justify-center p-2">
               {viewingPopOrder.proofOfPaymentUrl?.startsWith('data:application/pdf') ? (
                 <iframe
                   src={viewingPopOrder.proofOfPaymentUrl}
@@ -1205,7 +1204,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                 </LiquidGlassButton>
                 <LiquidGlassButton
                   type="button"
-                  variant="emerald"
+                  variant="lime"
                   size="sm"
                   onClick={() => handleVerifyPayment(viewingPopOrder, 'paid')}
                 >

@@ -217,22 +217,22 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
     <LiquidGlassCard variant="light" className="overflow-hidden flex flex-col h-[calc(100dvh-13.5rem)] min-h-[460px] sm:h-[720px] max-h-[820px] p-0">
       <div className="flex flex-col h-full min-h-0">
         {/* Top Group Banner */}
-        <div className="p-3 sm:p-5 bg-linear-to-r from-[#062B1F] via-[#0B3D2B] to-[#145A38] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-4 border-b border-white/15 shrink-0">
+        <div className="p-3 sm:p-5 bg-[#F5F6F8]/95 dark:bg-[#1F2227]/95 text-[#16181D] dark:text-[#F5F5F7] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-4 border-b border-slate-900/10 dark:border-white/10 shrink-0">
           <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
-            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/14 border border-white/30 backdrop-blur-md flex items-center justify-center text-[#A8E635] shadow-inner shrink-0">
+            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#16181D] dark:bg-[#2A2E35] border border-slate-900/10 dark:border-white/15 flex items-center justify-center text-[#B7E36D] shadow-xs shrink-0">
               <Megaphone className="w-4 h-4 sm:w-6 sm:h-6" />
             </div>
 
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                <h2 className="text-sm sm:text-lg font-extrabold tracking-tight text-white">
+                <h2 className="text-sm sm:text-lg font-extrabold tracking-tight text-[#16181D] dark:text-[#F5F5F7]">
                   Community Bulletin Channels
                 </h2>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#A8E635]/20 text-[#A8E635] border border-[#A8E635]/35">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#B7E36D]/25 text-[#38765A] dark:text-[#B7E36D] border border-[#38765A]/25 dark:border-[#B7E36D]/35">
                   Official Broadcasts
                 </span>
               </div>
-              <p className="text-[11px] sm:text-xs text-[#DFF4E4]/85 mt-0.5 line-clamp-2 sm:line-clamp-none">
+              <p className="text-[11px] sm:text-xs text-[#525B66] dark:text-[#A1A1AA] mt-0.5 line-clamp-2 sm:line-clamp-none">
                 Live updates, regional logistics routes, subsidies, and harvest bulletins posted by FarmBridge Administrators.
               </p>
             </div>
@@ -251,8 +251,8 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                 <span>{showAdminComposer ? 'Close Composer' : 'Broadcast Announcement'}</span>
               </LiquidGlassButton>
             ) : (
-              <div className="px-2.5 py-1 rounded-xl bg-white/12 text-white text-[11px] sm:text-xs font-semibold backdrop-blur-xs flex items-center gap-1.5 border border-white/20">
-                <Users className="w-3.5 h-3.5 text-[#A8E635]" />
+              <div className="px-2.5 py-1 rounded-xl bg-white/80 dark:bg-white/8 text-[#16181D] dark:text-[#F5F5F7] text-[11px] sm:text-xs font-semibold flex items-center gap-1.5 border border-slate-900/10 dark:border-white/12">
+                <Users className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                 <span>Visible to All Members</span>
               </div>
             )}
@@ -261,27 +261,27 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
 
         {/* Admin Post Composer Drawer */}
         {isAdmin && showAdminComposer && (
-          <div className="p-4 bg-[#DFF4E4]/75 backdrop-blur-md border-b border-[#145A38]/20">
+          <div className="p-4 bg-[#E8ECF1]/75 dark:bg-[#181A1E]/90 backdrop-blur-md border-b border-slate-900/10 dark:border-white/10">
             <div className="max-w-4xl mx-auto space-y-3">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-[#062B1F] font-bold text-xs uppercase tracking-wider">
-                  <ShieldCheck className="w-4 h-4 text-[#145A38]" />
+                <div className="flex items-center gap-2 text-[#16181D] dark:text-[#F5F5F7] font-bold text-xs uppercase tracking-wider">
+                  <ShieldCheck className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                   <span>Admin Announcement Creator</span>
                 </div>
-                <span className="text-[11px] text-[#0B3D2B]">
+                <span className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
                   Posting as <strong>{user?.name}</strong> (Administrator)
                 </span>
               </div>
 
               {postSuccessMessage && (
-                <div className="p-2.5 rounded-xl bg-white/85 border border-[#145A38]/25 text-[#062B1F] text-xs font-semibold flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#145A38]" />
+                <div className="p-2.5 rounded-xl bg-[#B7E36D]/20 border border-[#38765A]/30 dark:border-[#B7E36D]/40 text-[#16181D] dark:text-[#F5F5F7] text-xs font-semibold flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                   <span>Announcement broadcasted successfully to all Buyer and Farmer feeds.</span>
                 </div>
               )}
 
               {postErrorMessage && (
-                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-800 text-xs font-semibold">
+                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold">
                   {postErrorMessage}
                 </div>
               )}
@@ -295,7 +295,7 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                       value={titleInput}
                       onChange={e => setTitleInput(e.target.value)}
                       placeholder="Announcement Headline"
-                      className="w-full px-3.5 py-2 bg-white/90 rounded-xl border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] font-semibold focus:outline-none focus:ring-2 focus:ring-[#145A38]/30"
+                      className="fb-input w-full px-3.5 py-2 rounded-xl text-base sm:text-xs font-semibold"
                       required
                     />
                   </div>
@@ -305,7 +305,7 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                       id="admin-ann-category-select"
                       value={categoryInput}
                       onChange={e => setCategoryInput(e.target.value as any)}
-                      className="w-full px-3 py-2 bg-white/90 rounded-xl border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] font-medium"
+                      className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs font-medium"
                     >
                       <option value="general">Category: General</option>
                       <option value="platform">Category: Platform Updates</option>
@@ -323,7 +323,7 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                   value={messageInput}
                   onChange={e => setMessageInput(e.target.value)}
                   placeholder="Type the full announcement details here for buyers and farmers to read..."
-                  className="w-full px-3.5 py-2 bg-white/90 rounded-xl border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/30"
+                  className="fb-input w-full px-3.5 py-2 rounded-xl text-base sm:text-xs"
                   required
                 />
 
@@ -332,7 +332,7 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                     <select
                       value={priorityInput}
                       onChange={e => setPriorityInput(e.target.value as any)}
-                      className="px-2.5 py-1.5 bg-white/90 rounded-xl border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
+                      className="fb-input px-2.5 py-1.5 rounded-xl text-base sm:text-xs"
                     >
                       <option value="normal">Priority: Normal</option>
                       <option value="urgent">Priority: Urgent Alert</option>
@@ -341,21 +341,21 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                     <select
                       value={targetAudience}
                       onChange={e => setTargetAudience(e.target.value as any)}
-                      className="px-2.5 py-1.5 bg-white/90 rounded-xl border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
+                      className="fb-input px-2.5 py-1.5 rounded-xl text-base sm:text-xs"
                     >
                       <option value="all">Audience: All Accounts</option>
                       <option value="farmers">Audience: Farmers Only</option>
                       <option value="buyers">Audience: Buyers Only</option>
                     </select>
 
-                    <label className="flex items-center gap-1.5 text-xs text-[#062B1F] cursor-pointer select-none">
+                    <label className="flex items-center gap-1.5 text-xs text-[#16181D] dark:text-[#F5F5F7] cursor-pointer select-none">
                       <input
                         type="checkbox"
                         checked={pinInput}
                         onChange={e => setPinInput(e.target.checked)}
-                        className="rounded border-[#145A38]/30 text-[#145A38] focus:ring-[#145A38]"
+                        className="rounded border-slate-900/25 dark:border-white/25 accent-[#38765A] dark:accent-[#B7E36D]"
                       />
-                      <Pin className="w-3.5 h-3.5 text-[#145A38]" />
+                      <Pin className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                       <span>Pin to top of channel</span>
                     </label>
                   </div>
@@ -372,7 +372,7 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                     <LiquidGlassButton
                       id="submit-announcement-post-btn"
                       type="submit"
-                      variant="emerald"
+                      variant="lime"
                       size="xs"
                       disabled={isSending || !messageInput.trim() || !titleInput.trim()}
                     >
@@ -387,7 +387,7 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
         )}
 
         {/* Filter and Channel Selector Tabs */}
-        <div className="p-2.5 sm:p-3 bg-white/60 border-b border-[#062B1F]/10 flex flex-col lg:flex-row items-center justify-between gap-2 sm:gap-3 shrink-0">
+        <div className="p-2.5 sm:p-3 bg-white/70 dark:bg-[#181A1E]/80 border-b border-slate-900/10 dark:border-white/10 flex flex-col lg:flex-row items-center justify-between gap-2 sm:gap-3 shrink-0">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full lg:w-auto py-0.5">
             {categoriesList.map(cat => {
               const Icon = cat.icon;
@@ -399,16 +399,18 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                   onClick={() => setFilterCategory(cat.id)}
                   className={`px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all flex items-center gap-1.5 cursor-pointer ${
                     isSelected
-                      ? 'bg-[#062B1F] text-[#A8E635] shadow-xs'
-                      : 'bg-white/80 text-[#0B3D2B]/80 hover:bg-white border border-[#062B1F]/10'
+                      ? 'bg-[#B7E36D] text-[#101114] shadow-xs'
+                      : 'bg-white/85 dark:bg-white/8 text-[#525B66] dark:text-[#A1A1AA] hover:bg-white dark:hover:bg-white/12 border border-slate-900/10 dark:border-white/10'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-[#A8E635]' : 'text-[#145A38]'}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-[#101114]' : 'text-[#38765A] dark:text-[#B7E36D]'}`} />
                   <span>{cat.label}</span>
                   {cat.count > 0 && (
                     <span
                       className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold tabular-nums ${
-                        isSelected ? 'bg-[#145A38] text-white' : 'bg-[#DFF4E4] text-[#062B1F]'
+                        isSelected
+                          ? 'bg-[#101114]/15 text-[#101114]'
+                          : 'bg-slate-900/8 dark:bg-white/10 text-[#16181D] dark:text-[#F5F5F7]'
                       }`}
                     >
                       {cat.count}
@@ -420,29 +422,29 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
           </div>
 
           <div className="relative w-full lg:w-64">
-            <Search className="w-3.5 h-3.5 text-[#0B3D2B]/45 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[#68717C] dark:text-[#8B929C] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search bulletins & alerts..."
-              className="w-full pl-8 pr-3 py-1.5 bg-white/85 rounded-xl border border-[#062B1F]/12 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/20"
+              className="fb-input w-full pl-8 pr-3 py-1.5 rounded-xl text-base sm:text-xs"
             />
           </div>
         </div>
 
         {/* Messages Stream Area */}
-        <div className="flex-1 min-h-0 p-3 sm:p-6 overflow-y-auto space-y-3 sm:space-y-4 bg-[#F8FAF7]/65">
+        <div className="flex-1 min-h-0 p-3 sm:p-6 overflow-y-auto space-y-3 sm:space-y-4 bg-[#F1F3F6]/70 dark:bg-[#101114]/75">
           {loading && announcements.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-48 text-[#0B3D2B]/60 space-y-2">
-              <div className="w-6 h-6 border-2 border-[#145A38] border-t-transparent rounded-full animate-spin" />
+            <div className="flex flex-col items-center justify-center h-48 text-[#525B66] dark:text-[#A1A1AA] space-y-2">
+              <div className="w-6 h-6 border-2 border-[#38765A] dark:border-[#B7E36D] border-t-transparent rounded-full animate-spin" />
               <p className="text-xs">Connecting to live bulletin channels...</p>
             </div>
           ) : filteredAnnouncements.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-64 text-center p-6 space-y-2">
-              <Megaphone className="w-10 h-10 text-[#145A38]/35" />
-              <h4 className="font-bold text-[#062B1F] text-sm">No announcements yet</h4>
-              <p className="text-xs text-[#0B3D2B]/65 max-w-sm">
+              <Megaphone className="w-10 h-10 text-[#68717C]/45 dark:text-[#8B929C]/45" />
+              <h4 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm">No announcements yet</h4>
+              <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] max-w-sm">
                 Only official announcements manually published by the FarmBridge administrator appear in this channel.
               </p>
             </div>
@@ -456,10 +458,10 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                   key={ann.id || idx}
                   className={`relative rounded-2xl p-3.5 sm:p-5 transition-all backdrop-blur-md shadow-xs ${
                     isPinned
-                      ? 'bg-[#F4D35E]/20 border border-[#F4D35E]/60'
+                      ? 'bg-amber-500/12 dark:bg-amber-500/15 border border-amber-500/45'
                       : isUrgent
-                      ? 'bg-rose-500/8 border border-rose-500/30'
-                      : 'bg-white/85 border border-white'
+                      ? 'bg-rose-500/10 dark:bg-rose-500/14 border border-rose-500/35'
+                      : 'bg-white/90 dark:bg-[#181A1E]/90 border border-slate-900/10 dark:border-white/10'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2 mb-3">
@@ -471,24 +473,24 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                         }
                         alt={ann.author}
                         referrerPolicy="no-referrer"
-                        className="w-10 h-10 rounded-xl object-cover border border-white shadow-xs"
+                        className="w-10 h-10 rounded-xl object-cover border border-slate-900/10 dark:border-white/15 shadow-xs"
                       />
                       <div>
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-bold text-[#062B1F] text-xs sm:text-sm">
+                          <span className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs sm:text-sm">
                             {ann.author}
                           </span>
-                          <span className="px-2 py-0.5 rounded-md bg-[#062B1F] text-[#A8E635] text-[10px] font-extrabold flex items-center gap-1">
+                          <span className="px-2 py-0.5 rounded-md bg-[#16181D] dark:bg-[#B7E36D] text-[#B7E36D] dark:text-[#101114] text-[10px] font-extrabold flex items-center gap-1">
                             <ShieldCheck className="w-3 h-3" />
                             Admin Team
                           </span>
                           {ann.category && ann.category !== 'general' && (
-                            <span className="px-2 py-0.5 rounded-md bg-[#DFF4E4] text-[#145A38] text-[10px] font-bold capitalize">
+                            <span className="px-2 py-0.5 rounded-md bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D] text-[10px] font-bold capitalize border border-[#38765A]/15 dark:border-[#B7E36D]/25">
                               {ann.category.replace('_', ' ')}
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-[#0B3D2B]/60 flex items-center gap-1.5 mt-0.5">
+                        <div className="text-[11px] text-[#68717C] dark:text-[#8B929C] flex items-center gap-1.5 mt-0.5">
                           <Clock className="w-3 h-3" />
                           <span>
                             {new Date(ann.createdAt).toLocaleString([], {
@@ -508,14 +510,14 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
 
                     <div className="flex items-center gap-1.5">
                       {isPinned && (
-                        <span className="px-2.5 py-1 rounded-full bg-[#F4D35E]/35 text-[#062B1F] text-[10px] font-bold flex items-center gap-1 border border-[#F4D35E]/60">
+                        <span className="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 text-[10px] font-bold flex items-center gap-1 border border-amber-500/40">
                           <Pin className="w-3 h-3" />
                           Pinned
                         </span>
                       )}
 
                       {isUrgent && (
-                        <span className="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-800 text-[10px] font-bold flex items-center gap-1 border border-rose-500/30">
+                        <span className="px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 text-[10px] font-bold flex items-center gap-1 border border-rose-500/30">
                           <Flame className="w-3 h-3" />
                           Urgent
                         </span>
@@ -534,7 +536,7 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                             <button
                               type="button"
                               onClick={() => setPendingDeleteId(null)}
-                              className="px-2 py-1 rounded-lg bg-white border border-[#062B1F]/15 text-[#062B1F] text-[10px] font-bold cursor-pointer"
+                              className="px-2 py-1 rounded-lg bg-white dark:bg-white/10 border border-slate-900/15 dark:border-white/15 text-[#16181D] dark:text-[#F5F5F7] text-[10px] font-bold cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -543,7 +545,7 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                           <button
                             type="button"
                             onClick={() => setPendingDeleteId(ann.id)}
-                            className="p-1.5 text-[#0B3D2B]/45 hover:text-rose-600 rounded-lg hover:bg-rose-500/10 transition-colors cursor-pointer"
+                            className="p-1.5 text-[#68717C] dark:text-[#8B929C] hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-rose-500/10 transition-colors cursor-pointer"
                             title="Delete Announcement"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -552,17 +554,17 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                     </div>
                   </div>
 
-                  <h3 className="text-sm sm:text-base font-extrabold text-[#062B1F] mb-2 leading-snug">
+                  <h3 className="text-sm sm:text-base font-extrabold text-[#16181D] dark:text-[#F5F5F7] mb-2 leading-snug">
                     {ann.title}
                   </h3>
 
-                  <div className="text-xs sm:text-sm text-[#0B3D2B]/85 leading-relaxed whitespace-pre-wrap">
+                  <div className="text-xs sm:text-sm text-[#525B66] dark:text-[#A1A1AA] leading-relaxed whitespace-pre-wrap">
                     {ann.content}
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#062B1F]/10 flex flex-wrap items-center justify-between gap-2">
+                  <div className="mt-4 pt-3 border-t border-slate-900/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[11px] font-medium text-[#0B3D2B]/55 mr-1">Reactions:</span>
+                      <span className="text-[11px] font-medium text-[#68717C] dark:text-[#8B929C] mr-1">Reactions:</span>
                       {['👍', '❤️', '🌱', '🚛', '🌧️', '📊'].map(emoji => {
                         const count = ann.reactions?.[emoji] || 0;
                         return (
@@ -572,8 +574,8 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                             onClick={() => handleReaction(ann.id, emoji)}
                             className={`px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1 transition-all border cursor-pointer tabular-nums ${
                               count > 0
-                                ? 'bg-[#DFF4E4] text-[#062B1F] border-[#145A38]/25 hover:bg-[#DFF4E4]/80'
-                                : 'bg-white/75 text-[#0B3D2B]/70 border-[#062B1F]/10 hover:bg-white'
+                                ? 'bg-[#B7E36D]/20 text-[#16181D] dark:text-[#F5F5F7] border-[#38765A]/25 dark:border-[#B7E36D]/35 hover:bg-[#B7E36D]/30'
+                                : 'bg-slate-100/80 dark:bg-white/6 text-[#525B66] dark:text-[#A1A1AA] border-slate-900/10 dark:border-white/10 hover:bg-white dark:hover:bg-white/12'
                             }`}
                           >
                             <span>{emoji}</span>
@@ -583,7 +585,7 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
                       })}
                     </div>
 
-                    <div className="text-[11px] text-[#0B3D2B]/55 font-medium">
+                    <div className="text-[11px] text-[#68717C] dark:text-[#8B929C] font-medium">
                       Verified Broadcast by FarmBridge Administration
                     </div>
                   </div>
@@ -595,10 +597,10 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
         </div>
 
         {/* Bottom Footer Notice for Members */}
-        <div className="p-2.5 sm:p-3 bg-white/75 border-t border-[#062B1F]/10 text-center text-[11px] sm:text-xs text-[#0B3D2B]/70 flex items-center justify-center gap-1.5 sm:gap-2 shrink-0">
-          <ShieldCheck className="w-4 h-4 text-[#145A38] shrink-0" />
+        <div className="p-2.5 sm:p-3 bg-white/80 dark:bg-[#181A1E]/90 border-t border-slate-900/10 dark:border-white/10 text-center text-[11px] sm:text-xs text-[#525B66] dark:text-[#A1A1AA] flex items-center justify-center gap-1.5 sm:gap-2 shrink-0">
+          <ShieldCheck className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
           <span>
-            This public channel is managed exclusively by the <strong>Admin Team</strong>. All registered Buyers and Farmers receive live updates here.
+            This public channel is managed exclusively by the <strong className="text-[#16181D] dark:text-[#F5F5F7]">Admin Team</strong>. All registered Buyers and Farmers receive live updates here.
           </span>
         </div>
       </div>

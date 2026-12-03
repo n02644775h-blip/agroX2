@@ -96,7 +96,7 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
       id="order-confirmation-overlay"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="fixed inset-0 z-50 bg-[#062B1F]/78 backdrop-blur-xl flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xl flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
     >
       <motion.div
         initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 16 }}
@@ -106,24 +106,23 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
       >
         <LiquidGlassCard
           id="order-confirmation-card"
-          variant="dark"
-          shimmer
+          variant="elevated"
           className="p-4 sm:p-8 text-center space-y-4 sm:space-y-6"
         >
-          {/* Smooth Animated Green Checkmark */}
+          {/* Animated Checkmark */}
           <div className="relative mx-auto w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
             {!prefersReducedMotion && (
               <motion.span
-                animate={{ scale: [1, 1.35, 1], opacity: [0.5, 0, 0.5] }}
+                animate={{ scale: [1, 1.35, 1], opacity: [0.45, 0, 0.45] }}
                 transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute inset-0 rounded-full bg-[#A8E635]/30"
+                className="absolute inset-0 rounded-full bg-[#B7E36D]/30"
               />
             )}
             <motion.div
               initial={prefersReducedMotion ? undefined : { scale: 0.5, rotate: -15 }}
               animate={prefersReducedMotion ? undefined : { scale: 1, rotate: 0 }}
               transition={{ type: 'spring', stiffness: 340, damping: 20 }}
-              className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-linear-to-br from-[#A8E635] to-[#145A38] border-2 border-white/60 flex items-center justify-center text-[#062B1F] shadow-xl shadow-[#A8E635]/30"
+              className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#B7E36D] border-2 border-white/60 dark:border-[#B7E36D] flex items-center justify-center text-[#101114] shadow-lg"
             >
               <CheckCircle2 className="w-9 h-9 sm:w-11 sm:h-11 stroke-[2.5]" />
             </motion.div>
@@ -131,33 +130,33 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
 
           {/* Confirmation Copy */}
           <div className="space-y-1.5 sm:space-y-2">
-            <h2 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-xl sm:text-3xl font-extrabold text-[#16181D] dark:text-[#F5F5F7] tracking-tight">
               Order Placed Successfully!
             </h2>
-            <p className="text-xs sm:text-sm text-[#DFF4E4]/85 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#525B66] dark:text-[#A1A1AA] leading-relaxed">
               Your order has been received and sent to the farmer.
             </p>
           </div>
 
           {/* Order Reference Summary */}
-          <div className="bg-white/10 border border-white/18 rounded-2xl p-4 text-left space-y-3 backdrop-blur-md">
+          <div className="fb-glass-subtle rounded-2xl p-4 text-left space-y-3">
             {orders.map((ord) => (
               <div
                 key={ord.id}
-                className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/12 last:border-b-0 last:pb-0"
+                className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-900/8 dark:border-white/10 last:border-b-0 last:pb-0"
               >
                 <div className="space-y-0.5">
-                  <div className="text-[10px] uppercase tracking-widest font-bold text-[#DFF4E4]/65">
+                  <div className="text-[10px] uppercase tracking-widest font-bold text-[#68717C] dark:text-[#8B929C]">
                     Order Reference
                   </div>
-                  <div className="font-mono font-extrabold text-sm text-[#A8E635]">
+                  <div className="font-mono font-extrabold text-sm text-[#38765A] dark:text-[#B7E36D]">
                     {ord.orderNumber}
                   </div>
-                  <div className="text-xs text-[#DFF4E4]/85 flex items-center gap-1.5">
+                  <div className="text-xs text-[#525B66] dark:text-[#A1A1AA] flex items-center gap-1.5">
                     {ord.deliveryMethod === 'pickup' ? (
-                      <Store className="w-3.5 h-3.5 text-[#A8E635]" />
+                      <Store className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                     ) : (
-                      <Truck className="w-3.5 h-3.5 text-[#A8E635]" />
+                      <Truck className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                     )}
                     <span>
                       {ord.farmName} • {ord.items.length} item{ord.items.length === 1 ? '' : 's'}
@@ -165,10 +164,10 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-sm font-extrabold text-white tabular-nums">
+                  <div className="text-sm font-extrabold text-[#16181D] dark:text-[#F5F5F7] tabular-nums">
                     ${ord.totalAmount.toFixed(2)}
                   </div>
-                  <div className="text-[11px] font-semibold text-[#DFF4E4]/70 capitalize">
+                  <div className="text-[11px] font-semibold text-[#68717C] dark:text-[#8B929C] capitalize">
                     {ord.deliveryMethod === 'pickup' ? 'Farm Pickup' : 'Delivery'}
                   </div>
                 </div>
@@ -176,9 +175,9 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
             ))}
 
             {orders.length > 1 && (
-              <div className="flex items-center justify-between pt-2 border-t border-white/15 text-xs font-extrabold text-white">
+              <div className="flex items-center justify-between pt-2 border-t border-slate-900/10 dark:border-white/10 text-xs font-extrabold text-[#16181D] dark:text-[#F5F5F7]">
                 <span>Combined Total</span>
-                <span className="text-[#A8E635] tabular-nums">${grandTotal.toFixed(2)}</span>
+                <span className="text-[#38765A] dark:text-[#B7E36D] tabular-nums">${grandTotal.toFixed(2)}</span>
               </div>
             )}
           </div>
@@ -186,9 +185,9 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
           {/* Dynamic Redirect Countdown */}
           <div
             id="order-redirect-countdown"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/12 border border-[#A8E635]/40 text-[#DFF4E4] text-xs sm:text-sm font-bold tabular-nums"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-[#B7E36D]/16 border border-[#B7E36D]/35 text-[#16181D] dark:text-[#F5F5F7] text-xs sm:text-sm font-bold tabular-nums"
           >
-            <Clock className="w-4 h-4 text-[#A8E635] shrink-0" />
+            <Clock className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
             <span>Redirecting in {secondsLeft} seconds...</span>
           </div>
 
@@ -208,7 +207,7 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
 
             <LiquidGlassButton
               id="confirm-return-home-btn"
-              variant="glass"
+              variant="light"
               size="md"
               onClick={handleReturnHome}
               className="w-full"

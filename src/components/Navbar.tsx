@@ -1,8 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { isSellerRole } from '../types';
+import { ThemeToggle } from './glass';
 import {
   ShoppingBag,
   MessageSquare,
@@ -130,145 +131,83 @@ export const Navbar: React.FC<NavbarProps> = ({
       <motion.span
         layoutId={prefersReducedMotion ? undefined : 'navbar-liquid-pill'}
         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-        className="absolute inset-0 rounded-full bg-linear-to-r from-[#A8E635]/95 via-[#7AC92D]/95 to-[#145A38] border border-white/55 shadow-sm shadow-[#A8E635]/30"
+        className="absolute inset-0 rounded-full bg-gradient-to-b from-[#D4F394]/95 via-[#B7E36D] to-[#A2D450]/95 border border-white/65 shadow-[0_6px_16px_-6px_rgba(132,184,52,0.52),inset_0_1px_0_rgba(255,255,255,0.78)]"
       />
     ) : null;
 
   return (
-    <header className="sticky top-0 z-40 bg-[#062B1F]/90 backdrop-blur-xl border-b border-white/15 shadow-[0_12px_32px_-14px_rgba(6,43,31,0.65)] text-white">
-      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-13 sm:h-16 gap-1.5 sm:gap-2 lg:gap-5">
+    <header className="sticky top-0 z-40 fb-glass-nav border-b transition-colors">
+      <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4">
           {/* Left: FarmBridge Brand Mark */}
-          <div className="flex items-center gap-3 sm:gap-4 lg:gap-6 shrink-0 min-w-0">
+          <div className="flex items-center gap-3 lg:gap-5 shrink-0 min-w-0">
             <button
               type="button"
               id="navbar-brand-logo"
               onClick={() => handleNav('marketplace')}
-              className="flex items-center gap-2 sm:gap-2.5 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A8E635] rounded-xl cursor-pointer"
+              className="flex items-center gap-2 sm:gap-2.5 text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B7E36D] rounded-xl cursor-pointer"
             >
-              <div className="w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center transition-transform group-hover:scale-105 shrink-0">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center transition-transform group-hover:scale-105 shrink-0">
                 <img
                   src="/assets/farmbridge-logo-white.png"
                   alt="FarmBridge logo"
-                  className="w-full h-full object-contain drop-shadow-sm"
+                  className="w-full h-full object-contain fb-brand-mark"
                 />
               </div>
               <div className="leading-none">
-                <span className="text-base sm:text-lg font-extrabold tracking-tight text-white block">
-                  FarmBridge<span className="text-[#A8E635]">.</span>
-                </span>
-                <span className="text-[10px] font-medium text-[#DFF4E4]/75 tracking-wide hidden sm:block">
-                  Direct Agricultural Market
+                <span className="text-base sm:text-lg font-bold tracking-tight text-[#16181D] dark:text-[#F5F5F7] block">
+                  FarmBridge<span className="text-[#38765A] dark:text-[#B7E36D]">.</span>
                 </span>
               </div>
             </button>
 
-            {/* Primary Translucent Pill Navigation */}
+            {/* Tablet-only Quick Nav Pills (Desktop uses Left Sidebar) */}
             <nav
-              aria-label="Main navigation"
-              className="hidden md:flex items-center gap-1 p-1 rounded-full bg-white/8 border border-white/12 text-[13px] font-medium"
+              aria-label="Primary sections"
+              className="hidden md:flex lg:hidden items-center gap-1 p-1 rounded-full fb-glass-subtle text-xs font-medium whitespace-nowrap"
             >
               <button
                 type="button"
-                id="nav-marketplace-btn"
                 onClick={() => handleNav('marketplace')}
-                className={`relative px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative px-3 py-1.5 rounded-full transition-colors cursor-pointer ${
                   currentView === 'marketplace' && activeAnchor === 'marketplace'
-                    ? 'text-[#062B1F] font-bold'
-                    : 'text-[#DFF4E4]/85 hover:text-white'
+                    ? 'text-[#16181D] font-semibold'
+                    : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white'
                 }`}
               >
                 {renderNavPill(currentView === 'marketplace' && activeAnchor === 'marketplace')}
                 <span className="relative z-10">Marketplace</span>
               </button>
-
-              <button
-                type="button"
-                id="nav-community-btn"
-                onClick={() => handleSectionLink('farmbridge-community-section', 'community')}
-                className={`relative px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  currentView === 'marketplace' && activeAnchor === 'community'
-                    ? 'text-[#062B1F] font-bold'
-                    : 'text-[#DFF4E4]/85 hover:text-white'
-                }`}
-              >
-                {renderNavPill(currentView === 'marketplace' && activeAnchor === 'community')}
-                <span className="relative z-10">Community</span>
-              </button>
-
-              <button
-                type="button"
-                id="nav-buyer-requests-btn"
-                onClick={() => handleSectionLink('buyer-requests-section', 'requests')}
-                className={`relative px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  currentView === 'marketplace' && activeAnchor === 'requests'
-                    ? 'text-[#062B1F] font-bold'
-                    : 'text-[#DFF4E4]/85 hover:text-white'
-                }`}
-              >
-                {renderNavPill(currentView === 'marketplace' && activeAnchor === 'requests')}
-                <span className="relative z-10">Buyer Requests</span>
-              </button>
-
-              {isSellerRole(user?.role) && (
-                <button
-                  type="button"
-                  id="nav-farmer-portal-btn"
-                  onClick={() => handleNav('farmer_dashboard')}
-                  className={`relative px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    currentView === 'farmer_dashboard' || currentView === 'farm_profile'
-                      ? 'text-[#062B1F] font-bold'
-                      : 'text-[#DFF4E4]/85 hover:text-white'
-                  }`}
-                >
-                  {renderNavPill(currentView === 'farmer_dashboard' || currentView === 'farm_profile')}
-                  <span className="relative z-10">
-                    {user?.role === 'fodder_supplier' ? 'Supplier Hub' : 'Farmer Hub'}
-                  </span>
-                </button>
-              )}
-
-              {user?.role === 'buyer' && (
-                <button
-                  type="button"
-                  id="nav-buyer-hub-btn"
-                  onClick={() => handleNav('buyer_dashboard')}
-                  className={`relative px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    currentView === 'buyer_dashboard'
-                      ? 'text-[#062B1F] font-bold'
-                      : 'text-[#DFF4E4]/85 hover:text-white'
-                  }`}
-                >
-                  {renderNavPill(currentView === 'buyer_dashboard')}
-                  <span className="relative z-10">Buyer Hub</span>
-                </button>
-              )}
-
-              {user?.role === 'admin' && (
-                <button
-                  type="button"
-                  id="nav-admin-portal-btn"
-                  onClick={() => handleNav('admin')}
-                  className={`relative px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    currentView === 'admin'
-                      ? 'text-[#062B1F] font-bold'
-                      : 'text-[#DFF4E4]/85 hover:text-white'
-                  }`}
-                >
-                  {renderNavPill(currentView === 'admin')}
-                  <span className="relative z-10">Admin</span>
-                </button>
-              )}
-
               {user && (
                 <button
                   type="button"
-                  id="nav-orders-btn"
+                  onClick={() =>
+                    handleNav(
+                      isSellerRole(user.role)
+                        ? 'farmer_dashboard'
+                        : user.role === 'admin'
+                        ? 'admin'
+                        : 'buyer_dashboard'
+                    )
+                  }
+                  className={`relative px-3 py-1.5 rounded-full transition-colors cursor-pointer ${
+                    currentView.includes('dashboard') || currentView === 'admin'
+                      ? 'text-[#16181D] font-semibold'
+                      : 'text-[#525B66] dark:text-[#A1A1AA]'
+                  }`}
+                >
+                  {renderNavPill(currentView.includes('dashboard') || currentView === 'admin')}
+                  <span className="relative z-10">Dashboard</span>
+                </button>
+              )}
+              {user && (
+                <button
+                  type="button"
                   onClick={() => handleNav('orders')}
-                  className={`relative px-3.5 py-1.5 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`relative px-3 py-1.5 rounded-full transition-colors cursor-pointer ${
                     currentView === 'orders'
-                      ? 'text-[#062B1F] font-bold'
-                      : 'text-[#DFF4E4]/85 hover:text-white'
+                      ? 'text-[#16181D] font-semibold'
+                      : 'text-[#525B66] dark:text-[#A1A1AA]'
                   }`}
                 >
                   {renderNavPill(currentView === 'orders')}
@@ -278,12 +217,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             </nav>
           </div>
 
-          {/* Center-Right: Frosted Glass Search Input */}
+          {/* Center: Clean Liquid Glass Search Pill (Desktop) */}
           <form
             onSubmit={handleSearchFormSubmit}
-            className="hidden xl:flex items-center flex-1 max-w-xs relative"
+            className="hidden lg:flex items-center flex-1 max-w-xl relative"
           >
-            <Search className="w-4 h-4 text-[#DFF4E4]/65 absolute left-3.5 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#68717C] dark:text-[#8B929C] absolute left-4 pointer-events-none" />
             <input
               type="text"
               value={localSearch}
@@ -291,9 +230,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setLocalSearch(e.target.value);
                 if (onSearchChange) onSearchChange(e.target.value);
               }}
-              placeholder="Search produce, farms..."
+              placeholder="Search products, farmers, or locations..."
               aria-label="Search marketplace"
-              className="w-full pl-9 pr-8 py-1.5 text-xs bg-white/10 border border-white/20 rounded-full text-white placeholder:text-[#DFF4E4]/55 focus:outline-none focus:bg-white/18 focus:border-[#A8E635] transition-all backdrop-blur-md"
+              className="w-full pl-10 pr-9 py-2 text-xs sm:text-sm fb-input rounded-full placeholder:text-[#68717C] dark:placeholder:text-[#8B929C]"
             />
             {localSearch && (
               <button
@@ -304,7 +243,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   if (onSearchSubmit) onSearchSubmit('');
                 }}
                 aria-label="Clear search"
-                className="absolute right-3 text-[#DFF4E4]/60 hover:text-white cursor-pointer"
+                className="absolute right-3.5 text-[#68717C] dark:text-[#8B929C] hover:text-[#16181D] dark:hover:text-white cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -312,12 +251,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           </form>
 
           {/* Right Action Controls */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               id="navbar-search-toggle"
               onClick={() => setMobileSearchOpen(!mobileSearchOpen)}
-              className="xl:hidden p-1.5 sm:p-2 rounded-full text-[#DFF4E4]/85 hover:text-white hover:bg-white/12 transition-colors cursor-pointer"
+              className="lg:hidden fb-icon-glass p-2 rounded-full text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white cursor-pointer"
               title="Search produce"
               aria-label="Search produce"
             >
@@ -325,8 +264,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {isDemoMode && (
-              <div className="flex items-center gap-1.5 mr-0.5">
-                <span className="px-2 py-0.5 rounded-full bg-[#A8E635]/20 border border-[#A8E635]/55 text-[#A8E635] text-[10px] font-extrabold tracking-wide uppercase whitespace-nowrap">
+              <div className="flex items-center gap-1.5">
+                <span className="px-2.5 py-1 rounded-full bg-[#B7E36D]/22 border border-[#B7E36D]/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] text-[#38765A] dark:text-[#B7E36D] text-[10px] font-bold tracking-wide uppercase whitespace-nowrap">
                   Demo Mode
                 </span>
                 <button
@@ -334,10 +273,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   id="navbar-reset-demo-btn"
                   onClick={() => resetDemoData()}
                   title="Reset interactive demo sandbox"
-                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[#DFF4E4] text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer"
+                  className="hidden sm:inline-flex xl:hidden fb-btn-glass items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap cursor-pointer"
                 >
-                  <RotateCcw className="w-3 h-3 text-[#A8E635]" />
-                  <span>Reset Demo</span>
+                  <RotateCcw className="w-3 h-3 text-[#38765A] dark:text-[#B7E36D]" />
+                  <span>Reset</span>
                 </button>
               </div>
             )}
@@ -347,7 +286,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 id="navbar-add-product-btn"
                 onClick={onOpenAddProduct}
-                className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 lg-cta-lime text-[#062B1F] text-xs font-bold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 fb-btn-accent text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>{user?.role === 'fodder_supplier' ? 'Add Fodder' : 'List Produce'}</span>
@@ -359,17 +298,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 id="navbar-messages-btn"
                 onClick={() => handleNav('messages', { channel: 'direct' })}
-                className={`hidden sm:inline-flex relative p-2 rounded-full transition-colors cursor-pointer ${
+                className={`hidden sm:inline-flex fb-icon-glass relative p-2 rounded-full cursor-pointer ${
                   currentView === 'messages'
-                    ? 'bg-[#A8E635]/20 text-[#A8E635]'
-                    : 'text-[#DFF4E4]/85 hover:text-white hover:bg-white/12'
+                    ? 'ring-2 ring-[#B7E36D]/55 text-[#38765A] dark:text-[#B7E36D]'
+                    : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white'
                 }`}
                 title="Messages"
                 aria-label="Messages"
               >
                 <MessageSquare className="w-5 h-5" />
                 {unreadMessagesCount > 0 && (
-                  <span className="absolute top-0 right-0 min-w-4 h-4 px-1 rounded-full bg-[#A8E635] text-[#062B1F] text-[10px] font-extrabold flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#B7E36D] text-[#16181D] text-[10px] font-bold flex items-center justify-center tabular-nums shadow-xs">
                     {unreadMessagesCount}
                   </span>
                 )}
@@ -381,23 +320,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 id="navbar-notifications-btn"
                 onClick={() => {
-                  if (onOpenNotifications) {
-                    onOpenNotifications();
-                  } else {
-                    handleNav('notifications');
-                  }
+                  if (onOpenNotifications) onOpenNotifications();
+                  else handleNav('notifications');
                 }}
-                className={`hidden sm:inline-flex relative p-2 rounded-full transition-colors cursor-pointer ${
-                  currentView === 'notifications'
-                    ? 'bg-[#A8E635]/20 text-[#A8E635]'
-                    : 'text-[#DFF4E4]/85 hover:text-white hover:bg-white/12'
-                }`}
+                className="hidden sm:inline-flex fb-icon-glass relative p-2 rounded-full text-[#16181D] dark:text-[#F5F5F7] cursor-pointer"
                 title="Notifications"
                 aria-label="Notifications"
               >
-                <Bell className="w-5 h-5" />
+                <Bell className="w-4 h-4 sm:w-5 sm:h-5" />
                 {unreadNotifsCount > 0 && (
-                  <span className="absolute top-0 right-0 min-w-4 h-4 px-1 rounded-full bg-[#F4D35E] text-[#062B1F] text-[10px] font-extrabold flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#B7E36D] text-[#16181D] text-[10px] font-bold flex items-center justify-center tabular-nums shadow-xs">
                     {unreadNotifsCount}
                   </span>
                 )}
@@ -408,35 +340,32 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               id="navbar-cart-btn"
               onClick={() => {
-                if (onOpenCart) {
-                  onOpenCart();
-                } else {
-                  openCart();
-                }
+                if (onOpenCart) onOpenCart();
+                else openCart();
               }}
-              className="relative p-1.5 sm:p-2 rounded-full bg-white/10 hover:bg-white/18 border border-white/15 text-white transition-colors cursor-pointer"
+              className="fb-icon-glass relative p-2 rounded-full text-[#16181D] dark:text-[#F5F5F7] cursor-pointer"
               title="Shopping Cart"
               aria-label={`Shopping Cart (${totalItems} items)`}
             >
               <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
               {totalItems > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#A8E635] text-[#062B1F] text-[10px] font-extrabold flex items-center justify-center tabular-nums shadow-xs">
+                <span className="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-[#B7E36D] text-[#16181D] text-[10px] font-bold flex items-center justify-center tabular-nums shadow-xs">
                   {totalItems}
                 </span>
               )}
             </button>
 
             {user ? (
-              <div ref={dropdownRef} className="relative pl-1 sm:pl-2.5 border-l border-white/15">
+              <div ref={dropdownRef} className="relative pl-1 sm:pl-2 border-l border-slate-900/10 dark:border-white/10">
                 <button
                   type="button"
                   id="navbar-user-menu-btn"
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2 p-0.5 sm:p-1 sm:pr-2 rounded-full bg-white/8 hover:bg-white/15 border border-white/15 transition-colors text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A8E635] cursor-pointer"
+                  className="fb-btn-glass flex items-center gap-2 p-0.5 sm:p-1 sm:pr-2.5 rounded-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B7E36D] cursor-pointer"
                   aria-label="User account menu"
                   aria-expanded={userDropdownOpen}
                 >
-                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#145A38] border border-[#A8E635]/60 overflow-hidden flex items-center justify-center shrink-0">
+                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#B7E36D]/25 border border-[#B7E36D]/60 overflow-hidden flex items-center justify-center shrink-0">
                     {user.avatar ? (
                       <img
                         src={user.avatar}
@@ -445,27 +374,38 @@ export const Navbar: React.FC<NavbarProps> = ({
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <span className="font-bold text-[#A8E635] text-xs">
+                      <span className="font-bold text-[#38765A] dark:text-[#B7E36D] text-xs">
                         {user.name.slice(0, 2).toUpperCase()}
                       </span>
                     )}
                   </div>
                   <div className="hidden sm:block text-left leading-tight max-w-[115px]">
-                    <p className="text-xs font-bold text-white truncate">{user.name}</p>
-                    <p className="text-[10px] text-[#A8E635] font-semibold truncate">{getRoleLabel()}</p>
+                    <p className="text-xs font-semibold text-[#16181D] dark:text-[#F5F5F7] truncate">{user.name}</p>
+                    <p className="text-[10px] text-[#68717C] dark:text-[#8B929C] font-medium truncate">
+                      {getRoleLabel()}
+                    </p>
                   </div>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#DFF4E4]/70 hidden sm:block" />
+                  <ChevronDown className="w-3.5 h-3.5 text-[#68717C] dark:text-[#8B929C] hidden sm:block" />
                 </button>
 
-                {userDropdownOpen && (
-                  <div
-                    id="user-dropdown-menu"
-                    className="absolute right-0 mt-2.5 w-64 max-w-[calc(100vw-1.5rem)] lg-glass-dark rounded-2xl py-2 z-50 text-white"
-                  >
-                    <div className="px-4 py-2.5 border-b border-white/12">
-                      <div className="font-bold text-white text-xs truncate">{user.name}</div>
-                      <div className="text-[11px] text-[#DFF4E4]/65 truncate">{user.email}</div>
-                      <div className="text-[11px] text-[#A8E635] font-semibold mt-1 flex items-center gap-1">
+                <AnimatePresence>
+                  {userDropdownOpen && (
+                    <motion.div
+                      id="user-dropdown-menu"
+                      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
+                      animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute right-0 mt-2.5 w-64 max-w-[calc(100vw-1.5rem)] fb-glass-elevated rounded-2xl py-2 z-50 origin-top-right"
+                    >
+                    <div className="px-4 py-2.5 border-b border-slate-900/8 dark:border-white/10">
+                      <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs truncate">
+                        {user.name}
+                      </div>
+                      <div className="text-[11px] text-[#68717C] dark:text-[#8B929C] truncate">
+                        {user.email}
+                      </div>
+                      <div className="text-[11px] text-[#38765A] dark:text-[#B7E36D] font-semibold mt-1 flex items-center gap-1">
                         <MapPin className="w-3 h-3 shrink-0" />
                         <span className="truncate">
                           {user.location.city}, {user.location.province}
@@ -479,18 +419,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                           <button
                             type="button"
                             onClick={() => handleNav('farmer_dashboard')}
-                            className="w-full text-left px-4 py-2 text-xs text-[#DFF4E4] hover:bg-white/10 hover:text-white flex items-center gap-2.5 font-semibold cursor-pointer"
+                            className="w-full text-left px-4 py-2 text-xs text-[#16181D] dark:text-[#F5F5F7] hover:bg-slate-900/5 dark:hover:bg-white/8 flex items-center gap-2.5 font-medium cursor-pointer"
                           >
-                            <LayoutDashboard className="w-4 h-4 text-[#A8E635]" />
+                            <LayoutDashboard className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                             {user.role === 'fodder_supplier' ? 'Fodder Supplier Portal' : 'Farmer Portal'}
                           </button>
                           <button
                             type="button"
                             id="navbar-my-farm-profile-btn"
                             onClick={() => handleNav('farm_profile', { farmerId: user.id })}
-                            className="w-full text-left px-4 py-2 text-xs text-[#DFF4E4] hover:bg-white/10 hover:text-white flex items-center gap-2.5 font-semibold cursor-pointer"
+                            className="w-full text-left px-4 py-2 text-xs text-[#16181D] dark:text-[#F5F5F7] hover:bg-slate-900/5 dark:hover:bg-white/8 flex items-center gap-2.5 font-medium cursor-pointer"
                           >
-                            <Store className="w-4 h-4 text-[#A8E635]" />
+                            <Store className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                             My Farm Profile &amp; Updates
                           </button>
                         </>
@@ -500,10 +440,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <button
                           type="button"
                           onClick={() => handleNav('buyer_dashboard')}
-                          className="w-full text-left px-4 py-2 text-xs text-[#DFF4E4] hover:bg-white/10 hover:text-white flex items-center gap-2.5 font-semibold cursor-pointer"
+                          className="w-full text-left px-4 py-2 text-xs text-[#16181D] dark:text-[#F5F5F7] hover:bg-slate-900/5 dark:hover:bg-white/8 flex items-center gap-2.5 font-medium cursor-pointer"
                         >
-                          <LayoutDashboard className="w-4 h-4 text-[#A8E635]" />
-                          Buyer Hub
+                          <LayoutDashboard className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
+                          Buyer Dashboard
                         </button>
                       )}
 
@@ -511,9 +451,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <button
                           type="button"
                           onClick={() => handleNav('admin')}
-                          className="w-full text-left px-4 py-2 text-xs text-[#DFF4E4] hover:bg-white/10 hover:text-white flex items-center gap-2.5 font-semibold cursor-pointer"
+                          className="w-full text-left px-4 py-2 text-xs text-[#16181D] dark:text-[#F5F5F7] hover:bg-slate-900/5 dark:hover:bg-white/8 flex items-center gap-2.5 font-medium cursor-pointer"
                         >
-                          <ShieldCheck className="w-4 h-4 text-[#A8E635]" />
+                          <ShieldCheck className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                           Admin Portal
                         </button>
                       )}
@@ -521,29 +461,29 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <button
                         type="button"
                         onClick={() => handleNav('orders')}
-                        className="w-full text-left px-4 py-2 text-xs text-[#DFF4E4] hover:bg-white/10 hover:text-white flex items-center gap-2.5 font-medium cursor-pointer"
+                        className="w-full text-left px-4 py-2 text-xs text-[#525B66] dark:text-[#A1A1AA] hover:bg-slate-900/5 dark:hover:bg-white/8 hover:text-[#16181D] dark:hover:text-white flex items-center gap-2.5 font-medium cursor-pointer"
                       >
-                        <FileText className="w-4 h-4 text-[#DFF4E4]/70" />
-                        Orders & History
+                        <FileText className="w-4 h-4" />
+                        Orders &amp; History
                       </button>
 
                       {user.role === 'buyer' && (
                         <button
                           type="button"
                           onClick={() => handleNav('favorites')}
-                          className="w-full text-left px-4 py-2 text-xs text-[#DFF4E4] hover:bg-white/10 hover:text-white flex items-center gap-2.5 font-medium cursor-pointer"
+                          className="w-full text-left px-4 py-2 text-xs text-[#525B66] dark:text-[#A1A1AA] hover:bg-slate-900/5 dark:hover:bg-white/8 hover:text-[#16181D] dark:hover:text-white flex items-center gap-2.5 font-medium cursor-pointer"
                         >
-                          <Heart className="w-4 h-4 text-[#DFF4E4]/70" />
-                          Saved Produce
+                          <Heart className="w-4 h-4" />
+                          Saved Items
                         </button>
                       )}
 
                       <button
                         type="button"
                         onClick={() => handleNav('messages', { channel: 'announcements' })}
-                        className="w-full text-left px-4 py-2 text-xs text-[#DFF4E4] hover:bg-white/10 hover:text-white flex items-center gap-2.5 font-medium cursor-pointer"
+                        className="w-full text-left px-4 py-2 text-xs text-[#525B66] dark:text-[#A1A1AA] hover:bg-slate-900/5 dark:hover:bg-white/8 hover:text-[#16181D] dark:hover:text-white flex items-center gap-2.5 font-medium cursor-pointer"
                       >
-                        <Megaphone className="w-4 h-4 text-[#DFF4E4]/70" />
+                        <Megaphone className="w-4 h-4" />
                         Announcements
                       </button>
 
@@ -555,10 +495,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                             setUserDropdownOpen(false);
                             onOpenSettings();
                           }}
-                          className="w-full text-left px-4 py-2 text-xs text-[#DFF4E4] hover:bg-white/10 hover:text-white flex items-center gap-2.5 font-medium cursor-pointer"
+                          className="w-full text-left px-4 py-2 text-xs text-[#525B66] dark:text-[#A1A1AA] hover:bg-slate-900/5 dark:hover:bg-white/8 hover:text-[#16181D] dark:hover:text-white flex items-center gap-2.5 font-medium cursor-pointer"
                         >
-                          <Settings className="w-4 h-4 text-[#DFF4E4]/70" />
-                          User Settings
+                          <Settings className="w-4 h-4" />
+                          Profile &amp; Theme Settings
                         </button>
                       )}
 
@@ -570,16 +510,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                             resetDemoData();
                             setUserDropdownOpen(false);
                           }}
-                          className="w-full text-left px-4 py-2 text-xs text-[#A8E635] hover:bg-white/10 flex items-center gap-2.5 font-bold cursor-pointer"
+                          className="w-full text-left px-4 py-2 text-xs text-[#38765A] dark:text-[#B7E36D] hover:bg-slate-900/5 dark:hover:bg-white/8 flex items-center gap-2.5 font-semibold cursor-pointer"
                         >
-                          <RotateCcw className="w-4 h-4 text-[#A8E635]" />
+                          <RotateCcw className="w-4 h-4" />
                           Reset Demo Data
                         </button>
                       )}
-
                     </div>
 
-                    <div className="border-t border-white/12 mt-1 pt-1">
+                    <div className="border-t border-slate-900/8 dark:border-white/10 mt-1 pt-1">
                       <button
                         type="button"
                         id="navbar-logout-btn"
@@ -587,22 +526,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                           logout();
                           setUserDropdownOpen(false);
                         }}
-                        className="w-full text-left px-4 py-2 text-xs text-rose-300 hover:bg-rose-500/20 flex items-center gap-2.5 font-bold cursor-pointer"
+                        className="w-full text-left px-4 py-2 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 flex items-center gap-2.5 font-semibold cursor-pointer"
                       >
                         <LogOut className="w-4 h-4" />
                         {isDemoMode ? 'Exit Demo Mode' : 'Sign Out'}
                       </button>
                     </div>
-                  </div>
+                  </motion.div>
                 )}
+              </AnimatePresence>
               </div>
             ) : (
-              <div className="flex items-center gap-1.5 sm:gap-2 pl-1 sm:pl-2.5 border-l border-white/15">
+              <div className="flex items-center gap-1.5 sm:gap-2 pl-1 sm:pl-2 border-l border-slate-900/10 dark:border-white/10">
                 <button
                   type="button"
                   id="navbar-login-btn"
                   onClick={() => onOpenAuth('login')}
-                  className="px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/25 rounded-full transition-colors whitespace-nowrap cursor-pointer"
+                  className="fb-btn-glass px-3 py-1.5 text-xs font-semibold rounded-full whitespace-nowrap cursor-pointer"
                 >
                   Log In
                 </button>
@@ -610,7 +550,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   id="navbar-register-btn"
                   onClick={() => onOpenAuth('register')}
-                  className="hidden sm:inline-flex px-4 py-1.5 text-xs font-bold lg-cta-lime text-[#062B1F] rounded-full transition-all whitespace-nowrap cursor-pointer"
+                  className="hidden sm:inline-flex px-4 py-1.5 text-xs font-semibold fb-btn-accent rounded-full transition-all whitespace-nowrap cursor-pointer"
                 >
                   Get Started
                 </button>
@@ -621,7 +561,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               type="button"
               id="navbar-mobile-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 sm:p-2 rounded-full text-[#DFF4E4] hover:bg-white/12 md:hidden cursor-pointer shrink-0"
+              className="fb-icon-glass p-2 rounded-full text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white lg:hidden cursor-pointer shrink-0"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -633,10 +573,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         {mobileSearchOpen && (
           <form
             onSubmit={handleSearchFormSubmit}
-            className="xl:hidden pb-2.5 pt-1.5 border-t border-white/12 flex items-center gap-2"
+            className="lg:hidden pb-3 pt-2 border-t border-slate-900/8 dark:border-white/10 flex items-center gap-2"
           >
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#DFF4E4]/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#68717C] dark:text-[#8B929C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={localSearch}
@@ -644,13 +584,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setLocalSearch(e.target.value);
                   if (onSearchChange) onSearchChange(e.target.value);
                 }}
-                placeholder="Search fresh produce, fodder, or farms..."
-                className="w-full pl-9 pr-3 py-2 text-base sm:text-xs bg-white/12 border border-white/20 rounded-full text-white placeholder:text-[#DFF4E4]/55 focus:outline-none focus:border-[#A8E635]"
+                placeholder="Search products, farms, fodder..."
+                className="w-full pl-9 pr-3 py-2 text-base sm:text-xs fb-input rounded-full"
               />
             </div>
             <button
               type="submit"
-              className="px-4 py-2 min-h-[40px] lg-cta-lime text-[#062B1F] text-xs font-bold rounded-full shrink-0 cursor-pointer"
+              className="px-4 py-2 min-h-[40px] fb-btn-accent text-xs font-semibold rounded-full shrink-0 cursor-pointer"
             >
               Search
             </button>
@@ -658,37 +598,42 @@ export const Navbar: React.FC<NavbarProps> = ({
         )}
       </div>
 
-      {/* Mobile Liquid Glass Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-menu-drawer"
-          className="md:hidden border-t border-white/15 bg-[#062B1F]/96 backdrop-blur-xl px-3 pt-2.5 pb-5 space-y-2.5 max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
-        >
-          <div className="grid grid-cols-2 gap-1.5">
-            <button
-              type="button"
-              onClick={() => handleNav('marketplace')}
-              className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs text-white bg-white/10 border border-white/15 font-semibold text-left cursor-pointer"
-            >
-              <Store className="w-4 h-4 text-[#A8E635] shrink-0" />
+      {/* Mobile & Tablet Liquid Glass Navigation Drawer */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            id="mobile-menu-drawer"
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="lg:hidden fb-glass-elevated border-x-0 border-b-0 rounded-b-3xl px-3.5 pt-3 pb-6 space-y-3 max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
+          >
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => handleNav('marketplace')}
+                className="fb-glass-subtle flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs font-semibold text-left cursor-pointer"
+              >
+              <Store className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
               <span>Marketplace</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleSectionLink('farmbridge-community-section', 'community')}
-              className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs text-white bg-white/10 border border-white/15 font-semibold text-left cursor-pointer"
+              className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs fb-glass-subtle hover:bg-white/90 dark:hover:bg-white/10 transition-colors font-semibold text-left cursor-pointer"
             >
-              <Users className="w-4 h-4 text-[#A8E635] shrink-0" />
+              <Users className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
               <span>Community</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleSectionLink('buyer-requests-section', 'requests')}
-              className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs text-white bg-white/10 border border-white/15 font-semibold text-left cursor-pointer"
+              className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs fb-glass-subtle hover:bg-white/90 dark:hover:bg-white/10 transition-colors font-semibold text-left cursor-pointer"
             >
-              <ClipboardList className="w-4 h-4 text-[#A8E635] shrink-0" />
+              <ClipboardList className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
               <span>Buyer Requests</span>
             </button>
 
@@ -696,28 +641,28 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={() => handleNav('farmer_dashboard')}
-                className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs text-white bg-white/10 border border-white/15 font-semibold text-left cursor-pointer"
+                className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs fb-glass-subtle hover:bg-white/90 dark:hover:bg-white/10 transition-colors font-semibold text-left cursor-pointer"
               >
-                <LayoutDashboard className="w-4 h-4 text-[#A8E635] shrink-0" />
+                <LayoutDashboard className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                 <span>{user?.role === 'fodder_supplier' ? 'Supplier Hub' : 'Farmer Hub'}</span>
               </button>
             ) : user?.role === 'admin' ? (
               <button
                 type="button"
                 onClick={() => handleNav('admin')}
-                className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs text-white bg-white/10 border border-white/15 font-semibold text-left cursor-pointer"
+                className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs fb-glass-subtle hover:bg-white/90 dark:hover:bg-white/10 transition-colors font-semibold text-left cursor-pointer"
               >
-                <ShieldCheck className="w-4 h-4 text-[#A8E635] shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                 <span>Admin Portal</span>
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => (user ? handleNav('buyer_dashboard') : onOpenAuth('login'))}
-                className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs text-white bg-white/10 border border-white/15 font-semibold text-left cursor-pointer"
+                className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs fb-glass-subtle hover:bg-white/90 dark:hover:bg-white/10 transition-colors font-semibold text-left cursor-pointer"
               >
-                <LayoutDashboard className="w-4 h-4 text-[#A8E635] shrink-0" />
-                <span>Buyer Hub</span>
+                <LayoutDashboard className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
+                <span>Dashboard</span>
               </button>
             )}
 
@@ -727,9 +672,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <button
                     type="button"
                     onClick={() => handleNav('farm_profile', { farmerId: user.id })}
-                    className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs text-white bg-white/10 border border-white/15 font-semibold text-left cursor-pointer col-span-2"
+                    className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs fb-glass-subtle hover:bg-white/90 dark:hover:bg-white/10 transition-colors font-semibold text-left cursor-pointer col-span-2"
                   >
-                    <Store className="w-4 h-4 text-[#A8E635] shrink-0" />
+                    <Store className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                     <span>My Farm Profile &amp; Updates</span>
                   </button>
                 )}
@@ -737,18 +682,18 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => handleNav('orders')}
-                  className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs text-white bg-white/10 border border-white/15 font-semibold text-left cursor-pointer"
+                  className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs fb-glass-subtle hover:bg-white/90 dark:hover:bg-white/10 transition-colors font-semibold text-left cursor-pointer"
                 >
-                  <FileText className="w-4 h-4 text-[#A8E635] shrink-0" />
+                  <FileText className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                   <span>Orders</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleNav('messages', { channel: 'direct' })}
-                  className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs text-white bg-white/10 border border-white/15 font-semibold text-left cursor-pointer"
+                  className="flex items-center gap-2 p-3 min-h-[44px] rounded-2xl text-xs fb-glass-subtle hover:bg-white/90 dark:hover:bg-white/10 transition-colors font-semibold text-left cursor-pointer"
                 >
-                  <MessageSquare className="w-4 h-4 text-[#A8E635] shrink-0" />
+                  <MessageSquare className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                   <span>Messages</span>
                 </button>
               </>
@@ -762,7 +707,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileMenuOpen(false);
                 onOpenAuth('register');
               }}
-              className="w-full py-2.5 min-h-[44px] rounded-2xl lg-cta-lime text-[#062B1F] text-xs font-extrabold cursor-pointer"
+              className="w-full py-2.5 min-h-[44px] rounded-2xl fb-btn-accent text-xs font-bold cursor-pointer"
             >
               Create Account
             </button>
@@ -775,9 +720,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setMobileMenuOpen(false);
                 onOpenSettings();
               }}
-              className="w-full flex items-center justify-center gap-2 p-2.5 min-h-[44px] rounded-2xl text-xs text-white bg-white/10 border border-white/15 font-semibold cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 p-2.5 min-h-[44px] rounded-2xl text-xs fb-glass-subtle hover:bg-white/90 dark:hover:bg-white/10 transition-colors font-semibold cursor-pointer"
             >
-              <Settings className="w-4 h-4 text-[#A8E635]" />
+              <Settings className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
               <span>User Settings</span>
             </button>
           )}
@@ -789,14 +734,25 @@ export const Navbar: React.FC<NavbarProps> = ({
                 resetDemoData();
                 setMobileMenuOpen(false);
               }}
-              className="w-full flex items-center justify-center gap-2 p-2.5 min-h-[44px] rounded-2xl text-xs text-[#A8E635] bg-[#A8E635]/15 border border-[#A8E635]/35 font-bold cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 p-2.5 min-h-[44px] rounded-2xl text-xs text-[#38765A] dark:text-[#B7E36D] bg-[#B7E36D]/18 border border-[#B7E36D]/40 font-semibold cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4 text-[#A8E635]" />
+              <RotateCcw className="w-4 h-4" />
               <span>Reset Demo Data</span>
             </button>
           )}
-        </div>
-      )}
+
+            {/* Theme Switcher inside Mobile Menu */}
+            <div className="pt-2 border-t border-slate-900/8 dark:border-white/10 space-y-2">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-[11px] font-semibold text-[#525B66] dark:text-[#A1A1AA]">
+                  Appearance
+                </span>
+              </div>
+              <ThemeToggle />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

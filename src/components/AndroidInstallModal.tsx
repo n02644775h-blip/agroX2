@@ -66,19 +66,19 @@ export const AndroidInstallModal: React.FC<AndroidInstallModalProps> = ({
         <img
           src="/assets/farmbridge-logo-white.png"
           alt="FarmBridge logo"
-          className="w-6 h-6 object-contain"
+          className="w-6 h-6 object-contain fb-brand-mark"
         />
       }
       maxWidthClass="max-w-lg"
     >
       {/* Tab Switcher */}
-      <div className="flex border-b border-[#145A38]/12 bg-[#DFF4E4]/45 px-4 pt-3 gap-1 overflow-x-auto">
+      <div className="flex border-b border-slate-900/8 dark:border-white/10 bg-[#F5F6F8]/80 dark:bg-[#1F2227]/80 px-4 pt-3 gap-1 overflow-x-auto">
         <button
           onClick={() => setActiveTab('pwa')}
           className={`pb-2.5 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition-all cursor-pointer ${
             activeTab === 'pwa'
-              ? 'border-[#145A38] text-[#062B1F]'
-              : 'border-transparent text-[#0B261C]/60 hover:text-[#062B1F]'
+              ? 'border-[#38765A] dark:border-[#B7E36D] text-[#16181D] dark:text-[#F5F5F7]'
+              : 'border-transparent text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7]'
           }`}
         >
           Install WebAPK
@@ -87,8 +87,8 @@ export const AndroidInstallModal: React.FC<AndroidInstallModalProps> = ({
           onClick={() => setActiveTab('apk')}
           className={`pb-2.5 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition-all cursor-pointer ${
             activeTab === 'apk'
-              ? 'border-[#145A38] text-[#062B1F]'
-              : 'border-transparent text-[#0B261C]/60 hover:text-[#062B1F]'
+              ? 'border-[#38765A] dark:border-[#B7E36D] text-[#16181D] dark:text-[#F5F5F7]'
+              : 'border-transparent text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7]'
           }`}
         >
           Download APK
@@ -97,8 +97,8 @@ export const AndroidInstallModal: React.FC<AndroidInstallModalProps> = ({
           onClick={() => setActiveTab('studio')}
           className={`pb-2.5 px-3 text-xs font-bold border-b-2 whitespace-nowrap transition-all cursor-pointer ${
             activeTab === 'studio'
-              ? 'border-[#145A38] text-[#062B1F]'
-              : 'border-transparent text-[#0B261C]/60 hover:text-[#062B1F]'
+              ? 'border-[#38765A] dark:border-[#B7E36D] text-[#16181D] dark:text-[#F5F5F7]'
+              : 'border-transparent text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7]'
           }`}
         >
           Android Studio & Gradle
@@ -109,11 +109,11 @@ export const AndroidInstallModal: React.FC<AndroidInstallModalProps> = ({
       <div className="p-5 sm:p-6 space-y-4">
         {installed ? (
           <div className="text-center py-6 space-y-3">
-            <div className="w-16 h-16 bg-[#DFF4E4] text-[#145A38] rounded-full flex items-center justify-center mx-auto border border-[#145A38]/20">
+            <div className="w-16 h-16 bg-[#B7E36D]/22 text-[#38765A] dark:text-[#B7E36D] rounded-full flex items-center justify-center mx-auto border border-[#B7E36D]/35">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="font-extrabold text-[#062B1F] text-lg">FarmBridge Ready for Android!</h3>
-            <p className="text-xs text-[#0B261C]/70 max-w-xs mx-auto">
+            <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-lg">FarmBridge Ready for Android!</h3>
+            <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] max-w-xs mx-auto">
               FarmBridge has been added to your device. You can now launch it directly from your Android app drawer or home screen.
             </p>
             <LiquidGlassButton variant="emerald" size="md" className="w-full" onClick={onClose}>
@@ -123,29 +123,29 @@ export const AndroidInstallModal: React.FC<AndroidInstallModalProps> = ({
         ) : activeTab === 'pwa' ? (
           <div className="space-y-4">
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="p-3 rounded-2xl lg-glass-light border border-[#145A38]/10">
-                <Zap className="w-5 h-5 text-[#145A38] mx-auto mb-1" />
-                <div className="text-[11px] font-bold text-[#062B1F]">Instant Load</div>
-                <div className="text-[10px] text-[#0B261C]/60">Zero latency</div>
+              <div className="p-3 rounded-2xl fb-glass-subtle">
+                <Zap className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D] mx-auto mb-1" />
+                <div className="text-[11px] font-bold text-[#16181D] dark:text-[#F5F5F7]">Instant Load</div>
+                <div className="text-[10px] text-[#525B66] dark:text-[#A1A1AA]">Zero latency</div>
               </div>
-              <div className="p-3 rounded-2xl lg-glass-light border border-[#145A38]/10">
-                <Camera className="w-5 h-5 text-[#145A38] mx-auto mb-1" />
-                <div className="text-[11px] font-bold text-[#062B1F]">Camera / Photo</div>
-                <div className="text-[10px] text-[#0B261C]/60">Native upload</div>
+              <div className="p-3 rounded-2xl fb-glass-subtle">
+                <Camera className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D] mx-auto mb-1" />
+                <div className="text-[11px] font-bold text-[#16181D] dark:text-[#F5F5F7]">Camera / Photo</div>
+                <div className="text-[10px] text-[#525B66] dark:text-[#A1A1AA]">Native upload</div>
               </div>
-              <div className="p-3 rounded-2xl lg-glass-light border border-[#145A38]/10">
-                <Bell className="w-5 h-5 text-[#145A38] mx-auto mb-1" />
-                <div className="text-[11px] font-bold text-[#062B1F]">Local Alerts</div>
-                <div className="text-[10px] text-[#0B261C]/60">Push updates</div>
+              <div className="p-3 rounded-2xl fb-glass-subtle">
+                <Bell className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D] mx-auto mb-1" />
+                <div className="text-[11px] font-bold text-[#16181D] dark:text-[#F5F5F7]">Local Alerts</div>
+                <div className="text-[10px] text-[#525B66] dark:text-[#A1A1AA]">Push updates</div>
               </div>
             </div>
 
-            <div className="lg-glass-mint border border-[#145A38]/15 rounded-2xl p-4 text-xs space-y-2 text-[#0B261C]">
-              <div className="font-bold text-[#062B1F] flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-[#145A38]" />
+            <div className="fb-glass-subtle rounded-2xl p-4 text-xs space-y-2 text-[#16181D] dark:text-[#F5F5F7]">
+              <div className="font-bold flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                 Quick Android Install Steps:
               </div>
-              <ol className="list-decimal list-inside space-y-1 text-[11px] text-[#0B261C]/75 pl-1">
+              <ol className="list-decimal list-inside space-y-1 text-[11px] text-[#525B66] dark:text-[#A1A1AA] pl-1">
                 <li>Tap the <strong>three dots (⋮)</strong> menu in Chrome.</li>
                 <li>Select <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</li>
                 <li>Confirm <strong>"Install"</strong> to place the FarmBridge icon on your Android home screen.</li>
@@ -165,15 +165,15 @@ export const AndroidInstallModal: React.FC<AndroidInstallModalProps> = ({
           </div>
         ) : activeTab === 'apk' ? (
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl lg-glass-mint border border-[#145A38]/15 text-xs space-y-2.5">
-              <div className="font-bold text-[#062B1F] flex items-center justify-between">
-                <span className="font-mono text-xs">market.agrox.app-v1.0.0.apk</span>
-                <span className="text-[10px] bg-[#A8E635] text-[#062B1F] px-2.5 py-0.5 rounded-full font-extrabold">Release APK</span>
+            <div className="p-4 rounded-2xl fb-glass-subtle text-xs space-y-2.5">
+              <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] flex items-center justify-between gap-2">
+                <span className="font-mono text-xs truncate">market.agrox.app-v1.0.0.apk</span>
+                <span className="text-[10px] bg-[#B7E36D] text-[#101114] px-2.5 py-0.5 rounded-full font-extrabold shrink-0">Release APK</span>
               </div>
-              <p className="text-[11px] text-[#0B261C]/75 leading-relaxed">
+              <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] leading-relaxed">
                 Compatible with Android 5.0+ (API 22 to 34). Pre-configured with Capacitor bridge, native camera capture, GPS farm radius locator, and offline cache storage.
               </p>
-              <div className="pt-1 flex items-center gap-4 text-[10px] text-[#0B261C]/60 font-semibold">
+              <div className="pt-1 flex flex-wrap items-center gap-3 text-[10px] text-[#525B66] dark:text-[#A1A1AA] font-semibold">
                 <span>• Target SDK: 34 (Android 14)</span>
                 <span>• Min SDK: 22</span>
                 <span>• Universal</span>
@@ -210,27 +210,27 @@ export const AndroidInstallModal: React.FC<AndroidInstallModalProps> = ({
               <span>Download Android APK Package</span>
             </LiquidGlassButton>
 
-            <p className="text-[10px] text-center text-[#0B261C]/50">
+            <p className="text-[10px] text-center text-[#525B66] dark:text-[#A1A1AA]">
               You can also export this repository as a ZIP from Settings to compile the full binary in Android Studio.
             </p>
           </div>
         ) : (
           <div className="space-y-4 text-xs">
-            <div className="p-4 rounded-2xl bg-[#062B1F] text-[#DFF4E4] space-y-3 font-mono text-[11px] border border-white/15">
-              <div className="flex items-center justify-between text-[#DFF4E4]/70 border-b border-white/10 pb-2">
-                <span className="font-bold text-[#A8E635] flex items-center gap-1.5">
+            <div className="p-4 rounded-2xl bg-[#16181D] dark:bg-[#101114] text-[#F5F5F7] space-y-3 font-mono text-[11px] border border-white/12">
+              <div className="flex items-center justify-between text-[#A1A1AA] border-b border-white/10 pb-2">
+                <span className="font-bold text-[#B7E36D] flex items-center gap-1.5">
                   <Terminal className="w-3.5 h-3.5" /> Android Studio Build Commands
                 </span>
               </div>
 
               <div className="space-y-2">
                 <div>
-                  <div className="text-[10px] text-[#DFF4E4]/65 mb-1">1. Sync Web Assets to Android project:</div>
-                  <div className="flex items-center justify-between bg-black/30 p-2 rounded-xl border border-white/10">
+                  <div className="text-[10px] text-[#A1A1AA] mb-1">1. Sync Web Assets to Android project:</div>
+                  <div className="flex items-center justify-between bg-white/6 p-2 rounded-xl border border-white/10">
                     <code>npx cap sync android</code>
                     <button
                       onClick={() => copyCommand('npx cap sync android')}
-                      className="text-[10px] bg-white/15 hover:bg-white/25 px-2.5 py-0.5 rounded-lg text-white transition-colors cursor-pointer"
+                      className="text-[10px] bg-white/12 hover:bg-white/20 px-2.5 py-0.5 rounded-lg text-white transition-colors cursor-pointer"
                     >
                       {copiedCmd === 'npx cap sync android' ? 'Copied!' : 'Copy'}
                     </button>
@@ -238,12 +238,12 @@ export const AndroidInstallModal: React.FC<AndroidInstallModalProps> = ({
                 </div>
 
                 <div>
-                  <div className="text-[10px] text-[#DFF4E4]/65 mb-1">2. Build Debug APK for device testing:</div>
-                  <div className="flex items-center justify-between bg-black/30 p-2 rounded-xl border border-white/10">
+                  <div className="text-[10px] text-[#A1A1AA] mb-1">2. Build Debug APK for device testing:</div>
+                  <div className="flex items-center justify-between bg-white/6 p-2 rounded-xl border border-white/10">
                     <code>cd android && ./gradlew assembleDebug</code>
                     <button
                       onClick={() => copyCommand('cd android && ./gradlew assembleDebug')}
-                      className="text-[10px] bg-white/15 hover:bg-white/25 px-2.5 py-0.5 rounded-lg text-white transition-colors cursor-pointer"
+                      className="text-[10px] bg-white/12 hover:bg-white/20 px-2.5 py-0.5 rounded-lg text-white transition-colors cursor-pointer"
                     >
                       {copiedCmd === 'cd android && ./gradlew assembleDebug' ? 'Copied!' : 'Copy'}
                     </button>
@@ -251,12 +251,12 @@ export const AndroidInstallModal: React.FC<AndroidInstallModalProps> = ({
                 </div>
 
                 <div>
-                  <div className="text-[10px] text-[#DFF4E4]/65 mb-1">3. Build Signed Release AAB for Google Play:</div>
-                  <div className="flex items-center justify-between bg-black/30 p-2 rounded-xl border border-white/10">
+                  <div className="text-[10px] text-[#A1A1AA] mb-1">3. Build Signed Release AAB for Google Play:</div>
+                  <div className="flex items-center justify-between bg-white/6 p-2 rounded-xl border border-white/10">
                     <code>cd android && ./gradlew bundleRelease</code>
                     <button
                       onClick={() => copyCommand('cd android && ./gradlew bundleRelease')}
-                      className="text-[10px] bg-white/15 hover:bg-white/25 px-2.5 py-0.5 rounded-lg text-white transition-colors cursor-pointer"
+                      className="text-[10px] bg-white/12 hover:bg-white/20 px-2.5 py-0.5 rounded-lg text-white transition-colors cursor-pointer"
                     >
                       {copiedCmd === 'cd android && ./gradlew bundleRelease' ? 'Copied!' : 'Copy'}
                     </button>
@@ -265,12 +265,12 @@ export const AndroidInstallModal: React.FC<AndroidInstallModalProps> = ({
               </div>
             </div>
 
-            <div className="bg-[#F4D35E]/20 border border-[#F4D35E]/40 rounded-2xl p-3.5 space-y-1.5 text-[#062B1F]">
+            <div className="bg-amber-500/12 border border-amber-500/25 rounded-2xl p-3.5 space-y-1.5 text-[#16181D] dark:text-[#F5F5F7]">
               <div className="font-bold flex items-center gap-1.5">
-                <FolderGit2 className="w-4 h-4 text-[#145A38]" />
+                <FolderGit2 className="w-4 h-4 text-amber-600 dark:text-amber-300" />
                 Opening in Android Studio:
               </div>
-              <ul className="list-disc list-inside space-y-1 text-[11px] text-[#0B261C]/80 pl-1">
+              <ul className="list-disc list-inside space-y-1 text-[11px] text-[#525B66] dark:text-[#A1A1AA] pl-1">
                 <li>Export / Download the project ZIP via Settings.</li>
                 <li>In Android Studio, select <strong>"Open"</strong> and choose the <code>/android</code> folder.</li>
                 <li>Wait for Gradle sync to complete and click <strong>Run ▶</strong> on an emulator or USB Android device.</li>

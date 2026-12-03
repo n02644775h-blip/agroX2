@@ -37,19 +37,23 @@ interface BuyerRequestsPanelProps {
 const STATUS_BADGE: Record<BuyerRequestStatus, { label: string; classes: string }> = {
   open: {
     label: 'Open',
-    classes: 'bg-[#DFF4E4]/90 text-[#145A38] border-[#145A38]/20'
+    classes:
+      'bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D] border-[#38765A]/25 dark:border-[#B7E36D]/35'
   },
   in_discussion: {
     label: 'In Discussion',
-    classes: 'bg-[#F4D35E]/30 text-[#694800] border-[#F4D35E]/50'
+    classes:
+      'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35'
   },
   handled: {
     label: 'Handled',
-    classes: 'bg-sky-500/15 text-sky-900 border-sky-500/25'
+    classes:
+      'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/30'
   },
   cancelled: {
     label: 'Cancelled',
-    classes: 'bg-black/5 text-[#062B1F]/65 border-[#062B1F]/15'
+    classes:
+      'bg-slate-500/12 text-[#525B66] dark:text-[#A1A1AA] border-slate-900/15 dark:border-white/15'
   }
 };
 
@@ -373,16 +377,16 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
     <LiquidGlassCard id="buyer-my-requests-section" variant="light" className="p-3.5 sm:p-7">
       <div className="space-y-4 sm:space-y-5">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-[#062B1F]/10 pb-3.5 sm:pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-slate-900/10 dark:border-white/10 pb-3.5 sm:pb-4">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#145A38] flex items-center gap-1.5 mb-1">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#38765A] dark:text-[#B7E36D] flex items-center gap-1.5 mb-1">
               <Megaphone className="w-3.5 h-3.5" />
               <span>Sourcing & Inquiries</span>
             </div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#062B1F]">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#16181D] dark:text-[#F5F5F7]">
               My Requests
             </h2>
-            <p className="text-xs text-[#0B3D2B]/70 mt-0.5">
+            <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
               Looking for bulk produce, specific varieties, or custom deliveries? Post a request for local farmers to respond.
             </p>
           </div>
@@ -400,15 +404,15 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
         </div>
 
         {statusNotice && (
-          <div className="p-3 rounded-2xl bg-[#DFF4E4]/80 border border-[#145A38]/20 text-[#062B1F] text-xs font-semibold flex items-center justify-between gap-2">
+          <div className="p-3 rounded-2xl bg-[#B7E36D]/20 border border-[#38765A]/25 dark:border-[#B7E36D]/35 text-[#16181D] dark:text-[#F5F5F7] text-xs font-semibold flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#145A38] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
               <span>{statusNotice}</span>
             </div>
             <button
               type="button"
               onClick={() => setStatusNotice('')}
-              className="text-[#145A38] hover:text-[#062B1F] p-1 cursor-pointer"
+              className="text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white p-1 cursor-pointer"
               aria-label="Dismiss notice"
             >
               <X className="w-4 h-4" />
@@ -438,8 +442,8 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
               onClick={() => setFilterStatus(tab.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
                 filterStatus === tab.id
-                  ? 'bg-[#062B1F] text-[#A8E635] border-[#062B1F] shadow-sm'
-                  : 'bg-white/70 text-[#0B3D2B]/75 border-[#062B1F]/12 hover:bg-white'
+                  ? 'bg-[#B7E36D] text-[#101114] border-[#B7E36D] shadow-xs'
+                  : 'bg-white/80 dark:bg-white/8 text-[#525B66] dark:text-[#A1A1AA] border-slate-900/10 dark:border-white/10 hover:bg-white dark:hover:bg-white/12'
               }`}
             >
               {tab.label}
@@ -449,19 +453,19 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
 
         {/* Request Cards */}
         {loading ? (
-          <div className="py-10 text-center text-[#0B3D2B]/65 text-xs flex flex-col items-center gap-2">
-            <Loader2 className="w-6 h-6 animate-spin text-[#145A38]" />
+          <div className="py-10 text-center text-[#525B66] dark:text-[#A1A1AA] text-xs flex flex-col items-center gap-2">
+            <Loader2 className="w-6 h-6 animate-spin text-[#38765A] dark:text-[#B7E36D]" />
             <span>Loading your product requests...</span>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="py-10 text-center bg-white/50 rounded-2xl border border-dashed border-[#062B1F]/15 space-y-3 px-4">
-            <Megaphone className="w-9 h-9 text-[#145A38]/40 mx-auto" />
-            <h3 className="font-bold text-[#062B1F] text-sm">No Product Requests Found</h3>
-            <p className="text-xs text-[#0B3D2B]/70 max-w-md mx-auto">
+          <div className="py-10 text-center bg-slate-50/80 dark:bg-white/4 rounded-2xl border border-dashed border-slate-900/15 dark:border-white/15 space-y-3 px-4">
+            <Megaphone className="w-9 h-9 text-[#68717C]/50 dark:text-[#8B929C]/50 mx-auto" />
+            <h3 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm">No Product Requests Found</h3>
+            <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] max-w-md mx-auto">
               Create a request detailing the agricultural products, quantity, and location you need so verified farmers can reach out with quotes.
             </p>
             <div className="pt-1">
-              <LiquidGlassButton type="button" variant="emerald" size="sm" onClick={openCreateModal}>
+              <LiquidGlassButton type="button" variant="lime" size="sm" onClick={openCreateModal}>
                 <Plus className="w-4 h-4" />
                 <span>Create Request</span>
               </LiquidGlassButton>
@@ -476,15 +480,15 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
               return (
                 <div
                   key={req.id}
-                  className="p-3.5 sm:p-5 rounded-2xl border border-white/75 bg-white/65 backdrop-blur-md flex flex-col justify-between space-y-3 shadow-xs hover:bg-white/80 transition-colors"
+                  className="p-3.5 sm:p-5 rounded-2xl fb-glass-subtle flex flex-col justify-between space-y-3 hover:bg-white/95 dark:hover:bg-[#24272C]/90 transition-colors"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-[11px] font-bold text-[#145A38] uppercase tracking-wider">
+                        <span className="text-[11px] font-bold text-[#38765A] dark:text-[#B7E36D] uppercase tracking-wider">
                           {req.categoryName}
                         </span>
-                        <h4 className="font-extrabold text-[#062B1F] text-sm sm:text-base leading-snug">
+                        <h4 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm sm:text-base leading-snug">
                           {req.productName}
                         </h4>
                       </div>
@@ -495,35 +499,35 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                       </span>
                     </div>
 
-                    <p className="text-xs text-[#0B3D2B]/80 leading-relaxed">{req.description}</p>
+                    <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] leading-relaxed">{req.description}</p>
 
-                    <div className="grid grid-cols-2 gap-2 text-[11px] text-[#062B1F] pt-1">
-                      <div className="flex items-center gap-1.5 bg-white/85 px-2.5 py-1.5 rounded-xl border border-[#062B1F]/10">
-                        <Package className="w-3.5 h-3.5 text-[#145A38] shrink-0" />
+                    <div className="grid grid-cols-2 gap-2 text-[11px] text-[#16181D] dark:text-[#F5F5F7] pt-1">
+                      <div className="flex items-center gap-1.5 bg-white/90 dark:bg-white/6 px-2.5 py-1.5 rounded-xl border border-slate-900/10 dark:border-white/10">
+                        <Package className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                         <span className="font-semibold truncate">{req.quantityRequired}</span>
                       </div>
-                      <div className="flex items-center gap-1.5 bg-white/85 px-2.5 py-1.5 rounded-xl border border-[#062B1F]/10">
-                        <MapPin className="w-3.5 h-3.5 text-[#145A38] shrink-0" />
+                      <div className="flex items-center gap-1.5 bg-white/90 dark:bg-white/6 px-2.5 py-1.5 rounded-xl border border-slate-900/10 dark:border-white/10">
+                        <MapPin className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                         <span className="truncate">{req.location}</span>
                       </div>
                       {req.preferredPrice !== undefined && (
-                        <div className="flex items-center gap-1.5 bg-white/85 px-2.5 py-1.5 rounded-xl border border-[#062B1F]/10">
-                          <DollarSign className="w-3.5 h-3.5 text-[#145A38] shrink-0" />
+                        <div className="flex items-center gap-1.5 bg-white/90 dark:bg-white/6 px-2.5 py-1.5 rounded-xl border border-slate-900/10 dark:border-white/10">
+                          <DollarSign className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                           <span className="font-semibold tabular-nums">
                             Target: ${req.preferredPrice.toFixed(2)}
                           </span>
                         </div>
                       )}
                       {req.requiredDate && (
-                        <div className="flex items-center gap-1.5 bg-white/85 px-2.5 py-1.5 rounded-xl border border-[#062B1F]/10">
-                          <Calendar className="w-3.5 h-3.5 text-[#145A38] shrink-0" />
+                        <div className="flex items-center gap-1.5 bg-white/90 dark:bg-white/6 px-2.5 py-1.5 rounded-xl border border-slate-900/10 dark:border-white/10">
+                          <Calendar className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                           <span>Needed: {new Date(req.requiredDate).toLocaleDateString()}</span>
                         </div>
                       )}
                     </div>
 
                     {req.notes && (
-                      <p className="text-[11px] text-[#0B3D2B]/65 italic">Note: {req.notes}</p>
+                      <p className="text-[11px] text-[#68717C] dark:text-[#8B929C] italic">Note: {req.notes}</p>
                     )}
 
                     {req.referenceImages && req.referenceImages.length > 0 && (
@@ -534,7 +538,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                             src={imgUrl}
                             alt="Reference"
                             referrerPolicy="no-referrer"
-                            className="w-12 h-12 rounded-xl object-cover border border-white/80 shadow-xs shrink-0"
+                            className="w-12 h-12 rounded-xl object-cover border border-slate-900/10 dark:border-white/15 shadow-xs shrink-0"
                           />
                         ))}
                       </div>
@@ -542,17 +546,17 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                   </div>
 
                   {/* Footer & Ownership Controls */}
-                  <div className="pt-3 border-t border-[#062B1F]/10 space-y-2.5">
-                    <div className="flex items-center justify-between text-[11px] text-[#0B3D2B]/65">
+                  <div className="pt-3 border-t border-slate-900/10 dark:border-white/10 space-y-2.5">
+                    <div className="flex items-center justify-between text-[11px] text-[#68717C] dark:text-[#8B929C]">
                       <span>Posted {new Date(req.createdAt).toLocaleDateString()}</span>
-                      <span className="font-bold text-[#062B1F] tabular-nums">
+                      <span className="font-bold text-[#16181D] dark:text-[#F5F5F7] tabular-nums">
                         {req.responseCount || 0} farmer response{(req.responseCount || 0) === 1 ? '' : 's'}
                       </span>
                     </div>
 
                     {confirmDeleteId === req.id ? (
                       <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-between gap-2 text-xs">
-                        <span className="font-semibold text-rose-800">Delete request?</span>
+                        <span className="font-semibold text-rose-700 dark:text-rose-300">Delete request?</span>
                         <div className="flex items-center gap-1.5">
                           <LiquidGlassButton
                             type="button"
@@ -577,7 +581,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                         {!isClosed && (
                           <LiquidGlassButton
                             type="button"
-                            variant="emerald"
+                            variant="lime"
                             size="xs"
                             onClick={() => handleStatusChange(req, 'handled')}
                           >
@@ -605,7 +609,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                             size="xs"
                             onClick={() => onOpenMessages(req)}
                           >
-                            <MessageSquare className="w-3.5 h-3.5 text-[#145A38]" />
+                            <MessageSquare className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                             <span>Messages</span>
                           </LiquidGlassButton>
                         )}
@@ -638,7 +642,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(req.id)}
-                          className="ml-auto p-1.5 rounded-xl text-[#0B3D2B]/45 hover:text-rose-600 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                          className="ml-auto p-1.5 rounded-xl text-[#68717C] dark:text-[#8B929C] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                           aria-label="Delete request"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -659,12 +663,12 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
         onClose={() => setIsModalOpen(false)}
         title={editingReq ? 'Edit Product Request' : 'Create Product Request'}
         subtitle="Specify produce quantities, location, and target pricing for farmers"
-        icon={<Megaphone className="w-5 h-5 text-[#A8E635]" />}
+        icon={<Megaphone className="w-5 h-5 text-[#B7E36D]" />}
         maxWidthClass="max-w-2xl"
       >
         <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-3.5 sm:space-y-4 text-xs">
           {errorMsg && (
-            <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-800 font-semibold flex items-center gap-2">
+            <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-700 dark:text-rose-300 font-semibold flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorMsg}</span>
             </div>
@@ -672,7 +676,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div>
-              <label className="font-bold text-[#062B1F] block mb-1">
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                 Product or Service Name *
               </label>
               <input
@@ -680,17 +684,17 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                 value={productName}
                 onChange={e => setProductName(e.target.value)}
                 placeholder="e.g. Fresh Roma Tomatoes"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
                 required
               />
             </div>
 
             <div>
-              <label className="font-bold text-[#062B1F] block mb-1">Category *</label>
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Category *</label>
               <select
                 value={category}
                 onChange={e => setCategory(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
                 required
               >
                 {categories.length === 0 ? (
@@ -706,7 +710,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
             </div>
 
             <div>
-              <label className="font-bold text-[#062B1F] block mb-1">
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                 Quantity Required *
               </label>
               <input
@@ -714,13 +718,13 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                 value={quantityRequired}
                 onChange={e => setQuantityRequired(e.target.value)}
                 placeholder="e.g. 500 kg / 40 crates"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
                 required
               />
             </div>
 
             <div>
-              <label className="font-bold text-[#062B1F] block mb-1">
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                 Preferred Price / Budget USD (Optional)
               </label>
               <input
@@ -730,37 +734,37 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                 value={preferredPrice}
                 onChange={e => setPreferredPrice(e.target.value)}
                 placeholder="e.g. 420.00"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25 tabular-nums"
+                className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs tabular-nums"
               />
             </div>
 
             <div>
-              <label className="font-bold text-[#062B1F] block mb-1">Location *</label>
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Location *</label>
               <input
                 type="text"
                 value={location}
                 onChange={e => setLocation(e.target.value)}
                 placeholder="e.g. Bulawayo CBD"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
                 required
               />
             </div>
 
             <div>
-              <label className="font-bold text-[#062B1F] block mb-1">
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                 Required By Date (Optional)
               </label>
               <input
                 type="date"
                 value={requiredDate}
                 onChange={e => setRequiredDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
               />
             </div>
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
               Detailed Description *
             </label>
             <textarea
@@ -768,13 +772,13 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
               value={description}
               onChange={e => setDescription(e.target.value)}
               placeholder="Describe quality specs, packaging preferences, delivery vs pickup options..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
               required
             />
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
               Additional Notes (Optional)
             </label>
             <input
@@ -782,17 +786,17 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
               value={notes}
               onChange={e => setNotes(e.target.value)}
               placeholder="e.g. Ongoing weekly supply contract possible"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
             />
           </div>
 
           {/* Optional Reference Images */}
           <div className="space-y-2">
-            <label className="font-bold text-[#062B1F] block">
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block">
               Reference Images (Optional, up to 4)
             </label>
-            <label className="flex items-center justify-center gap-2 p-3 rounded-2xl border border-dashed border-[#145A38]/35 bg-[#DFF4E4]/45 hover:bg-[#DFF4E4]/75 text-[#062B1F] font-bold cursor-pointer transition-colors">
-              <ImagePlus className="w-4 h-4 text-[#145A38]" />
+            <label className="flex items-center justify-center gap-2 p-3 rounded-2xl border border-dashed border-slate-900/20 dark:border-white/20 bg-slate-50/80 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 text-[#16181D] dark:text-[#F5F5F7] font-bold cursor-pointer transition-colors">
+              <ImagePlus className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
               <span>Upload Reference Photo</span>
               <input
                 type="file"
@@ -803,9 +807,9 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
               />
             </label>
             {uploadProgress !== null && (
-              <div className="w-full h-1.5 rounded-full bg-[#062B1F]/10 overflow-hidden">
+              <div className="w-full h-1.5 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
                 <div
-                  className="h-full bg-[#145A38]"
+                  className="h-full bg-[#B7E36D]"
                   style={{ width: `${uploadProgress}%` }}
                 />
               </div>
@@ -818,14 +822,14 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                       src={url}
                       alt="Reference preview"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover rounded-xl border border-white/80 shadow-xs"
+                      className="w-full h-full object-cover rounded-xl border border-slate-900/10 dark:border-white/15 shadow-xs"
                     />
                     <button
                       type="button"
                       onClick={() =>
                         setReferenceImages(prev => prev.filter((_, i) => i !== idx))
                       }
-                      className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#062B1F] text-white flex items-center justify-center cursor-pointer"
+                      className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#16181D] dark:bg-[#24272C] text-white flex items-center justify-center cursor-pointer border border-white/20"
                       aria-label="Remove reference image"
                     >
                       <X className="w-3 h-3" />
@@ -836,7 +840,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-3 border-t border-[#062B1F]/10">
+          <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-900/10 dark:border-white/10">
             <LiquidGlassButton
               type="button"
               variant="light"
@@ -847,7 +851,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
             </LiquidGlassButton>
             <LiquidGlassButton
               type="submit"
-              variant="emerald"
+              variant="lime"
               size="sm"
               disabled={submitting || uploadProgress !== null}
             >

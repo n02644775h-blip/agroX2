@@ -596,14 +596,14 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
         className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#145A38] bg-[#DFF4E4] border border-[#145A38]/20 px-2.5 py-0.5 rounded-full mb-2">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#38765A] dark:text-[#B7E36D] bg-[#B7E36D]/20 border border-[#38765A]/20 dark:border-[#B7E36D]/30 px-2.5 py-0.5 rounded-full mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Farm Showcase</span>
           </div>
-          <h2 className="text-lg sm:text-xl font-extrabold text-[#062B1F]">
+          <h2 className="text-lg sm:text-xl font-extrabold text-[#16181D] dark:text-[#F5F5F7]">
             Posts &amp; Community Showcase
           </h2>
-          <p className="text-xs text-[#0B3D2B]/75 mt-0.5">
+          <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
             Share photos and short videos of your harvests, livestock, or fodder directly with
             marketplace buyers.
           </p>
@@ -621,15 +621,15 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
       </LiquidGlassCard>
 
       {statusMsg && (
-        <div className="p-3.5 rounded-2xl bg-[#DFF4E4] border border-[#145A38]/25 text-[#062B1F] text-xs font-semibold flex items-center justify-between gap-3">
+        <div className="p-3.5 rounded-2xl bg-[#B7E36D]/20 border border-[#38765A]/25 dark:border-[#B7E36D]/35 text-[#16181D] dark:text-[#F5F5F7] text-xs font-semibold flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#145A38] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
             <span>{statusMsg}</span>
           </div>
           <button
             type="button"
             onClick={() => setStatusMsg('')}
-            className="text-[#145A38] hover:text-[#062B1F] p-1 cursor-pointer"
+            className="text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white p-1 cursor-pointer"
             aria-label="Dismiss notice"
           >
             <X className="w-4 h-4" />
@@ -639,10 +639,10 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
 
       {/* Create / Edit Post Drawer */}
       {isFormOpen && (
-        <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 border-2 border-[#145A38]/30">
+        <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 border border-[#38765A]/25 dark:border-[#B7E36D]/30">
           <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-            <div className="flex items-center justify-between border-b border-[#0B3D2B]/10 pb-3">
-              <h3 className="font-extrabold text-[#062B1F] text-base">
+            <div className="flex items-center justify-between border-b border-slate-900/8 dark:border-white/10 pb-3">
+              <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base">
                 {editingPost ? 'Edit Showcase Post' : 'New Farm Showcase Post'}
               </h3>
               <button
@@ -651,14 +651,14 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                   setIsFormOpen(false);
                   resetForm(true);
                 }}
-                className="p-1.5 rounded-xl text-[#0B3D2B]/60 hover:text-[#062B1F] hover:bg-[#DFF4E4]/60 cursor-pointer"
+                className="p-1.5 rounded-xl text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white hover:bg-slate-900/6 dark:hover:bg-white/10 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {errorMsg && (
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMsg}</span>
               </div>
@@ -667,10 +667,10 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
             {/* Media Uploader */}
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <label className="text-xs font-bold text-[#062B1F]">
+                <label className="text-xs font-bold text-[#16181D] dark:text-[#F5F5F7]">
                   Photos or Videos (Optional — JPG, PNG, WebP, HEIC ≤15MB • MP4, WebM, MOV ≤50MB)
                 </label>
-                <span className="text-[11px] text-[#0B3D2B]/70 tabular-nums">
+                <span className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] tabular-nums">
                   {mediaItems.length}/6 uploaded
                 </span>
               </div>
@@ -689,18 +689,18 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                 onDrop={handleDropFiles}
                 className={`flex flex-col items-center justify-center gap-2 p-5 rounded-2xl border-2 border-dashed cursor-pointer transition-colors text-center ${
                   isDraggingOver
-                    ? 'border-[#145A38] bg-[#DFF4E4]'
-                    : 'border-[#145A38]/40 bg-[#DFF4E4]/40 hover:bg-[#DFF4E4]/70'
+                    ? 'border-[#38765A] dark:border-[#B7E36D] bg-[#B7E36D]/15'
+                    : 'border-slate-900/15 dark:border-white/15 bg-white/60 dark:bg-white/5 hover:border-[#38765A] dark:hover:border-[#B7E36D]'
                 }`}
               >
-                <div className="flex items-center gap-2 text-[#145A38]">
+                <div className="flex items-center gap-2 text-[#38765A] dark:text-[#B7E36D]">
                   <ImagePlus className="w-5 h-5" />
                   <Video className="w-5 h-5" />
                 </div>
-                <span className="text-xs font-bold text-[#062B1F]">
+                <span className="text-xs font-bold text-[#16181D] dark:text-[#F5F5F7]">
                   Drag &amp; drop or click to select photos / videos
                 </span>
-                <span className="text-[11px] text-[#0B3D2B]/70">
+                <span className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
                   Supports iPhone HEIC/HEIF &amp; MOV (auto-converted for instant web playback)
                 </span>
                 <input
@@ -714,10 +714,10 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
               </label>
 
               {uploadProgress !== null && (
-                <div className="p-3.5 rounded-xl bg-white/85 border border-[#145A38]/25 space-y-2.5">
+                <div className="p-3.5 rounded-xl fb-glass-subtle space-y-2.5">
                   <div className="flex items-center gap-3">
                     {uploadingPreview && (
-                      <div className="w-14 h-14 rounded-lg overflow-hidden bg-[#062B1F] shrink-0 border border-[#145A38]/25">
+                      <div className="w-14 h-14 rounded-lg overflow-hidden bg-[#181A1E] shrink-0 border border-slate-900/10 dark:border-white/12">
                         {uploadingPreview.type === 'video' ? (
                           <video
                             src={uploadingPreview.url}
@@ -735,17 +735,17 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                       </div>
                     )}
                     <div className="flex-1 min-w-0 space-y-1">
-                      <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#062B1F]">
+                      <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#16181D] dark:text-[#F5F5F7]">
                         <span className="truncate">
                           {uploadStatusNote || 'Uploading'} ({uploadingFileName})
                         </span>
-                        <span className="tabular-nums text-[#145A38] font-bold shrink-0">
+                        <span className="tabular-nums text-[#38765A] dark:text-[#B7E36D] font-bold shrink-0">
                           {uploadProgress}%
                         </span>
                       </div>
-                      <div className="w-full h-2 rounded-full bg-[#DFF4E4] overflow-hidden">
+                      <div className="w-full h-2 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
                         <div
-                          className="h-full bg-[#145A38] transition-all duration-150"
+                          className="h-full bg-[#38765A] dark:bg-[#B7E36D] transition-all duration-150"
                           style={{ width: `${uploadProgress}%` }}
                         />
                       </div>
@@ -753,7 +753,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                     <button
                       type="button"
                       onClick={handleCancelActiveUpload}
-                      className="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] shrink-0 cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg border border-rose-500/25 bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 font-bold text-[11px] shrink-0 cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -762,15 +762,15 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
               )}
 
               {uploadSuccessBanner && uploadProgress === null && (
-                <div className="p-2.5 rounded-xl bg-[#DFF4E4] border border-[#145A38]/25 text-[#062B1F] text-xs font-bold flex items-center justify-between gap-2">
+                <div className="p-2.5 rounded-xl bg-[#B7E36D]/20 border border-[#38765A]/25 dark:border-[#B7E36D]/35 text-[#16181D] dark:text-[#F5F5F7] text-xs font-bold flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#145A38] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                     <span>{uploadSuccessBanner}</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => setUploadSuccessBanner('')}
-                    className="text-[#145A38] hover:text-[#062B1F] cursor-pointer"
+                    className="text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white cursor-pointer"
                     aria-label="Dismiss upload message"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -779,7 +779,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
               )}
 
               {failedUploadEntry && uploadProgress === null && (
-                <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex flex-wrap items-center justify-between gap-2">
+                <div className="p-3 rounded-xl bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold">
                     Could not upload &ldquo;{failedUploadEntry.file.name}&rdquo;
                   </span>
@@ -792,7 +792,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                         setErrorMsg('');
                         void processUploadedFiles([fileToRetry]);
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#145A38] text-white font-bold text-[11px] hover:bg-[#0B3D2B] cursor-pointer"
+                      className="fb-btn-accent inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold text-[11px] cursor-pointer"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>Retry Upload</span>
@@ -800,7 +800,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                     <button
                       type="button"
                       onClick={() => setFailedUploadEntry(null)}
-                      className="px-2 py-1 rounded-lg border border-rose-200 bg-white text-rose-700 font-semibold text-[11px] cursor-pointer"
+                      className="fb-btn-glass px-2 py-1 rounded-lg font-semibold text-[11px] cursor-pointer"
                     >
                       Dismiss
                     </button>
@@ -813,7 +813,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                   {mediaItems.map((m, idx) => (
                     <div
                       key={`${m.url}-${idx}`}
-                      className="relative rounded-xl overflow-hidden border border-[#0B3D2B]/15 bg-[#062B1F] aspect-square group"
+                      className="relative rounded-xl overflow-hidden border border-slate-900/10 dark:border-white/12 bg-[#181A1E] aspect-square group"
                     >
                       {m.type === 'video' ? (
                         <video
@@ -842,18 +842,18 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                           }
                           setMediaItems((prev) => prev.filter((_, i) => i !== idx));
                         }}
-                        className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-[#062B1F]/80 text-white flex items-center justify-center hover:bg-rose-600 transition-colors cursor-pointer"
+                        className="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/75 text-white flex items-center justify-center hover:bg-rose-600 transition-colors cursor-pointer"
                         aria-label="Remove media"
                       >
                         <X className="w-3.5 h-3.5" />
                       </button>
                       {m.type === 'video' && (
-                        <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#062B1F]/80 text-[#A8E635] text-[10px] font-bold">
+                        <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/75 text-[#B7E36D] text-[10px] font-bold">
                           {m.convertedFrom ? `${m.convertedFrom.toUpperCase()}→MP4` : 'VIDEO'}
                         </span>
                       )}
                       {m.type === 'image' && m.convertedFrom && (
-                        <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#062B1F]/80 text-[#A8E635] text-[10px] font-bold">
+                        <span className="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/75 text-[#B7E36D] text-[10px] font-bold">
                           {m.convertedFrom.toUpperCase()}→JPG
                         </span>
                       )}
@@ -866,19 +866,19 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
             {/* Post Details */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs">
               <div className="sm:col-span-2">
-                <label className="font-bold text-[#062B1F] block mb-1">Update Headline / Caption *</label>
+                <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Update Headline / Caption *</label>
                 <input
                   type="text"
                   value={caption}
                   onChange={(e) => setCaption(e.target.value)}
                   placeholder="Share a farm update, new harvest alert, stock arrival, or seasonal note..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                  className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
                   required
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="font-bold text-[#062B1F] block mb-1">
+                <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                   Detailed Description (Optional)
                 </label>
                 <textarea
@@ -886,18 +886,18 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Share quality notes, pack sizes, harvest practices, or bulk delivery terms..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                  className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#062B1F] block mb-1">
+                <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                   Tag Existing Listing (Optional)
                 </label>
                 <select
                   value={taggedProductId}
                   onChange={(e) => handleTaggedProductChange(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                  className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
                 >
                   <option value="">-- No linked product --</option>
                   {products.map((p) => (
@@ -909,7 +909,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
               </div>
 
               <div>
-                <label className="font-bold text-[#062B1F] block mb-1">
+                <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                   Featured Product Name (Optional)
                 </label>
                 <input
@@ -917,12 +917,12 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                   value={productName}
                   onChange={(e) => setProductName(e.target.value)}
                   placeholder="e.g. Organic Roma Tomatoes"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                  className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#062B1F] block mb-1">
+                <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                   Indicative Price USD (Optional)
                 </label>
                 <div className="flex gap-2">
@@ -933,12 +933,12 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
                     placeholder="e.g. 12.00"
-                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                    className="fb-input flex-1 min-w-0 px-3.5 py-2.5 rounded-xl text-base sm:text-xs tabular-nums"
                   />
                   <select
                     value={unit}
                     onChange={(e) => setUnit(e.target.value)}
-                    className="w-24 sm:w-28 px-2.5 py-2.5 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-base sm:text-xs text-[#062B1F]"
+                    className="fb-input w-24 sm:w-28 px-2.5 py-2.5 rounded-xl text-base sm:text-xs"
                   >
                     {UNITS.map((u) => (
                       <option key={u} value={u}>
@@ -950,8 +950,8 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
               </div>
 
               <div>
-                <label className="font-bold text-[#062B1F] block mb-1 flex items-center gap-1">
-                  <Hash className="w-3.5 h-3.5 text-[#145A38]" />
+                <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1 flex items-center gap-1">
+                  <Hash className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                   <span>Hashtags (Optional)</span>
                 </label>
                 <input
@@ -959,19 +959,19 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                   value={hashtagsInput}
                   onChange={(e) => setHashtagsInput(e.target.value)}
                   placeholder="#FreshHarvest #HarareFarms #Organic"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                  className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
                 />
               </div>
 
-              <div className="sm:col-span-2 p-3 sm:p-3.5 rounded-2xl bg-[#DFF4E4]/50 border border-[#145A38]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <label className="flex items-center gap-2 font-semibold text-[#062B1F] cursor-pointer">
+              <div className="sm:col-span-2 p-3 sm:p-3.5 rounded-2xl fb-glass-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <label className="flex items-center gap-2 font-semibold text-[#16181D] dark:text-[#F5F5F7] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={shareLocation}
                     onChange={(e) => setShareLocation(e.target.checked)}
-                    className="rounded border-[#145A38] text-[#145A38] focus:ring-[#145A38]"
+                    className="rounded accent-[#38765A] dark:accent-[#B7E36D]"
                   />
-                  <MapPin className="w-4 h-4 text-[#145A38]" />
+                  <MapPin className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                   <span>Share farm location on this post</span>
                 </label>
                 {shareLocation && (
@@ -980,7 +980,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                     value={customLocation}
                     onChange={(e) => setCustomLocation(e.target.value)}
                     placeholder="City, Province"
-                    className="sm:w-64 px-3 py-1.5 rounded-xl border border-[#0B3D2B]/20 bg-white text-base sm:text-xs text-[#062B1F]"
+                    className="fb-input sm:w-64 px-3 py-1.5 rounded-xl text-base sm:text-xs"
                   />
                 )}
               </div>
@@ -1015,16 +1015,16 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
       {loading ? (
         <LiquidGlassCard
           variant="light"
-          className="p-12 text-center text-[#0B3D2B]/70 text-xs flex flex-col items-center gap-2"
+          className="p-12 text-center text-[#525B66] dark:text-[#A1A1AA] text-xs flex flex-col items-center gap-2"
         >
-          <Loader2 className="w-6 h-6 animate-spin text-[#145A38]" />
+          <Loader2 className="w-6 h-6 animate-spin text-[#38765A] dark:text-[#B7E36D]" />
           <span>Loading your Farm Showcase posts...</span>
         </LiquidGlassCard>
       ) : posts.length === 0 ? (
         <LiquidGlassCard variant="light" className="p-10 text-center space-y-3">
-          <ImagePlus className="w-10 h-10 text-[#145A38]/40 mx-auto" />
-          <h3 className="font-bold text-[#062B1F] text-sm">No Showcase Posts Yet</h3>
-          <p className="text-xs text-[#0B3D2B]/70 max-w-md mx-auto">
+          <ImagePlus className="w-10 h-10 text-[#525B66]/45 dark:text-[#A1A1AA]/45 mx-auto" />
+          <h3 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm">No Showcase Posts Yet</h3>
+          <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] max-w-md mx-auto">
             Upload photos or videos of your crops, livestock, or fodder bales so buyers can discover
             your farm and request quotes directly.
           </p>
@@ -1045,7 +1045,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                 className="overflow-hidden flex flex-col"
               >
                 {leadMedia ? (
-                  <div className="relative aspect-[4/3] bg-[#062B1F]">
+                  <div className="relative aspect-[4/3] bg-[#181A1E]">
                     {leadMedia.type === 'video' ? (
                       <video
                         src={leadMedia.url}
@@ -1064,25 +1064,25 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                       />
                     )}
                     {post.media.length > 1 && (
-                      <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-[#062B1F]/80 backdrop-blur-md text-white text-[11px] font-bold">
+                      <span className="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-white text-[11px] font-bold">
                         1 / {post.media.length}
                       </span>
                     )}
                     {post.price !== undefined && (
-                      <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-xl bg-white/95 text-[#062B1F] text-xs font-extrabold shadow-xs tabular-nums">
+                      <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-xl bg-white/95 dark:bg-[#181A1E]/95 text-[#16181D] dark:text-[#F5F5F7] text-xs font-extrabold shadow-xs tabular-nums border border-white/60 dark:border-white/15">
                         ${post.price.toFixed(2)}
                         {post.unit ? `/${post.unit}` : ''}
                       </span>
                     )}
                   </div>
                 ) : (
-                  <div className="px-4 pt-4 pb-3 bg-linear-to-br from-[#062B1F] to-[#145A38] text-white flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#A8E635]">
+                  <div className="px-4 pt-4 pb-3 bg-[#16181D] dark:bg-[#24272C] text-white flex items-center justify-between gap-2 border-b border-white/10">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#B7E36D]">
                       <Sparkles className="w-3.5 h-3.5" />
                       Farm Update
                     </span>
                     {post.price !== undefined && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-white text-[#062B1F] text-xs font-extrabold tabular-nums">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#B7E36D] text-[#101114] text-xs font-extrabold tabular-nums">
                         ${post.price.toFixed(2)}
                         {post.unit ? `/${post.unit}` : ''}
                       </span>
@@ -1092,21 +1092,21 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
 
                 <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] text-[#0B3D2B]/65">
+                    <div className="flex items-center justify-between text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
                       <span>{new Date(post.createdAt).toLocaleDateString()}</span>
                       {post.location && (
                         <span className="inline-flex items-center gap-1 truncate max-w-[160px]">
-                          <MapPin className="w-3 h-3 text-[#145A38] shrink-0" />
+                          <MapPin className="w-3 h-3 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                           {post.location}
                         </span>
                       )}
                     </div>
-                    <h4 className="font-bold text-[#062B1F] text-sm line-clamp-2">{post.caption}</h4>
+                    <h4 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm line-clamp-2">{post.caption}</h4>
                     {post.description && (
-                      <p className="text-xs text-[#0B3D2B]/75 line-clamp-2">{post.description}</p>
+                      <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] line-clamp-2">{post.description}</p>
                     )}
                     {post.taggedProductName && (
-                      <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#DFF4E4] text-[#0B3D2B] text-[11px] font-semibold">
+                      <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D] text-[11px] font-semibold">
                         <Tag className="w-3 h-3" />
                         <span>{post.taggedProductName}</span>
                       </div>
@@ -1114,7 +1114,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                     {post.hashtags && post.hashtags.length > 0 && (
                       <div className="flex flex-wrap gap-1 pt-0.5">
                         {post.hashtags.slice(0, 4).map((tag) => (
-                          <span key={tag} className="text-[11px] text-[#145A38] font-semibold">
+                          <span key={tag} className="text-[11px] text-[#38765A] dark:text-[#B7E36D] font-semibold">
                             {tag}
                           </span>
                         ))}
@@ -1122,21 +1122,21 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                     )}
                   </div>
 
-                  <div className="pt-3 border-t border-[#0B3D2B]/10 space-y-2.5">
-                    <div className="flex items-center justify-between text-xs text-[#0B3D2B]/80">
+                  <div className="pt-3 border-t border-slate-900/8 dark:border-white/10 space-y-2.5">
+                    <div className="flex items-center justify-between text-xs text-[#525B66] dark:text-[#A1A1AA]">
                       <span className="inline-flex items-center gap-1 font-semibold tabular-nums">
                         <Heart className="w-3.5 h-3.5 text-rose-500" />
                         {post.likesCount || 0} likes
                       </span>
                       <span className="inline-flex items-center gap-1 font-semibold tabular-nums">
-                        <MessageSquareQuote className="w-3.5 h-3.5 text-[#145A38]" />
+                        <MessageSquareQuote className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                         {post.quoteRequestsCount || 0} quote inquiries
                       </span>
                     </div>
 
                     {confirmDeleteId === post.id ? (
-                      <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-2 text-xs">
-                        <span className="font-semibold text-rose-800">Delete this post?</span>
+                      <div className="p-2.5 rounded-xl bg-rose-500/12 border border-rose-500/25 flex items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold text-rose-700 dark:text-rose-300">Delete this post?</span>
                         <div className="flex items-center gap-1.5">
                           <button
                             type="button"
@@ -1148,7 +1148,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteId(null)}
-                            className="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-stone-700 font-semibold cursor-pointer"
+                            className="fb-btn-glass px-2.5 py-1 rounded-lg font-semibold cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -1159,7 +1159,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                         <button
                           type="button"
                           onClick={() => openEditForm(post)}
-                          className="flex-1 py-2 px-3 rounded-xl border border-[#0B3D2B]/15 bg-white/80 text-[#062B1F] hover:bg-[#DFF4E4]/50 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="fb-btn-glass flex-1 py-2 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                           <span>Edit</span>
@@ -1167,7 +1167,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(post.id)}
-                          className="py-2 px-3 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="py-2 px-3 rounded-xl border border-rose-500/25 bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>Delete</span>

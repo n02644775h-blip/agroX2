@@ -124,6 +124,23 @@ export function subscribeToFirebaseProducts(
   }
 }
 
+export async function fetchFirebaseProductsOnce(): Promise<Product[]> {
+  if (demoStore.isActive()) {
+    return demoStore.getProducts();
+  }
+  try {
+    const snapshot = await getDocs(collection(db, 'products'));
+    const list: Product[] = [];
+    snapshot.forEach((docSnap) => {
+      list.push(parseFirestoreProduct(docSnap.id, docSnap.data()));
+    });
+    return list;
+  } catch (error) {
+    console.warn('Firestore one-shot products fetch fallback:', error);
+    return [];
+  }
+}
+
 export async function saveProductToFirebase(productData: Partial<Product>): Promise<Product> {
   const prodId = productData.id || `prod-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
   const productRef = doc(db, 'products', prodId);

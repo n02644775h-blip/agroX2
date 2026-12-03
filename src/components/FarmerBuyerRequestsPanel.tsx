@@ -29,19 +29,22 @@ interface FarmerBuyerRequestsPanelProps {
 const STATUS_BADGE: Record<BuyerRequestStatus, { label: string; classes: string }> = {
   open: {
     label: 'Open',
-    classes: 'bg-[#DFF4E4] text-[#0B3D2B] border-[#145A38]/25'
+    classes:
+      'bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D] border-[#38765A]/25 dark:border-[#B7E36D]/35'
   },
   in_discussion: {
     label: 'In Discussion',
-    classes: 'bg-[#F4D35E]/30 text-[#062B1F] border-[#F4D35E]/60'
+    classes:
+      'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/35'
   },
   handled: {
     label: 'Handled',
-    classes: 'bg-sky-50 text-sky-800 border-sky-200'
+    classes: 'bg-sky-500/15 text-sky-800 dark:text-sky-300 border-sky-500/30'
   },
   cancelled: {
     label: 'Cancelled',
-    classes: 'bg-stone-100 text-stone-600 border-stone-200'
+    classes:
+      'bg-slate-500/12 text-[#525B66] dark:text-[#A1A1AA] border-slate-900/15 dark:border-white/15'
   }
 };
 
@@ -186,21 +189,21 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
     return (
       <LiquidGlassCard
         key={req.id}
-        variant={isClosed ? 'light' : 'mint'}
+        variant={isClosed ? 'subtle' : 'light'}
         interactive={!isClosed}
         className={`p-3.5 sm:p-5 flex flex-col justify-between space-y-3 sm:space-y-4 ${isClosed ? 'opacity-80' : ''}`}
       >
         <div className="space-y-3">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#145A38]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#38765A] dark:text-[#B7E36D]">
                 {req.categoryName}
               </span>
-              <h3 className="font-extrabold text-[#062B1F] text-base leading-snug">
+              <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base leading-snug">
                 {req.productName}
               </h3>
-              <p className="text-[11px] text-[#0B3D2B]/70 mt-0.5">
-                Posted by <span className="font-semibold text-[#062B1F]">{req.buyerName}</span> •{' '}
+              <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
+                Posted by <span className="font-semibold text-[#16181D] dark:text-[#F5F5F7]">{req.buyerName}</span> •{' '}
                 {new Date(req.createdAt).toLocaleDateString()}
               </p>
             </div>
@@ -212,36 +215,36 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
             </span>
           </div>
 
-          <p className="text-xs text-[#0B3D2B]/85 leading-relaxed">{req.description}</p>
+          <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] leading-relaxed">{req.description}</p>
 
-          <div className="grid grid-cols-2 gap-2 text-[11px] text-[#062B1F]">
-            <div className="flex items-center gap-1.5 bg-white/80 px-2.5 py-1.5 rounded-xl border border-[#0B3D2B]/12">
-              <Package className="w-3.5 h-3.5 text-[#145A38] shrink-0" />
+          <div className="grid grid-cols-2 gap-2 text-[11px] text-[#16181D] dark:text-[#F5F5F7]">
+            <div className="flex items-center gap-1.5 bg-slate-50/90 dark:bg-white/6 px-2.5 py-1.5 rounded-xl border border-slate-900/10 dark:border-white/10">
+              <Package className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
               <span className="font-bold truncate">{req.quantityRequired}</span>
             </div>
-            <div className="flex items-center gap-1.5 bg-white/80 px-2.5 py-1.5 rounded-xl border border-[#0B3D2B]/12">
-              <MapPin className="w-3.5 h-3.5 text-[#145A38] shrink-0" />
+            <div className="flex items-center gap-1.5 bg-slate-50/90 dark:bg-white/6 px-2.5 py-1.5 rounded-xl border border-slate-900/10 dark:border-white/10">
+              <MapPin className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
               <span className="truncate">{req.location}</span>
             </div>
             {req.preferredPrice !== undefined && (
-              <div className="flex items-center gap-1.5 bg-white/80 px-2.5 py-1.5 rounded-xl border border-[#0B3D2B]/12">
-                <DollarSign className="w-3.5 h-3.5 text-[#145A38] shrink-0" />
+              <div className="flex items-center gap-1.5 bg-slate-50/90 dark:bg-white/6 px-2.5 py-1.5 rounded-xl border border-slate-900/10 dark:border-white/10">
+                <DollarSign className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                 <span className="font-semibold tabular-nums">
                   Budget: ${req.preferredPrice.toFixed(2)}
                 </span>
               </div>
             )}
             {req.requiredDate && (
-              <div className="flex items-center gap-1.5 bg-white/80 px-2.5 py-1.5 rounded-xl border border-[#0B3D2B]/12">
-                <Calendar className="w-3.5 h-3.5 text-[#145A38] shrink-0" />
+              <div className="flex items-center gap-1.5 bg-slate-50/90 dark:bg-white/6 px-2.5 py-1.5 rounded-xl border border-slate-900/10 dark:border-white/10">
+                <Calendar className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                 <span>By {new Date(req.requiredDate).toLocaleDateString()}</span>
               </div>
             )}
           </div>
 
           {req.notes && (
-            <p className="text-[11px] text-[#0B3D2B]/75 bg-white/70 px-3 py-2 rounded-xl border border-[#0B3D2B]/10">
-              <span className="font-semibold text-[#062B1F]">Buyer Notes:</span> {req.notes}
+            <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] bg-slate-50/80 dark:bg-white/5 px-3 py-2 rounded-xl border border-slate-900/10 dark:border-white/10">
+              <span className="font-semibold text-[#16181D] dark:text-[#F5F5F7]">Buyer Notes:</span> {req.notes}
             </p>
           )}
 
@@ -252,15 +255,15 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
                   key={`${req.id}-ref-${idx}`}
                   src={imgUrl}
                   alt="Buyer reference"
-                  className="w-12 h-12 rounded-xl object-cover border border-[#0B3D2B]/15 shrink-0"
+                  className="w-12 h-12 rounded-xl object-cover border border-slate-900/10 dark:border-white/15 shrink-0"
                 />
               ))}
             </div>
           )}
         </div>
 
-        <div className="pt-3 border-t border-[#0B3D2B]/10 flex items-center justify-between gap-3">
-          <div className="text-[11px] text-[#0B3D2B]/70 flex items-center gap-1 tabular-nums">
+        <div className="pt-3 border-t border-slate-900/10 dark:border-white/10 flex items-center justify-between gap-3">
+          <div className="text-[11px] text-[#68717C] dark:text-[#8B929C] flex items-center gap-1 tabular-nums">
             <Clock className="w-3.5 h-3.5" />
             <span>
               {req.responseCount || 0} farm response{(req.responseCount || 0) === 1 ? '' : 's'}
@@ -268,7 +271,7 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
           </div>
 
           <LiquidGlassButton
-            variant={isClosed ? 'light' : 'emerald'}
+            variant={isClosed ? 'light' : 'lime'}
             size="xs"
             disabled={isClosed || respondingId === req.id}
             onClick={() => handleRespond(req)}
@@ -278,7 +281,7 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
             ) : isClosed ? (
               <CheckCircle2 className="w-3.5 h-3.5" />
             ) : (
-              <MessageSquareReply className="w-3.5 h-3.5 text-[#A8E635]" />
+              <MessageSquareReply className="w-3.5 h-3.5" />
             )}
             <span>
               {req.status === 'handled'
@@ -300,41 +303,41 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
       <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#145A38] bg-[#DFF4E4] border border-[#145A38]/20 px-2.5 py-0.5 rounded-full mb-1.5">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#38765A] dark:text-[#B7E36D] bg-[#B7E36D]/20 border border-[#38765A]/20 dark:border-[#B7E36D]/30 px-2.5 py-0.5 rounded-full mb-1.5">
               <Megaphone className="w-3.5 h-3.5" />
               <span>Active Buyer Demand</span>
             </div>
-            <h2 className="text-lg sm:text-xl font-extrabold text-[#062B1F]">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#16181D] dark:text-[#F5F5F7]">
               Buyer Requests Marketplace
             </h2>
-            <p className="text-xs text-[#0B3D2B]/75 mt-0.5">
+            <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
               Browse what buyers are actively sourcing and respond directly to negotiate pricing,
               quantities, and delivery.
             </p>
           </div>
-          <div className="px-3.5 py-2 rounded-2xl bg-[#062B1F] text-[#A8E635] text-xs font-extrabold shrink-0 tabular-nums self-start sm:self-auto">
+          <div className="px-3.5 py-2 rounded-2xl bg-[#16181D] dark:bg-[#B7E36D] text-[#B7E36D] dark:text-[#101114] text-xs font-extrabold shrink-0 tabular-nums self-start sm:self-auto">
             {requests.filter((r) => r.status === 'open' || r.status === 'in_discussion').length}{' '}
             Active Requests
           </div>
         </div>
 
         {/* Filter Bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 text-xs pt-3 border-t border-[#0B3D2B]/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 text-xs pt-3 border-t border-slate-900/10 dark:border-white/10">
           <div className="relative">
-            <Search className="w-4 h-4 text-[#145A38]/60 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#68717C] dark:text-[#8B929C] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={locationFilter}
               onChange={(e) => setLocationFilter(e.target.value)}
               placeholder="Filter by location or produce..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="fb-input w-full pl-9 pr-3 py-2 rounded-xl text-base sm:text-xs"
             />
           </div>
 
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-base sm:text-xs text-[#062B1F]"
+            className="fb-input px-3 py-2 rounded-xl text-base sm:text-xs"
           >
             <option value="all">All Categories</option>
             {categories.map((c) => (
@@ -347,7 +350,7 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value as any)}
-            className="px-3 py-2 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-base sm:text-xs text-[#062B1F]"
+            className="fb-input px-3 py-2 rounded-xl text-base sm:text-xs"
           >
             <option value="all">Any Date Posted</option>
             <option value="today">Last 24 Hours</option>
@@ -358,7 +361,7 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="px-3 py-2 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-base sm:text-xs text-[#062B1F] font-semibold"
+            className="fb-input px-3 py-2 rounded-xl text-base sm:text-xs font-semibold"
           >
             <option value="active">Open &amp; In Discussion (Default)</option>
             <option value="open">Open Only</option>
@@ -372,16 +375,16 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
       {loading ? (
         <LiquidGlassCard
           variant="light"
-          className="p-10 text-center text-[#0B3D2B]/70 text-xs flex flex-col items-center gap-2"
+          className="p-10 text-center text-[#525B66] dark:text-[#A1A1AA] text-xs flex flex-col items-center gap-2"
         >
-          <Loader2 className="w-6 h-6 animate-spin text-[#145A38]" />
+          <Loader2 className="w-6 h-6 animate-spin text-[#38765A] dark:text-[#B7E36D]" />
           <span>Loading buyer requests...</span>
         </LiquidGlassCard>
       ) : activeRequests.length === 0 && archivedRequests.length === 0 ? (
         <LiquidGlassCard variant="light" className="p-8 text-center space-y-2">
-          <Megaphone className="w-10 h-10 text-[#145A38]/40 mx-auto" />
-          <h3 className="font-bold text-[#062B1F] text-sm">No Matching Buyer Requests</h3>
-          <p className="text-xs text-[#0B3D2B]/70">
+          <Megaphone className="w-10 h-10 text-[#68717C]/45 dark:text-[#8B929C]/45 mx-auto" />
+          <h3 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm">No Matching Buyer Requests</h3>
+          <p className="text-xs text-[#525B66] dark:text-[#A1A1AA]">
             Try clearing your category or location filter to see more active requests from buyers.
           </p>
         </LiquidGlassCard>
@@ -395,7 +398,7 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
 
           {archivedRequests.length > 0 && (
             <div className="space-y-3 pt-2">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B3D2B]/65">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#68717C] dark:text-[#8B929C]">
                 <Archive className="w-4 h-4" />
                 <span>Handled &amp; Closed Requests ({archivedRequests.length})</span>
               </div>

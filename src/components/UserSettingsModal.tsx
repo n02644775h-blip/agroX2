@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { isSellerRole } from '../types';
 import { DeleteAccountModal } from './DeleteAccountModal';
 import { ContactSupportModal } from './ContactSupportModal';
 import { pushNotificationService } from '../services/pushNotificationService';
-import { LiquidGlassModal, LiquidGlassButton } from './glass';
+import { LiquidGlassModal, LiquidGlassButton, ThemeToggle } from './glass';
 import {
   User as UserIcon,
   MapPin,
@@ -22,7 +23,8 @@ import {
   BellOff,
   RotateCcw,
   LogOut,
-  Sparkles
+  Sparkles,
+  Palette
 } from 'lucide-react';
 
 interface UserSettingsModalProps {
@@ -50,6 +52,7 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
   onAccountDeleted
 }) => {
   const { user, isDemoMode, resetDemoData, logout, updateUserProfile } = useAuth();
+  const { isDark } = useTheme();
   const [name, setName] = useState(user?.name || '');
   const [phone, setPhone] = useState(user?.phone || '');
   const [province, setProvince] = useState(user?.location?.province || 'Harare');
@@ -165,45 +168,45 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
         isOpen={isOpen}
         onClose={onClose}
         title="User Settings"
-        subtitle="Manage your personal profile, delivery details, and account preferences"
-        icon={<Settings className="w-5 h-5 text-[#A8E635]" />}
+        subtitle="Manage your personal profile, appearance, and account preferences"
+        icon={<Settings className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D]" />}
         maxWidthClass="max-w-lg"
       >
-        <div className="p-5 sm:p-7 space-y-5 text-xs">
+        <div className="p-5 sm:p-6 space-y-4 text-xs">
           {savedMsg && (
-            <div className="p-3.5 rounded-2xl bg-[#DFF4E4]/90 border border-[#145A38]/25 text-[#062B1F] font-bold flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#145A38] shrink-0" />
+            <div className="p-3.5 rounded-2xl bg-[#B7E36D]/20 border border-[#38765A]/25 dark:border-[#B7E36D]/35 text-[#16181D] dark:text-[#F5F5F7] font-bold flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
               <span>{savedMsg}</span>
             </div>
           )}
 
           {errorMsg && (
-            <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-800 font-semibold">
+            <div className="p-3.5 rounded-2xl bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 font-semibold">
               {errorMsg}
             </div>
           )}
 
           {/* Profile Summary Card */}
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-white/80 border border-white shadow-xs">
+          <div className="flex items-center gap-3 p-3.5 rounded-2xl fb-glass-subtle">
             <img
               src={user.avatar}
               alt={user.name}
               referrerPolicy="no-referrer"
-              className="w-12 h-12 rounded-full object-cover border-2 border-[#A8E635]/60 shrink-0"
+              className="w-12 h-12 rounded-full object-cover border-2 border-[#B7E36D]/70 shrink-0"
             />
             <div className="min-w-0 flex-1">
-              <div className="font-extrabold text-[#062B1F] truncate text-sm">{user.name}</div>
-              <div className="text-[11px] text-[#0B3D2B]/70 flex items-center gap-1 truncate">
+              <div className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] truncate text-sm">{user.name}</div>
+              <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] flex items-center gap-1 truncate">
                 <Mail className="w-3 h-3 shrink-0" />
                 <span className="truncate">{user.email}</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#145A38] mt-0.5 capitalize flex-wrap">
+              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#38765A] dark:text-[#B7E36D] mt-0.5 capitalize flex-wrap">
                 <span className="inline-flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3" />
                   <span>{isDemoMode ? 'Demo Account' : `${user.role.replace('_', ' ')} Account`}</span>
                 </span>
                 {isDemoMode && (
-                  <span className="px-2 py-0.5 rounded-full bg-[#062B1F] text-[#A8E635] text-[9px] font-extrabold uppercase tracking-wide">
+                  <span className="px-2 py-0.5 rounded-full bg-[#B7E36D]/20 border border-[#B7E36D]/45 text-[#16181D] dark:text-[#B7E36D] text-[9px] font-extrabold uppercase tracking-wide">
                     Interactive Sandbox
                   </span>
                 )}
@@ -211,15 +214,31 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
             </div>
           </div>
 
+          {/* Appearance & Glass Theme */}
+          <div className="p-4 rounded-2xl fb-glass-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5">
+                <Palette className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
+                <span>Interface Theme</span>
+              </div>
+              <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
+                {isDark ? 'Obsidian Glass Dark Mode' : 'Frosted Glass Light Mode'}
+              </p>
+            </div>
+            <div className="w-full sm:w-48 shrink-0">
+              <ThemeToggle />
+            </div>
+          </div>
+
           {/* Locked Identity Section (Non-Admin Users) */}
-          <div className="p-4 rounded-2xl bg-white/75 border border-[#062B1F]/10 space-y-3">
+          <div className="p-4 rounded-2xl fb-glass-subtle space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="font-extrabold text-[#062B1F] flex items-center gap-1.5">
-                <Lock className="w-3.5 h-3.5 text-[#145A38]" />
+              <div className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5">
+                <Lock className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                 <span>Protected Identity Details</span>
               </div>
               {!isAdmin && (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-bold">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/12 border border-amber-500/25 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
                   <Lock className="w-2.5 h-2.5" />
                   Locked
                 </span>
@@ -228,8 +247,8 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="font-bold text-[#062B1F] mb-1 flex items-center gap-1">
-                  <UserIcon className="w-3.5 h-3.5 text-[#145A38]" />
+                <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] mb-1 flex items-center gap-1">
+                  <UserIcon className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                   <span>Full Name</span>
                 </label>
                 <input
@@ -238,17 +257,17 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
                   onChange={(e) => isAdmin && setName(e.target.value)}
                   disabled={!isAdmin}
                   readOnly={!isAdmin}
-                  className={`w-full px-3.5 py-2.5 rounded-xl border ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-base sm:text-xs ${
                     !isAdmin
-                      ? 'bg-stone-100/90 border-[#062B1F]/10 text-[#062B1F]/75 cursor-not-allowed'
-                      : 'bg-white/90 border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25'
+                      ? 'bg-slate-900/5 dark:bg-white/5 border-slate-900/10 dark:border-white/10 text-[#525B66] dark:text-[#A1A1AA] cursor-not-allowed'
+                      : 'fb-input'
                   }`}
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#062B1F] mb-1 flex items-center gap-1">
-                  <Phone className="w-3.5 h-3.5 text-[#145A38]" />
+                <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] mb-1 flex items-center gap-1">
+                  <Phone className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                   <span>Phone Number</span>
                 </label>
                 <input
@@ -258,42 +277,42 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
                   disabled={!isAdmin}
                   readOnly={!isAdmin}
                   placeholder="+263 77 ..."
-                  className={`w-full px-3.5 py-2.5 rounded-xl border ${
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-base sm:text-xs ${
                     !isAdmin
-                      ? 'bg-stone-100/90 border-[#062B1F]/10 text-[#062B1F]/75 cursor-not-allowed'
-                      : 'bg-white/90 border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25'
+                      ? 'bg-slate-900/5 dark:bg-white/5 border-slate-900/10 dark:border-white/10 text-[#525B66] dark:text-[#A1A1AA] cursor-not-allowed'
+                      : 'fb-input'
                   }`}
                 />
               </div>
             </div>
 
             {!isAdmin && !isDemoMode && (
-              <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-[#062B1F]/8">
-                <p className="text-[11px] text-[#0B3D2B]/75 leading-snug">
+              <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-slate-900/8 dark:border-white/10">
+                <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] leading-snug">
                   Full name and phone number can only be changed through FarmBridge Support.
                 </p>
                 <button
                   type="button"
                   id="settings-contact-support-btn"
                   onClick={() => setShowSupportModal(true)}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#DFF4E4] hover:bg-[#145A38] text-[#062B1F] hover:text-white border border-[#145A38]/20 font-bold text-[11px] transition-colors shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl fb-btn-glass text-[11px] font-bold shrink-0 cursor-pointer"
                 >
-                  <Headphones className="w-3.5 h-3.5" />
-                  <span>Contact Support to Update Details</span>
+                  <Headphones className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
+                  <span>Contact Support</span>
                 </button>
               </div>
             )}
           </div>
 
           {/* Location Summary + Collapsible Edit Profile Section */}
-          <div className="p-4 rounded-2xl bg-white/80 border border-[#062B1F]/10 space-y-3">
+          <div className="p-4 rounded-2xl fb-glass-subtle space-y-3">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <div className="font-extrabold text-[#062B1F] flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#145A38]" />
+                <div className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                   <span>Location &amp; Delivery Settings</span>
                 </div>
-                <p className="text-[11px] text-[#0B3D2B]/75 truncate mt-0.5">
+                <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] truncate mt-0.5">
                   {user.location?.city || city}, {user.location?.province || province}
                   {(user.buyerProfile?.preferredDeliveryAddress || user.location?.address)
                     ? ` · ${user.buyerProfile?.preferredDeliveryAddress || user.location?.address}`
@@ -307,7 +326,7 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
                   setIsEditExpanded((prev) => !prev);
                   setErrorMsg('');
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#062B1F]/6 hover:bg-[#145A38] text-[#062B1F] hover:text-white font-bold text-[11px] transition-colors shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl fb-btn-glass font-bold text-[11px] shrink-0 cursor-pointer"
               >
                 <span>{isEditExpanded ? 'Minimize' : 'Edit Profile'}</span>
                 {isEditExpanded ? (
@@ -319,20 +338,20 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
             </div>
 
             {isEditExpanded && (
-              <form onSubmit={handleSave} className="space-y-3.5 pt-3 border-t border-[#062B1F]/10">
+              <form onSubmit={handleSave} className="space-y-3.5 pt-3 border-t border-slate-900/10 dark:border-white/10">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="font-bold text-[#062B1F] mb-1 flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#145A38]" />
+                    <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] mb-1 flex items-center gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                       <span>Province *</span>
                     </label>
                     <select
                       value={province}
                       onChange={(e) => setProvince(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                      className="w-full px-3.5 py-2.5 rounded-xl fb-input text-base sm:text-xs"
                     >
                       {PROVINCES.map((prov) => (
-                        <option key={prov} value={prov}>
+                        <option key={prov} value={prov} className="bg-white dark:bg-[#181A1E] text-[#16181D] dark:text-[#F5F5F7]">
                           {prov}
                         </option>
                       ))}
@@ -340,20 +359,20 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
                   </div>
 
                   <div>
-                    <label className="font-bold text-[#062B1F] block mb-1">City / District *</label>
+                    <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">City / District *</label>
                     <input
                       type="text"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="Harare"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                      className="w-full px-3.5 py-2.5 rounded-xl fb-input text-base sm:text-xs"
                       required
                     />
                   </div>
 
                   {!isSeller && (
                     <div className="sm:col-span-2">
-                      <label className="font-bold text-[#062B1F] block mb-1">
+                      <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                         Default Delivery Address
                       </label>
                       <input
@@ -361,7 +380,7 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
                         value={address}
                         onChange={(e) => setAddress(e.target.value)}
                         placeholder="Street address, suburb, landmarks"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                        className="w-full px-3.5 py-2.5 rounded-xl fb-input text-base sm:text-xs"
                       />
                     </div>
                   )}
@@ -380,7 +399,7 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
                   <LiquidGlassButton
                     id="user-settings-save-changes-btn"
                     type="submit"
-                    variant="emerald"
+                    variant="lime"
                     size="sm"
                     disabled={saving}
                   >
@@ -393,17 +412,17 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
           </div>
 
           {/* Push Notifications Preference */}
-          <div className="p-4 rounded-2xl bg-white/80 border border-[#062B1F]/10 flex items-center justify-between gap-3">
+          <div className="p-4 rounded-2xl fb-glass-subtle flex items-center justify-between gap-3">
             <div className="min-w-0">
-              <div className="font-extrabold text-[#062B1F] flex items-center gap-1.5">
+              <div className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5">
                 {pushEnabled && pushPermission !== 'denied' ? (
-                  <Bell className="w-3.5 h-3.5 text-[#145A38]" />
+                  <Bell className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                 ) : (
-                  <BellOff className="w-3.5 h-3.5 text-amber-600" />
+                  <BellOff className="w-3.5 h-3.5 text-amber-500" />
                 )}
                 <span>Order Push Alerts</span>
               </div>
-              <p className="text-[11px] text-[#0B3D2B]/75 mt-0.5 leading-snug">
+              <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] mt-0.5 leading-snug">
                 {pushPermission === 'denied'
                   ? 'Blocked in browser settings. In-app alerts still appear.'
                   : pushEnabled && pushPermission === 'granted'
@@ -416,10 +435,10 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
               id="user-settings-toggle-push-btn"
               disabled={togglingPush}
               onClick={handleTogglePushAlerts}
-              className={`px-3 py-2 rounded-xl font-bold text-[11px] transition-colors shrink-0 cursor-pointer disabled:opacity-50 ${
+              className={`px-3.5 py-2 rounded-xl font-bold text-[11px] transition-colors shrink-0 cursor-pointer disabled:opacity-50 ${
                 pushEnabled && pushPermission === 'granted'
-                  ? 'bg-[#DFF4E4] text-[#145A38] border border-[#145A38]/25 hover:bg-rose-50 hover:text-rose-700'
-                  : 'bg-[#062B1F] text-[#A8E635] hover:bg-[#0B3D2B]'
+                  ? 'bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D] border border-[#38765A]/25 dark:border-[#B7E36D]/35 hover:bg-rose-500/15 hover:text-rose-600 dark:hover:text-rose-300'
+                  : 'fb-btn-accent'
               }`}
             >
               {togglingPush
@@ -432,14 +451,14 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
 
           {/* Account Management / Demo Sandbox Controls */}
           {isDemoMode ? (
-            <div className="pt-4 border-t border-[#062B1F]/10 space-y-3">
+            <div className="pt-4 border-t border-slate-900/10 dark:border-white/10 space-y-3">
               <div className="flex items-start gap-2">
-                <Sparkles className="w-4 h-4 text-[#145A38] shrink-0 mt-0.5" />
+                <Sparkles className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#062B1F]">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#16181D] dark:text-[#F5F5F7]">
                     Interactive Demo Sandbox
                   </div>
-                  <p className="text-[11px] text-[#0B3D2B]/75 mt-0.5">
+                  <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
                     Reset all sample orders, messages, reviews, favorites, and cart items back to the initial Bulawayo demonstration state, or exit demo mode.
                   </p>
                 </div>
@@ -452,7 +471,7 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
                     resetDemoData();
                     setSavedMsg('Demo sandbox reset to initial Bulawayo buyer state!');
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#062B1F] text-[#A8E635] font-bold text-xs hover:bg-[#0B3D2B] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl fb-btn-accent font-bold text-xs cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reset Demo Data</span>
@@ -465,7 +484,7 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
                     onClose();
                     if (onAccountDeleted) onAccountDeleted();
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs hover:bg-rose-100 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-500/25 font-bold text-xs hover:bg-rose-500/20 transition-colors cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Exit Demo Mode</span>
@@ -473,12 +492,12 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
               </div>
             </div>
           ) : !isAdmin ? (
-            <div className="pt-4 border-t border-[#062B1F]/10 flex items-center justify-between gap-4">
+            <div className="pt-4 border-t border-slate-900/10 dark:border-white/10 flex items-center justify-between gap-4">
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0B3D2B]/55">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-[#68717C] dark:text-[#8B929C]">
                   Account Management
                 </div>
-                <p className="text-[11px] text-[#0B3D2B]/70">
+                <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
                   Permanently close your FarmBridge account and remove personal data.
                 </p>
               </div>
@@ -486,7 +505,7 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
                 type="button"
                 id="user-settings-delete-account-btn"
                 onClick={() => setShowDeleteModal(true)}
-                className="text-xs font-medium text-rose-600 hover:text-rose-700 hover:underline shrink-0 cursor-pointer"
+                className="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline shrink-0 cursor-pointer"
               >
                 Delete Account
               </button>

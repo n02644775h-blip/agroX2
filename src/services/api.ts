@@ -31,6 +31,12 @@ import {
 } from '../types';
 import { demoStore } from '../demo/demoStore';
 import { isDemoToken } from '../demo/demoConfig';
+import {
+  runIsomorphicTariroChat,
+  listSeedKnowledgeDocuments,
+  getSeedKnowledgeDocumentById
+} from './tariroEngineShared';
+import { fetchFirebaseProductsOnce } from './firebaseProducts';
 
 const API_BASE = '/api';
 
@@ -1339,52 +1345,77 @@ class ApiService {
     unansweredLogged: boolean;
     knowledgeDocsSearched: number;
   }> {
-    const res = await this.request<{
-      interactionId: string;
-      reply: string;
-      language: 'en' | 'sn' | 'nd';
-      topic: string;
-      citations: TariroCitation[];
-      matchedProducts: TariroMatchedProduct[];
-      followUpQuestions: string[];
-      confidenceScore?: number;
-      confidenceBand?: 'high' | 'moderate' | 'low';
-      needsClarification?: boolean;
-      correctedTerms?: string[];
-      lowConfidence: boolean;
-      unansweredLogged: boolean;
-      knowledgeDocsSearched: number;
-    }>('/tariro/chat', {
-      method: 'POST',
-      body: JSON.stringify(payload)
-    });
+    try {
+      const res = await this.request<{
+        interactionId: string;
+        reply: string;
+        language: 'en' | 'sn' | 'nd';
+        topic: string;
+        citations: TariroCitation[];
+        matchedProducts: TariroMatchedProduct[];
+        followUpQuestions: string[];
+        confidenceScore?: number;
+        confidenceBand?: 'high' | 'moderate' | 'low';
+        needsClarification?: boolean;
+        correctedTerms?: string[];
+        lowConfidence: boolean;
+        unansweredLogged: boolean;
+        knowledgeDocsSearched: number;
+      }>('/tariro/chat', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
 
-    if (demoStore.isActive()) {
-      const demoMatches = demoStore.searchProductsForTariro(payload.message, 3);
-      res.matchedProducts = demoMatches;
-      if (
-        demoMatches.length > 0 &&
-        (res.topic === 'FarmBridge Marketplace' || res.lowConfidence)
-      ) {
-        const lines = demoMatches.map(
-          (prod) =>
-            `• **${prod.name}** — $${prod.price.toFixed(2)}/${prod.unit} (${prod.quantityAvailable} ${prod.unit} available) from ${prod.farmName} in ${prod.city}, ${prod.province}.`
-        );
-        res.reply = `Here are matching produce listings from the FarmBridge Demo Marketplace:\n\n${lines.join('\n')}\n\nTap any listing card below to view full details or add it to your cart.`;
-        res.lowConfidence = false;
-        res.confidenceBand = 'high';
-        res.confidenceScore = Math.max(res.confidenceScore || 0, 0.88);
+      if (demoStore.isActive()) {
+        const demoMatches = demoStore.searchProductsForTariro(payload.message, 3);
+        res.matchedProducts = demoMatches;
+        if (
+          demoMatches.length > 0 &&
+          (res.topic === 'FarmBridge Marketplace' || res.lowConfidence)
+        ) {
+          const lines = demoMatches.map(
+            (prod) =>
+              `• **${prod.name}** — $${prod.price.toFixed(2)}/${prod.unit} (${prod.quantityAvailable} ${prod.unit} available) from ${prod.farmName} in ${prod.city}, ${prod.province}.`
+          );
+          res.reply = `Here are matching produce listings from the FarmBridge Demo Marketplace:\n\n${lines.join('\n')}\n\nTap any listing card below to view full details or add it to your cart.`;
+          res.lowConfidence = false;
+          res.confidenceBand = 'high';
+          res.confidenceScore = Math.max(res.confidenceScore || 0, 0.88);
+        }
       }
+      return res;
+    } catch (err) {
+      console.warn('TARIRO API unavailable, switching to local isomorphic knowledge engine:', err);
+      const products = demoStore.isActive()
+        ? demoStore.getProducts()
+        : await fetchFirebaseProductsOnce().catch(() => []);
+      const localRes = runIsomorphicTariroChat(payload, { products });
+      if (demoStore.isActive()) {
+        const demoMatches = demoStore.searchProductsForTariro(payload.message, 3);
+        if (demoMatches.length > 0) {
+          localRes.matchedProducts = demoMatches;
+        }
+      }
+      return localRes;
     }
-    return res;
   }
 
   async getKnowledgeDocuments(): Promise<KnowledgeDocument[]> {
-    return this.request<KnowledgeDocument[]>('/tariro/knowledge');
+    try {
+      return await this.request<KnowledgeDocument[]>('/tariro/knowledge');
+    } catch {
+      return listSeedKnowledgeDocuments();
+    }
   }
 
   async getKnowledgeDocumentById(id: string): Promise<KnowledgeDocument> {
-    return this.request<KnowledgeDocument>(`/tariro/knowledge/${encodeURIComponent(id)}`);
+    try {
+      return await this.request<KnowledgeDocument>(`/tariro/knowledge/${encodeURIComponent(id)}`);
+    } catch (err) {
+      const localDoc = getSeedKnowledgeDocumentById(id);
+      if (localDoc) return localDoc;
+      throw err;
+    }
   }
 
   async createKnowledgeEntry(payload: {
@@ -1516,10 +1547,25 @@ class ApiService {
         createdAt: new Date().toISOString()
       };
     }
-    return this.request<TariroFeedbackEntry>('/tariro/feedback', {
-      method: 'POST',
-      body: JSON.stringify(payload)
-    });
+    try {
+      return await this.request<TariroFeedbackEntry>('/tariro/feedback', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+    } catch {
+      return {
+        id: `local-fb-${Date.now()}`,
+        interactionId: payload.interactionId,
+        userId: payload.userId,
+        userRole: payload.userRole,
+        question: payload.question,
+        answerSnippet: payload.answerSnippet,
+        rating: payload.rating,
+        comment: payload.comment,
+        language: payload.language,
+        createdAt: new Date().toISOString()
+      };
+    }
   }
 
   async getTariroAnalytics(actingAdminId: string): Promise<TariroAnalyticsSummary> {

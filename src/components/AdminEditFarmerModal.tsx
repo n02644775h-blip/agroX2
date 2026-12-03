@@ -186,39 +186,39 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
       onClose={onClose}
       title="Edit Farmer Information"
       subtitle={`Admin override for ${farmer.name} (${farmer.email})`}
-      icon={<ShieldCheck className="w-5 h-5 text-[#A8E635]" />}
+      icon={<ShieldCheck className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D]" />}
       maxWidthClass="max-w-2xl"
     >
       <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-3.5 sm:space-y-4 text-xs">
-        <div className="p-3 rounded-xl bg-[#DFF4E4]/70 border border-[#145A38]/20 text-[#062B1F] font-medium">
+        <div className="p-3 rounded-xl fb-glass-subtle border border-[#38765A]/20 dark:border-[#B7E36D]/25 text-[#16181D] dark:text-[#F5F5F7] font-medium">
           Changes saved here immediately synchronize to Firestore, Marketplace listings, and the farmer's active profile. All edits are logged in the Admin Audit Trail. Login credentials cannot be modified here.
         </div>
 
         {errorMsg && (
-          <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-800 font-semibold flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <div className="p-3 rounded-xl bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 font-semibold flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div>
-            <label className="font-bold text-[#062B1F] mb-1 flex items-center gap-1">
-              <UserIcon className="w-3.5 h-3.5 text-[#145A38]" />
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] mb-1 flex items-center gap-1">
+              <UserIcon className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
               <span>Full Name *</span>
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] font-semibold focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs font-semibold"
               required
             />
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] mb-1 flex items-center gap-1">
-              <Phone className="w-3.5 h-3.5 text-[#145A38]" />
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] mb-1 flex items-center gap-1">
+              <Phone className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
               <span>Phone Number</span>
             </label>
             <input
@@ -226,44 +226,44 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+263 77 ..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] font-semibold focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs font-semibold"
             />
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] mb-1 flex items-center gap-1">
-              <Sprout className="w-3.5 h-3.5 text-[#145A38]" />
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] mb-1 flex items-center gap-1">
+              <Sprout className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
               <span>Farm / Business Name *</span>
             </label>
             <input
               type="text"
               value={farmName}
               onChange={(e) => setFarmName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] font-semibold focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs font-semibold"
               required
             />
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">Farm Size</label>
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Farm Size</label>
             <input
               type="text"
               value={farmSize}
               onChange={(e) => setFarmSize(e.target.value)}
               placeholder="e.g. 15 Hectares"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
             />
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] mb-1 flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-[#145A38]" />
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] mb-1 flex items-center gap-1">
+              <MapPin className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
               <span>Province *</span>
             </label>
             <select
               value={province}
               onChange={(e) => setProvince(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
             >
               {PROVINCES.map((prov) => (
                 <option key={prov} value={prov}>
@@ -274,40 +274,40 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
           </div>
 
           <div>
-            <label className="font-bold text-[#062B1F] block mb-1">City / District *</label>
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">City / District *</label>
             <input
               type="text"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
               required
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="font-bold text-[#062B1F] block mb-1">Physical Farm / Dispatch Address</label>
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Physical Farm / Dispatch Address</label>
             <input
               type="text"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Plot number, road, district"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label className="font-bold text-[#062B1F] block mb-1">Farm Bio / Description</label>
+            <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Farm Bio / Description</label>
             <textarea
               rows={2}
               value={bio}
               onChange={(e) => setBio(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
             />
           </div>
         </div>
 
         <div>
-          <label className="font-bold text-[#062B1F] block mb-1.5">Farming Practices</label>
+          <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1.5">Farming Practices</label>
           <div className="flex flex-wrap gap-1.5">
             {PRACTICE_TAGS.map((tag) => {
               const active = practices.includes(tag);
@@ -318,8 +318,8 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
                   onClick={() => togglePractice(tag)}
                   className={`px-2.5 py-1 rounded-xl text-[11px] font-semibold transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#062B1F] text-[#A8E635]'
-                      : 'bg-white/80 text-[#0B3D2B] border border-[#062B1F]/15 hover:bg-[#DFF4E4]/50'
+                      ? 'bg-[#B7E36D] text-[#101114]'
+                      : 'fb-glass-subtle text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7]'
                   }`}
                 >
                   {tag}
@@ -330,17 +330,17 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
         </div>
 
         <div>
-          <label className="font-bold text-[#062B1F] block mb-1">Audit Reason / Admin Note (optional)</label>
+          <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Audit Reason / Admin Note (optional)</label>
           <input
             type="text"
             value={adminNote}
             onChange={(e) => setAdminNote(e.target.value)}
             placeholder="e.g. Approved support ticket sup-... phone correction"
-            className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
+            className="fb-input w-full px-3.5 py-2 rounded-xl text-base sm:text-xs"
           />
         </div>
 
-        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#062B1F]/10">
+        <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-900/8 dark:border-white/10">
           <LiquidGlassButton type="button" variant="light" size="sm" onClick={onClose} disabled={saving}>
             Cancel
           </LiquidGlassButton>

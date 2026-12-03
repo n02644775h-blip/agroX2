@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import {
@@ -65,7 +66,7 @@ const createWelcomeMessage = (): TariroChatMessage => ({
 
 const TariroCrestIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-6' }) => (
   <div className={`relative flex items-center justify-center ${className}`}>
-    <Sprout className="w-full h-full text-[#A8E635]" strokeWidth={2.2} />
+    <Sprout className="w-full h-full text-[#38765A] dark:text-[#B7E36D]" strokeWidth={2.2} />
   </div>
 );
 
@@ -74,7 +75,7 @@ const renderInlineRichText = (line: string): React.ReactNode => {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <strong key={idx} className="font-bold text-[#062B1F]">
+        <strong key={idx} className="font-bold text-[#16181D] dark:text-[#F5F5F7]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -85,7 +86,7 @@ const renderInlineRichText = (line: string): React.ReactNode => {
       part.length > 2
     ) {
       return (
-        <em key={idx} className="italic text-[#0B3D2B]/85">
+        <em key={idx} className="italic text-[#525B66] dark:text-[#A1A1AA]">
           {part.slice(1, -1)}
         </em>
       );
@@ -103,14 +104,14 @@ const renderStructuredReply = (text: string): React.ReactNode => {
         if (!line) return <div key={idx} className="h-1" />;
         if (line.startsWith('## ')) {
           return (
-            <h4 key={idx} className="text-[13px] font-extrabold text-[#062B1F] pt-0.5">
+            <h4 key={idx} className="text-[13px] font-extrabold text-[#16181D] dark:text-[#F5F5F7] pt-0.5">
               {renderInlineRichText(line.slice(3))}
             </h4>
           );
         }
         if (line.startsWith('### ')) {
           return (
-            <h5 key={idx} className="text-[11px] font-extrabold uppercase tracking-wide text-[#145A38] pt-1.5">
+            <h5 key={idx} className="text-[11px] font-extrabold uppercase tracking-wide text-[#38765A] dark:text-[#B7E36D] pt-1.5">
               {renderInlineRichText(line.slice(4))}
             </h5>
           );
@@ -118,7 +119,7 @@ const renderStructuredReply = (text: string): React.ReactNode => {
         if (/^\d+\.\s+/.test(line)) {
           return (
             <div key={idx} className="pl-1.5 flex items-start gap-1.5 leading-relaxed">
-              <span className="font-extrabold text-[#145A38] shrink-0">
+              <span className="font-extrabold text-[#38765A] dark:text-[#B7E36D] shrink-0">
                 {line.match(/^\d+\./)?.[0]}
               </span>
               <span>{renderInlineRichText(line.replace(/^\d+\.\s+/, ''))}</span>
@@ -128,7 +129,7 @@ const renderStructuredReply = (text: string): React.ReactNode => {
         if (/^[•\-]\s+/.test(line)) {
           return (
             <div key={idx} className="pl-2 flex items-start gap-1.5 leading-relaxed">
-              <span className="text-[#145A38] font-bold shrink-0">•</span>
+              <span className="text-[#38765A] dark:text-[#B7E36D] font-bold shrink-0">•</span>
               <span>{renderInlineRichText(line.replace(/^[•\-]\s+/, ''))}</span>
             </div>
           );
@@ -281,6 +282,7 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
     }
   };
 
+  const prefersReducedMotion = useReducedMotion();
   const starters = SUGGESTED_QUESTIONS[language] || SUGGESTED_QUESTIONS.auto;
   const hasUserMessages = messages.some(m => m.role === 'user');
 
@@ -293,18 +295,17 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Open TARIRO AI Agricultural Assistant"
-          className="fixed bottom-[calc(4.15rem+env(safe-area-inset-bottom,0px))] left-3 md:left-auto md:bottom-6 md:right-6 z-40 group flex items-center gap-2 pl-2 pr-3 py-1.5 sm:pl-3 sm:pr-4 sm:py-2.5 rounded-full bg-linear-to-r from-[#062B1F] via-[#0B3D2B] to-[#145A38] text-white shadow-[0_10px_26px_rgba(6,43,31,0.38)] border border-[#A8E635]/45 hover:border-[#A8E635] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          className="fixed bottom-[calc(5.15rem+env(safe-area-inset-bottom,0px))] left-3 md:left-auto md:bottom-6 md:right-6 z-40 group flex items-center gap-2 pl-2 pr-3.5 py-1.5 sm:pl-2.5 sm:pr-4 sm:py-2 rounded-full fb-floating-capsule hover:scale-[1.03] active:scale-95 transition-transform cursor-pointer"
         >
-          <span className="relative flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#145A38] border border-[#A8E635]/60 shadow-inner shrink-0">
+          <span className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#B7E36D]/22 dark:bg-[#B7E36D]/16 border border-[#B7E36D]/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] shrink-0">
             <TariroCrestIcon className="w-4 h-4 sm:w-5 sm:h-5" />
-            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#A8E635] ring-2 ring-[#062B1F] animate-pulse" />
           </span>
           <div className="text-left leading-tight">
-            <div className="text-xs font-extrabold tracking-tight text-white flex items-center gap-1">
+            <div className="text-xs font-extrabold tracking-tight flex items-center gap-1">
               <span>TARIRO</span>
-              <Sparkles className="w-3 h-3 text-[#A8E635]" />
+              <Sparkles className="w-3 h-3 text-[#38765A] dark:text-[#B7E36D]" />
             </div>
-            <div className="hidden sm:block text-[10px] text-[#DFF4E4]/85 font-medium">
+            <div className="hidden sm:block text-[10px] text-[#525B66] dark:text-[#A1A1AA] font-medium">
               Agri Knowledge &amp; Market Guide
             </div>
           </div>
@@ -312,102 +313,107 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
       )}
 
       {/* Floating Popup Liquid Glass Chat Window */}
-      {isOpen && (
-        <div
-          id="tariro-chat-popup"
-          role="dialog"
-          aria-label="TARIRO Agricultural Knowledge Assistant"
-          className="fixed inset-x-2.5 bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] sm:inset-x-auto sm:right-6 md:bottom-6 z-50 sm:w-[420px] max-w-[calc(100vw-1.25rem)] sm:max-w-[440px] h-[min(78dvh,560px)] sm:h-[610px] max-h-[calc(100dvh-5.5rem)] sm:max-h-[82dvh] flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_24px_60px_rgba(6,43,31,0.48)] border border-white/45 bg-[#F8FAF7]/96 backdrop-blur-xl"
-        >
-          {/* Header */}
-          <div className="px-3.5 py-2.5 sm:px-4 sm:py-3.5 bg-linear-to-r from-[#062B1F] via-[#0B3D2B] to-[#145A38] text-white border-b border-white/15 shrink-0 space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-white/12 border border-[#A8E635]/50 flex items-center justify-center shrink-0 shadow-sm">
-                  <TariroCrestIcon className="w-5 h-5 sm:w-6 sm:h-6" />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <h3 className="font-extrabold text-sm tracking-tight text-white">TARIRO</h3>
-                    <span className="px-1.5 py-0.5 rounded-md bg-[#A8E635] text-[#062B1F] text-[9px] font-black uppercase tracking-wide">
-                      AGRI KB
-                    </span>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            id="tariro-chat-popup"
+            role="dialog"
+            aria-label="TARIRO Agricultural Knowledge Assistant"
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+            className="fixed inset-x-2.5 bottom-[calc(5.05rem+env(safe-area-inset-bottom,0px))] sm:inset-x-auto sm:right-6 md:bottom-6 z-50 sm:w-[420px] max-w-[calc(100vw-1.25rem)] sm:max-w-[440px] h-[min(74dvh,560px)] sm:h-[610px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[82dvh] flex flex-col rounded-[28px] sm:rounded-3xl overflow-hidden fb-glass-elevated origin-bottom-right"
+          >
+            {/* Header */}
+            <div className="px-3.5 py-2.5 sm:px-4 sm:py-3.5 bg-gradient-to-b from-white/55 to-white/15 dark:from-white/6 dark:to-transparent border-b border-slate-900/8 dark:border-white/10 shrink-0 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#B7E36D]/22 dark:bg-[#B7E36D]/16 border border-[#B7E36D]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] flex items-center justify-center shrink-0">
+                    <TariroCrestIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                   </div>
-                  <p className="text-[10px] text-[#DFF4E4]/80 truncate">
-                    Growing Hope. Growing Futures.
-                  </p>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <h3 className="font-extrabold text-sm tracking-tight text-[#16181D] dark:text-[#F5F5F7]">TARIRO</h3>
+                      <span className="px-1.5 py-0.5 rounded-md bg-gradient-to-b from-[#D4F394] to-[#B7E36D] text-[#101114] text-[9px] font-black uppercase tracking-wide border border-white/60">
+                        AGRI KB
+                      </span>
+                    </div>
+                    <p className="text-[10px] text-[#525B66] dark:text-[#A1A1AA] truncate">
+                      Growing Hope. Growing Futures.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleClearChat}
+                    title="Clear chat history"
+                    aria-label="Clear chat"
+                    className="fb-icon-glass p-2 rounded-xl text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    title="Minimize TARIRO"
+                    aria-label="Close TARIRO"
+                    className="fb-icon-glass p-2 rounded-xl text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 shrink-0">
-                <button
-                  type="button"
-                  onClick={handleClearChat}
-                  title="Clear chat history"
-                  aria-label="Clear chat"
-                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#DFF4E4] hover:text-white transition-colors cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  title="Minimize TARIRO"
-                  aria-label="Close TARIRO"
-                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#DFF4E4] hover:text-white transition-colors cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Multilingual Switcher (English, Shona, Ndebele) */}
-            <div className="flex items-center gap-1 text-[10px] bg-black/20 p-1 rounded-xl">
-              <Globe2 className="w-3 h-3 text-[#A8E635] ml-1.5 mr-0.5 shrink-0" />
-              {(
-                [
-                  { id: 'auto', label: 'Auto' },
-                  { id: 'en', label: 'English' },
-                  { id: 'sn', label: 'Shona' },
-                  { id: 'nd', label: 'Ndebele' }
-                ] as const
-              ).map(lang => (
-                <button
-                  key={lang.id}
-                  type="button"
-                  onClick={() => setLanguage(lang.id)}
-                  className={`flex-1 py-1 px-2 rounded-lg font-bold transition-all cursor-pointer ${
-                    language === lang.id
-                      ? 'bg-[#A8E635] text-[#062B1F] shadow-2xs'
-                      : 'text-[#DFF4E4]/80 hover:text-white hover:bg-white/10'
-                  }`}
-                >
-                  {lang.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Chat Thread */}
-          <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5 bg-linear-to-b from-[#F3F8F4] to-[#F8FAF7]">
-            {messages.map((msg) => {
-              const isUser = msg.role === 'user';
-              return (
-                <div
-                  key={msg.id}
-                  className={`flex flex-col ${isUser ? 'items-end' : 'items-start'} space-y-1.5`}
-                >
-                  <div
-                    className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed shadow-xs ${
-                      isUser
-                        ? 'bg-[#062B1F] text-white rounded-br-sm'
-                        : msg.error
-                          ? 'bg-rose-50 border border-rose-200 text-rose-900 rounded-bl-sm'
-                          : 'bg-white border border-[#062B1F]/10 text-[#062B1F] rounded-bl-sm'
+              {/* Multilingual Switcher (English, Shona, Ndebele) */}
+              <div className="flex items-center gap-1 text-[10px] fb-glass-subtle p-1 rounded-xl">
+                <Globe2 className="w-3 h-3 text-[#38765A] dark:text-[#B7E36D] ml-1.5 mr-0.5 shrink-0" />
+                {(
+                  [
+                    { id: 'auto', label: 'Auto' },
+                    { id: 'en', label: 'English' },
+                    { id: 'sn', label: 'Shona' },
+                    { id: 'nd', label: 'Ndebele' }
+                  ] as const
+                ).map(lang => (
+                  <button
+                    key={lang.id}
+                    type="button"
+                    onClick={() => setLanguage(lang.id)}
+                    className={`flex-1 py-1 px-2 rounded-lg font-bold transition-all cursor-pointer ${
+                      language === lang.id
+                        ? 'bg-gradient-to-b from-[#D4F394]/95 to-[#B7E36D] text-[#101114] border border-white/60 shadow-2xs'
+                        : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white'
                     }`}
                   >
+                    {lang.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Chat Thread */}
+            <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5 bg-slate-900/[0.025] dark:bg-black/24">
+              {messages.map((msg) => {
+                const isUser = msg.role === 'user';
+                return (
+                  <div
+                    key={msg.id}
+                    className={`flex flex-col ${isUser ? 'items-end' : 'items-start'} space-y-1.5`}
+                  >
+                    <div
+                      className={`max-w-[90%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                        isUser
+                          ? 'bg-gradient-to-b from-[#262A32] to-[#16181D] text-white dark:from-[#D4F394] dark:to-[#B7E36D] dark:text-[#101114] border border-white/15 dark:border-white/65 shadow-[0_6px_16px_-6px_rgba(15,23,42,0.35),inset_0_1px_0_rgba(255,255,255,0.22)] dark:shadow-[0_6px_16px_-6px_rgba(132,184,52,0.45),inset_0_1px_0_rgba(255,255,255,0.75)] font-medium rounded-br-sm'
+                          : msg.error
+                            ? 'bg-rose-50/90 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-400/25 text-rose-900 dark:text-rose-200 rounded-bl-sm shadow-xs'
+                            : 'fb-glass rounded-bl-sm'
+                      }`}
+                    >
                     {msg.error && (
-                      <div className="flex items-center gap-1.5 font-bold text-rose-700 mb-1">
+                      <div className="flex items-center gap-1.5 font-bold text-rose-700 dark:text-rose-300 mb-1">
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                         <span>TARIRO Connection Notice</span>
                       </div>
@@ -421,14 +427,14 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
 
                     {/* Cited Knowledge Library Excerpts */}
                     {msg.citations && msg.citations.length > 0 && (
-                      <div className="mt-2.5 pt-2 border-t border-[#062B1F]/10 space-y-1.5">
-                        <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#145A38] flex items-center justify-between gap-1">
+                      <div className="mt-2.5 pt-2 border-t border-slate-900/10 dark:border-white/10 space-y-1.5">
+                        <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#38765A] dark:text-[#B7E36D] flex items-center justify-between gap-1">
                           <span className="flex items-center gap-1">
                             <BookOpen className="w-3 h-3" />
                             <span>Agricultural Library Sources</span>
                           </span>
                           {typeof msg.confidenceScore === 'number' && msg.confidenceScore > 0 && (
-                            <span className="px-1.5 py-0.5 rounded bg-[#DFF4E4] text-[#145A38] text-[9px] font-bold">
+                            <span className="px-1.5 py-0.5 rounded bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D] text-[9px] font-bold tabular-nums">
                               {Math.round(msg.confidenceScore * 100)}% Match
                             </span>
                           )}
@@ -436,10 +442,10 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
                         {msg.citations.map((cit) => (
                           <div
                             key={cit.docId}
-                            className="p-2 rounded-xl bg-[#DFF4E4]/65 border border-[#145A38]/15 text-[11px]"
+                            className="p-2 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-900/8 dark:border-white/10 text-[11px]"
                           >
-                            <div className="font-bold text-[#062B1F]">{cit.title}</div>
-                            <div className="text-[10px] text-[#145A38] font-semibold">
+                            <div className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{cit.title}</div>
+                            <div className="text-[10px] text-[#525B66] dark:text-[#A1A1AA] font-semibold">
                               {cit.category}
                               {cit.sourceOrganization ? ` · ${cit.sourceOrganization}` : ''}
                               {cit.reviewedAt ? ` · Reviewed ${cit.reviewedAt}` : ''}
@@ -451,8 +457,8 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
 
                     {/* Real Marketplace Matches */}
                     {msg.matchedProducts && msg.matchedProducts.length > 0 && (
-                      <div className="mt-2.5 pt-2 border-t border-[#062B1F]/10 space-y-1.5">
-                        <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#145A38] flex items-center gap-1">
+                      <div className="mt-2.5 pt-2 border-t border-slate-900/10 dark:border-white/10 space-y-1.5">
+                        <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#38765A] dark:text-[#B7E36D] flex items-center gap-1">
                           <ShoppingBag className="w-3 h-3" />
                           <span>Live FarmBridge Listings</span>
                         </div>
@@ -461,28 +467,28 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
                             key={prod.id}
                             type="button"
                             onClick={() => handleProductCardClick(prod)}
-                            className="w-full text-left p-2 rounded-xl bg-[#F8FAF7] hover:bg-[#DFF4E4]/70 border border-[#062B1F]/12 flex items-center gap-2.5 transition-colors cursor-pointer"
+                            className="w-full text-left p-2 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-900/10 dark:border-white/10 flex items-center gap-2.5 transition-colors cursor-pointer"
                           >
                             {prod.image && (
                               <img
                                 src={prod.image}
                                 alt={prod.name}
-                                className="w-10 h-10 rounded-lg object-cover shrink-0 bg-[#DFF4E4]"
+                                className="w-10 h-10 rounded-lg object-cover shrink-0 bg-slate-200 dark:bg-white/10"
                               />
                             )}
                             <div className="min-w-0 flex-1">
-                              <div className="font-bold text-[#062B1F] text-[11px] truncate">
+                              <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-[11px] truncate">
                                 {prod.name}
                               </div>
-                              <div className="text-[10px] text-[#0B3D2B]/75 truncate">
+                              <div className="text-[10px] text-[#525B66] dark:text-[#A1A1AA] truncate">
                                 {prod.farmName} · <MapPin className="w-2.5 h-2.5 inline" /> {prod.city}
                               </div>
                             </div>
                             <div className="text-right shrink-0">
-                              <div className="font-black text-[#145A38] text-[11px] tabular-nums">
+                              <div className="font-black text-[#38765A] dark:text-[#B7E36D] text-[11px] tabular-nums">
                                 ${prod.price.toFixed(2)}/{prod.unit}
                               </div>
-                              <span className="text-[9px] text-[#145A38] inline-flex items-center font-bold">
+                              <span className="text-[9px] text-[#525B66] dark:text-[#A1A1AA] inline-flex items-center font-bold">
                                 View <ChevronRight className="w-2.5 h-2.5" />
                               </span>
                             </div>
@@ -493,8 +499,8 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
 
                     {/* Suggested Follow-Up Questions */}
                     {!isUser && msg.followUpQuestions && msg.followUpQuestions.length > 0 && (
-                      <div className="mt-2.5 pt-2 border-t border-[#062B1F]/10 space-y-1.5">
-                        <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#145A38]">
+                      <div className="mt-2.5 pt-2 border-t border-slate-900/10 dark:border-white/10 space-y-1.5">
+                        <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#38765A] dark:text-[#B7E36D]">
                           Follow-Up Questions
                         </div>
                         <div className="flex flex-col gap-1">
@@ -503,10 +509,10 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
                               key={fq}
                               type="button"
                               onClick={() => handleSend(fq)}
-                              className="text-left px-2.5 py-1.5 rounded-xl bg-[#F2F7F3] hover:bg-[#DFF4E4] border border-[#145A38]/15 text-[11px] font-semibold text-[#062B1F] transition-colors cursor-pointer flex items-center justify-between gap-2"
+                              className="text-left px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-[#B7E36D]/15 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-900/10 dark:border-white/10 text-[11px] font-semibold text-[#16181D] dark:text-[#F5F5F7] transition-colors cursor-pointer flex items-center justify-between gap-2"
                             >
                               <span className="truncate">{fq}</span>
-                              <ChevronRight className="w-3 h-3 text-[#145A38] shrink-0" />
+                              <ChevronRight className="w-3 h-3 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                             </button>
                           ))}
                         </div>
@@ -517,15 +523,15 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
                   {/* Helpfulness Feedback Controls */}
                   {!isUser && msg.interactionId && !msg.error && (
                     <div className="flex flex-col items-start gap-1.5 px-1">
-                      <div className="flex items-center gap-2 text-[10px] text-[#0B3D2B]/60">
+                      <div className="flex items-center gap-2 text-[10px] text-[#68717C] dark:text-[#8B929C]">
                         <span>Helpful?</span>
                         <button
                           type="button"
                           onClick={() => handleFeedback(msg, 'helpful')}
                           className={`p-1 rounded-lg transition-colors cursor-pointer ${
                             msg.feedbackGiven === 'helpful'
-                              ? 'bg-[#DFF4E4] text-[#145A38]'
-                              : 'hover:bg-[#062B1F]/8 text-[#0B3D2B]/65'
+                              ? 'bg-[#B7E36D]/25 text-[#38765A] dark:text-[#B7E36D]'
+                              : 'hover:bg-slate-900/8 dark:hover:bg-white/10 text-[#68717C] dark:text-[#A1A1AA]'
                           }`}
                           aria-label="Mark answer helpful"
                         >
@@ -536,15 +542,15 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
                           onClick={() => handleFeedback(msg, 'not_helpful')}
                           className={`p-1 rounded-lg transition-colors cursor-pointer ${
                             msg.feedbackGiven === 'not_helpful'
-                              ? 'bg-rose-100 text-rose-700'
-                              : 'hover:bg-[#062B1F]/8 text-[#0B3D2B]/65'
+                              ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300'
+                              : 'hover:bg-slate-900/8 dark:hover:bg-white/10 text-[#68717C] dark:text-[#A1A1AA]'
                           }`}
                           aria-label="Mark answer needs improvement"
                         >
                           <ThumbsDown className="w-3 h-3" />
                         </button>
                         {msg.topic && (
-                          <span className="text-[9px] font-semibold text-[#145A38]/80">
+                          <span className="text-[9px] font-semibold text-[#38765A] dark:text-[#B7E36D]">
                             · {msg.topic}
                           </span>
                         )}
@@ -557,12 +563,12 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
                             value={commentDraft}
                             onChange={e => setCommentDraft(e.target.value)}
                             placeholder="What could TARIRO improve?"
-                            className="flex-1 min-w-0 px-2.5 py-1 rounded-lg bg-white border border-[#062B1F]/15 text-base sm:text-[11px] text-[#062B1F]"
+                            className="flex-1 min-w-0 px-2.5 py-1 rounded-lg fb-input text-base sm:text-[11px]"
                           />
                           <button
                             type="button"
                             onClick={() => handleFeedback(msg, 'not_helpful', commentDraft)}
-                            className="px-2 py-1 rounded-lg bg-[#062B1F] text-[#A8E635] text-[10px] font-bold cursor-pointer shrink-0"
+                            className="px-2.5 py-1 rounded-lg fb-btn-accent text-[10px] font-bold cursor-pointer shrink-0"
                           >
                             Send
                           </button>
@@ -577,7 +583,7 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
             {/* Suggested Starter Prompts */}
             {!hasUserMessages && !isLoading && (
               <div className="space-y-1.5 pt-1">
-                <div className="text-[10px] font-bold uppercase tracking-wider text-[#145A38]/80 px-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-[#525B66] dark:text-[#A1A1AA] px-1">
                   Suggested Questions
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -586,7 +592,7 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
                       key={q}
                       type="button"
                       onClick={() => handleSend(q)}
-                      className="text-left px-3 py-2 rounded-xl bg-white/90 hover:bg-[#DFF4E4] border border-[#145A38]/15 text-[11px] font-semibold text-[#062B1F] transition-colors cursor-pointer shadow-2xs"
+                      className="fb-glass-subtle hover:bg-white/90 dark:hover:bg-white/12 text-left px-3 py-2 rounded-xl text-[11px] font-semibold transition-colors cursor-pointer"
                     >
                       {q}
                     </button>
@@ -598,13 +604,13 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
             {/* Loading Indicator */}
             {isLoading && (
               <div className="flex items-start gap-2">
-                <div className="bg-white border border-[#062B1F]/10 rounded-2xl rounded-bl-sm px-3.5 py-2.5 shadow-xs flex items-center gap-2 text-xs text-[#0B3D2B]">
+                <div className="fb-glass-subtle rounded-2xl rounded-bl-sm px-3.5 py-2.5 flex items-center gap-2 text-xs">
                   <span className="flex gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#145A38] animate-bounce [animation-delay:-0.3s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#145A38] animate-bounce [animation-delay:-0.15s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#145A38] animate-bounce" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#38765A] dark:bg-[#B7E36D] animate-bounce [animation-delay:-0.3s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#38765A] dark:bg-[#B7E36D] animate-bounce [animation-delay:-0.15s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#38765A] dark:bg-[#B7E36D] animate-bounce" />
                   </span>
-                  <span className="text-[11px] font-semibold text-[#145A38]">
+                  <span className="text-[11px] font-semibold text-[#525B66] dark:text-[#A1A1AA]">
                     TARIRO is researching...
                   </span>
                 </div>
@@ -620,7 +626,7 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
               e.preventDefault();
               handleSend();
             }}
-            className="p-2.5 sm:p-3 bg-white border-t border-[#062B1F]/10 flex items-center gap-2 shrink-0"
+            className="p-2.5 sm:p-3 bg-gradient-to-b from-white/45 to-white/75 dark:from-white/4 dark:to-black/30 border-t border-slate-900/8 dark:border-white/10 flex items-center gap-2 shrink-0"
           >
             <input
               ref={inputRef}
@@ -636,20 +642,21 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
                     ? 'Buza uTARIRO ngezolimo loba imakethe...'
                     : 'Ask TARIRO in English, Shona, or Ndebele...'
               }
-              className="flex-1 min-w-0 px-3.5 py-2 rounded-2xl bg-[#F4F8F5] border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] placeholder:text-[#0B3D2B]/45 focus:outline-hidden focus:ring-2 focus:ring-[#145A38]/25 disabled:opacity-60"
+              className="flex-1 min-w-0 px-3.5 py-2 rounded-2xl fb-input text-base sm:text-xs disabled:opacity-60"
             />
             <button
               id="tariro-chat-send-btn"
               type="submit"
               disabled={isLoading || !inputValue.trim()}
               aria-label="Send message to TARIRO"
-              className="p-2.5 min-w-[42px] min-h-[42px] flex items-center justify-center rounded-2xl bg-linear-to-br from-[#062B1F] to-[#145A38] text-[#A8E635] shadow-md hover:opacity-95 active:scale-95 transition-all disabled:opacity-45 cursor-pointer shrink-0"
+              className="p-2.5 min-w-[42px] min-h-[42px] flex items-center justify-center rounded-2xl fb-btn-accent active:scale-95 transition-all disabled:opacity-45 cursor-pointer shrink-0"
             >
               <Send className="w-4 h-4" />
             </button>
           </form>
-        </div>
-      )}
+        </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

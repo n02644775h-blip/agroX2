@@ -55,19 +55,19 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
   const getIcon = (type: string) => {
     switch (type) {
       case 'order':
-        return <Package className="w-4 h-4 text-sky-700" />;
+        return <Package className="w-4 h-4 text-sky-600 dark:text-sky-400" />;
       case 'message':
-        return <MessageSquare className="w-4 h-4 text-[#145A38]" />;
+        return <MessageSquare className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />;
       case 'request':
-        return <Megaphone className="w-4 h-4 text-amber-700" />;
+        return <Megaphone className="w-4 h-4 text-amber-600 dark:text-amber-400" />;
       case 'post':
-        return <Sparkles className="w-4 h-4 text-[#145A38]" />;
+        return <Sparkles className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />;
       case 'announcement':
-        return <Radio className="w-4 h-4 text-[#062B1F]" />;
+        return <Radio className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />;
       case 'inventory':
-        return <AlertTriangle className="w-4 h-4 text-amber-700" />;
+        return <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400" />;
       default:
-        return <Bell className="w-4 h-4 text-[#0B3D2B]" />;
+        return <Bell className="w-4 h-4 text-[#525B66] dark:text-[#A1A1AA]" />;
     }
   };
 
@@ -80,14 +80,14 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
     >
       <div className="flex flex-col max-h-[85vh]">
         {/* Header */}
-        <div className="px-5 py-4 bg-linear-to-r from-[#062B1F] via-[#0B3D2B] to-[#145A38] text-white flex items-center justify-between border-b border-white/15 shrink-0">
+        <div className="px-5 py-4 bg-[#F5F6F8] dark:bg-[#1F2227] flex items-center justify-between border-b border-slate-900/10 dark:border-white/10 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-white/14 border border-white/25 flex items-center justify-center">
-              <Bell className="w-4 h-4 text-[#A8E635]" />
+            <div className="w-9 h-9 rounded-xl bg-[#B7E36D]/20 dark:bg-[#B7E36D]/15 border border-[#B7E36D]/40 flex items-center justify-center">
+              <Bell className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
             </div>
             <div>
-              <h2 className="font-extrabold text-white text-base">Activity Notifications</h2>
-              <p className="text-[11px] text-[#DFF4E4]/75">Live order, message & marketplace updates</p>
+              <h2 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base">Activity Notifications</h2>
+              <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">Live order, message & marketplace updates</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -95,7 +95,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
               <button
                 type="button"
                 onClick={markAllNotificationsAsRead}
-                className="text-xs font-bold text-[#A8E635] hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-[#38765A] dark:text-[#B7E36D] hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <CheckCheck className="w-3.5 h-3.5" />
                 <span>Mark all read</span>
@@ -106,7 +106,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                 type="button"
                 id="notifications-clear-all-btn"
                 onClick={clearAllNotifications}
-                className="text-xs font-bold text-rose-200 hover:text-white hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Clear all</span>
@@ -116,7 +116,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close notifications"
-              className="p-2 rounded-full bg-white/10 hover:bg-white/20 text-[#DFF4E4] hover:text-white transition-colors cursor-pointer"
+              className="p-2 rounded-full bg-slate-900/5 hover:bg-slate-900/10 dark:bg-white/10 dark:hover:bg-white/20 text-[#525B66] dark:text-[#A1A1AA] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -124,16 +124,16 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
         </div>
 
         {pushPerm === 'default' && user?.id && (
-          <div className="px-4 py-2.5 bg-[#DFF4E4]/85 border-b border-[#145A38]/15 flex items-center justify-between gap-2 text-xs shrink-0">
-            <div className="flex items-center gap-2 text-[#062B1F] font-semibold">
-              <BellRing className="w-4 h-4 text-[#145A38] shrink-0" />
+          <div className="px-4 py-2.5 bg-[#B7E36D]/15 border-b border-[#B7E36D]/25 flex items-center justify-between gap-2 text-xs shrink-0">
+            <div className="flex items-center gap-2 text-[#16181D] dark:text-[#F5F5F7] font-semibold">
+              <BellRing className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
               <span>Turn on push alerts for instant order &amp; delivery updates</span>
             </div>
             <button
               type="button"
               disabled={enablingPush}
               onClick={handleEnablePush}
-              className="px-3 py-1.5 rounded-xl bg-[#062B1F] text-[#A8E635] font-bold text-[11px] shrink-0 cursor-pointer hover:bg-[#0B3D2B] disabled:opacity-50"
+              className="px-3 py-1.5 rounded-xl fb-btn-accent font-bold text-[11px] shrink-0 cursor-pointer disabled:opacity-50"
             >
               {enablingPush ? 'Enabling...' : 'Enable'}
             </button>
@@ -141,10 +141,10 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
         )}
 
         {/* List */}
-        <div className="overflow-y-auto divide-y divide-[#062B1F]/10 p-3 flex-1 space-y-1.5">
+        <div className="overflow-y-auto p-3 flex-1 space-y-2">
           {notifications.length === 0 ? (
-            <div className="p-12 text-center text-xs text-[#0B3D2B]/60 space-y-2">
-              <Bell className="w-8 h-8 text-[#145A38]/35 mx-auto" />
+            <div className="p-12 text-center text-xs text-[#68717C] dark:text-[#8B929C] space-y-2">
+              <Bell className="w-8 h-8 text-[#68717C]/50 dark:text-[#8B929C]/50 mx-auto" />
               <p>You have no notifications right now.</p>
             </div>
           ) : (
@@ -153,8 +153,8 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                 key={notif.id}
                 className={`w-full rounded-2xl flex items-start gap-2 transition-all border ${
                   notif.read
-                    ? 'bg-white/60 hover:bg-white border-transparent'
-                    : 'bg-[#DFF4E4]/75 hover:bg-[#DFF4E4] border-[#145A38]/20 shadow-xs'
+                    ? 'bg-slate-50/70 hover:bg-slate-100/80 dark:bg-white/4 dark:hover:bg-white/8 border-slate-900/6 dark:border-white/8'
+                    : 'bg-[#B7E36D]/14 hover:bg-[#B7E36D]/20 dark:bg-[#B7E36D]/12 dark:hover:bg-[#B7E36D]/18 border-[#38765A]/20 dark:border-[#B7E36D]/30 shadow-xs'
                 }`}
               >
                 <button
@@ -165,21 +165,21 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                   }}
                   className="flex-1 min-w-0 text-left p-3.5 flex items-start gap-3 cursor-pointer"
                 >
-                  <div className="p-2 rounded-xl bg-white border border-[#062B1F]/10 shadow-2xs shrink-0 mt-0.5">
+                  <div className="p-2 rounded-xl bg-white dark:bg-[#24272C] border border-slate-900/8 dark:border-white/10 shadow-2xs shrink-0 mt-0.5">
                     {getIcon(notif.type)}
                   </div>
 
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className={`text-xs truncate ${notif.read ? 'font-semibold text-[#062B1F]' : 'font-extrabold text-[#062B1F]'}`}>
+                      <h4 className={`text-xs truncate ${notif.read ? 'font-semibold text-[#16181D] dark:text-[#F5F5F7]' : 'font-extrabold text-[#16181D] dark:text-white'}`}>
                         {notif.title}
                       </h4>
-                      <span className="text-[10px] text-[#0B3D2B]/55 flex items-center gap-1 shrink-0 tabular-nums">
+                      <span className="text-[10px] text-[#68717C] dark:text-[#8B929C] flex items-center gap-1 shrink-0 tabular-nums">
                         <Clock className="w-2.5 h-2.5" />
                         {new Date(notif.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
-                    <p className="text-xs text-[#0B3D2B]/75 mt-0.5 leading-relaxed">{notif.message}</p>
+                    <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-0.5 leading-relaxed">{notif.message}</p>
                   </div>
                 </button>
                 <button
@@ -187,7 +187,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                   onClick={() => deleteNotification(notif.id)}
                   aria-label={`Delete notification ${notif.title}`}
                   title="Remove notification"
-                  className="p-2 mt-2 mr-2 rounded-xl text-[#0B3D2B]/45 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0 cursor-pointer"
+                  className="p-2 mt-2 mr-2 rounded-xl text-[#68717C] dark:text-[#8B929C] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 transition-colors shrink-0 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>

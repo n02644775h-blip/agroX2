@@ -20,7 +20,6 @@ import {
   MessageSquare,
   Clock,
   ChevronRight,
-  Sparkles,
   MapPin,
   Truck,
   CreditCard,
@@ -28,7 +27,9 @@ import {
   Receipt,
   Star,
   Settings,
-  ShoppingBag
+  ShoppingBag,
+  Users,
+  Package
 } from 'lucide-react';
 
 interface BuyerDashboardProps {
@@ -77,7 +78,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
           );
         });
         setFavoriteProducts(favsData);
-        setRecommended(recsData.slice(0, 4));
+        setRecommended(recsData.slice(0, 6));
       } catch (err) {
         console.error('Failed to load buyer hub:', err);
       } finally {
@@ -131,54 +132,117 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
     ordersTab === 'active' ? activeOrders : ordersTab === 'history' ? historyOrders : orders;
 
   return (
-    <div className="space-y-5 sm:space-y-8 pb-8 sm:pb-16">
-      {/* Liquid Glass Buyer Hub Welcome Panorama */}
-      <section className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_24px_60px_-20px_rgba(6,43,31,0.45)] border border-white/25">
+    <div className="space-y-5 sm:space-y-7 pb-8 sm:pb-12">
+      {/* Near-Transparent Frosted / Obsidian Liquid Glass Welcome Header */}
+      <section className="relative rounded-2xl sm:rounded-3xl overflow-hidden fb-glass">
         <img
           src={heroFarmlandImg}
           alt="Fresh Farm Harvest"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover object-right opacity-90 dark:opacity-55"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-[#062B1F]/92 via-[#0B3D2B]/80 to-[#062B1F]/55" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-white/62 via-white/38 to-white/12 dark:from-[#101114]/80 dark:via-[#101114]/56 dark:to-[#101114]/22 backdrop-blur-[2px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/45 via-transparent to-transparent dark:from-white/10"
+        />
 
-        <div className="relative z-10 p-4 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 text-white">
-          <div className="space-y-1.5 sm:space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/15 border border-white/25 text-[#A8E635] text-[11px] sm:text-xs font-bold backdrop-blur-md">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Buyer Hub</span>
+        <div className="relative z-10 p-4 sm:p-6 space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1 max-w-xl">
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0D1117] dark:text-[#F5F7FA] drop-shadow-[0_1px_1px_rgba(255,255,255,0.75)] dark:drop-shadow-none">
+                Welcome back, {user?.name?.split(' ')[0] || 'Buyer'} <span aria-hidden="true">👋</span>
+              </h1>
+              <p className="text-xs sm:text-sm font-medium text-[#1F2732] dark:text-[#B4BAC4] drop-shadow-[0_1px_1px_rgba(255,255,255,0.65)] dark:drop-shadow-none">
+                Explore fresh produce, track orders in real time, and message verified local farmers.
+              </p>
             </div>
-            <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight">
-              Welcome back, <span className="text-[#A8E635]">{user?.name}!</span>
-            </h1>
-            <p className="text-[#DFF4E4]/90 text-xs sm:text-sm leading-relaxed">
-              Track your orders in real time, review payment confirmations, post sourcing requests,
-              and message local growers directly.
-            </p>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {onOpenSettings && (
+                <LiquidGlassButton variant="glass" size="sm" onClick={onOpenSettings}>
+                  <Settings className="w-4 h-4 text-[#275E44] dark:text-[#B7E36D]" />
+                  <span>Settings</span>
+                </LiquidGlassButton>
+              )}
+              <LiquidGlassButton
+                variant="glass"
+                size="sm"
+                onClick={() => onNavigate('messages')}
+              >
+                <MessageSquare className="w-4 h-4 text-[#275E44] dark:text-[#B7E36D]" />
+                <span>Messages</span>
+              </LiquidGlassButton>
+              <LiquidGlassButton
+                variant="lime"
+                size="sm"
+                onClick={() => onNavigate('marketplace')}
+              >
+                <ShoppingBag className="w-4 h-4" />
+                <span>Marketplace</span>
+              </LiquidGlassButton>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            {onOpenSettings && (
-              <LiquidGlassButton variant="glass" size="sm" onClick={onOpenSettings}>
-                <Settings className="w-4 h-4 text-[#A8E635]" />
-                <span>Settings</span>
-              </LiquidGlassButton>
-            )}
-            <LiquidGlassButton
-              variant="glass"
-              size="sm"
-              onClick={() => onNavigate('messages')}
-            >
-              <MessageSquare className="w-4 h-4 text-[#F4D35E]" />
-              <span>Community Chat &amp; Bulletins</span>
-            </LiquidGlassButton>
-            <LiquidGlassButton
-              variant="lime"
-              size="sm"
-              onClick={() => onNavigate('marketplace')}
-            >
-              <ShoppingBag className="w-4 h-4" />
-              <span>Explore Fresh Produce</span>
-            </LiquidGlassButton>
+          {/* 4 Clean Translucent Liquid Glass Stat Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+            <div className="rounded-2xl fb-glass-subtle p-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#B7E36D]/28 text-[#275E44] dark:text-[#B7E36D] border border-white/60 dark:border-[#B7E36D]/30 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75)] flex items-center justify-center shrink-0">
+                <Package className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-base sm:text-lg font-bold text-[#0D1117] dark:text-[#F5F7FA] tabular-nums leading-none">
+                  {activeOrders.length}
+                </div>
+                <div className="text-[11px] font-medium text-[#2B3440] dark:text-[#B4BAC4] truncate mt-1">
+                  Active Orders
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl fb-glass-subtle p-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#B7E36D]/28 text-[#275E44] dark:text-[#B7E36D] border border-white/60 dark:border-[#B7E36D]/30 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75)] flex items-center justify-center shrink-0">
+                <Clock className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-base sm:text-lg font-bold text-[#0D1117] dark:text-[#F5F7FA] tabular-nums leading-none">
+                  {orders.length}
+                </div>
+                <div className="text-[11px] font-medium text-[#2B3440] dark:text-[#B4BAC4] truncate mt-1">
+                  Total Orders
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl fb-glass-subtle p-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#B7E36D]/28 text-[#275E44] dark:text-[#B7E36D] border border-white/60 dark:border-[#B7E36D]/30 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75)] flex items-center justify-center shrink-0">
+                <Heart className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-base sm:text-lg font-bold text-[#0D1117] dark:text-[#F5F7FA] tabular-nums leading-none">
+                  {favoriteProducts.length}
+                </div>
+                <div className="text-[11px] font-medium text-[#2B3440] dark:text-[#B4BAC4] truncate mt-1">
+                  Saved Items
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-2xl fb-glass-subtle p-3 flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-[#B7E36D]/28 text-[#275E44] dark:text-[#B7E36D] border border-white/60 dark:border-[#B7E36D]/30 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75)] flex items-center justify-center shrink-0">
+                <Users className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-base sm:text-lg font-bold text-[#0D1117] dark:text-[#F5F7FA] tabular-nums leading-none">
+                  {recommended.length}
+                </div>
+                <div className="text-[11px] font-medium text-[#2B3440] dark:text-[#B4BAC4] truncate mt-1">
+                  Featured Picks
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -187,23 +251,23 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
       <section id="buyer-my-orders-section" className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <h2 className="text-xl font-extrabold text-[#062B1F]">My Orders</h2>
+            <h2 className="text-lg sm:text-xl font-bold text-[#16181D] dark:text-[#F5F5F7]">My Orders</h2>
             {activeOrders.length > 0 && (
-              <span className="px-2.5 py-0.5 rounded-full bg-[#062B1F] text-[#A8E635] text-xs font-extrabold tabular-nums">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#B7E36D] text-[#16181D] text-xs font-bold tabular-nums">
                 {activeOrders.length} active
               </span>
             )}
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <div className="flex items-center lg-glass-light p-1 rounded-2xl text-xs font-bold">
+            <div className="flex items-center fb-glass-subtle p-1 rounded-2xl text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => setOrdersTab('active')}
-                className={`px-3 py-1.5 rounded-xl transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
                   ordersTab === 'active'
-                    ? 'bg-[#062B1F] text-[#A8E635]'
-                    : 'text-[#0B3D2B]/75 hover:text-[#062B1F]'
+                    ? 'bg-gradient-to-b from-[#D4F394]/95 to-[#B7E36D] text-[#16181D] border border-white/60 shadow-xs'
+                    : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white'
                 }`}
               >
                 Active ({activeOrders.length})
@@ -211,10 +275,10 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setOrdersTab('history')}
-                className={`px-3 py-1.5 rounded-xl transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
                   ordersTab === 'history'
-                    ? 'bg-[#062B1F] text-[#A8E635]'
-                    : 'text-[#0B3D2B]/75 hover:text-[#062B1F]'
+                    ? 'bg-gradient-to-b from-[#D4F394]/95 to-[#B7E36D] text-[#16181D] border border-white/60 shadow-xs'
+                    : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white'
                 }`}
               >
                 History ({historyOrders.length})
@@ -222,10 +286,10 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
               <button
                 type="button"
                 onClick={() => setOrdersTab('all')}
-                className={`px-3 py-1.5 rounded-xl transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
                   ordersTab === 'all'
-                    ? 'bg-[#062B1F] text-[#A8E635]'
-                    : 'text-[#0B3D2B]/75 hover:text-[#062B1F]'
+                    ? 'bg-gradient-to-b from-[#D4F394]/95 to-[#B7E36D] text-[#16181D] border border-white/60 shadow-xs'
+                    : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white'
                 }`}
               >
                 All ({orders.length})
@@ -235,25 +299,25 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('orders')}
-              className="text-xs font-bold text-[#145A38] hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#38765A] dark:text-[#B7E36D] hover:underline flex items-center gap-1 cursor-pointer"
             >
-              <span>Full Order Tracker</span>
+              <span>Full Tracker</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
 
         {loading && orders.length === 0 ? (
-          <LiquidGlassCard variant="light" className="p-8 text-center text-xs text-[#0B3D2B]/65">
+          <LiquidGlassCard className="p-8 text-center text-xs text-[#68717C] dark:text-[#8B929C]">
             Loading your orders...
           </LiquidGlassCard>
         ) : displayedOrders.length === 0 ? (
-          <LiquidGlassCard variant="light" className="p-10 text-center space-y-2.5">
-            <Clock className="w-8 h-8 text-[#145A38]/45 mx-auto" />
-            <div className="font-bold text-[#062B1F] text-sm">
+          <LiquidGlassCard className="p-10 text-center space-y-2.5">
+            <Clock className="w-8 h-8 text-[#38765A] dark:text-[#B7E36D] mx-auto opacity-60" />
+            <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm">
               {ordersTab === 'active' ? 'No active orders right now' : 'No orders in this list'}
             </div>
-            <p className="text-xs text-[#0B3D2B]/70">
+            <p className="text-xs text-[#525B66] dark:text-[#A1A1AA]">
               Browse the marketplace to place a fresh produce or fodder order.
             </p>
           </LiquidGlassCard>
@@ -266,20 +330,20 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
               const payMeta = getPaymentStatusMeta(order.paymentStatus, order.paymentMethod);
 
               return (
-                <LiquidGlassCard key={order.id} variant="light" interactive className="p-3.5 sm:p-5 space-y-3 sm:space-y-4">
+                <LiquidGlassCard key={order.id} interactive className="p-4 sm:p-5 space-y-3.5">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-extrabold text-[#062B1F] text-sm">
+                        <span className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm">
                           {order.orderNumber}
                         </span>
                         <span
-                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusMeta.badgeClass}`}
+                          className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusMeta.badgeClass}`}
                         >
                           {statusMeta.label}
                         </span>
                       </div>
-                      <div className="text-xs text-[#0B3D2B]/70 mt-0.5">
+                      <div className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
                         {order.farmName} ({order.farmerName}) •{' '}
                         {new Date(order.createdAt).toLocaleDateString(undefined, {
                           month: 'short',
@@ -288,11 +352,11 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
                       </div>
                     </div>
                     <div className="text-right tabular-nums">
-                      <div className="text-base font-black text-[#062B1F]">
+                      <div className="text-base font-bold text-[#16181D] dark:text-[#B7E36D]">
                         ${Number(order.totalAmount || 0).toFixed(2)}
                       </div>
                       <span
-                        className={`inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold border ${payMeta.badgeClass}`}
+                        className={`inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${payMeta.badgeClass}`}
                       >
                         {payMeta.label}
                       </span>
@@ -300,27 +364,27 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
                   </div>
 
                   {statusMeta.canonical !== 'cancelled' && (
-                    <div className="bg-[#DFF4E4]/55 p-3 rounded-2xl border border-[#145A38]/12 space-y-2">
+                    <div className="bg-slate-900/4 dark:bg-white/5 p-3 rounded-2xl border border-slate-900/6 dark:border-white/8 space-y-2">
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {stages.map((st, idx) => {
                           const completed = currentIdx >= idx;
                           const isCurrent = currentIdx === idx;
                           return (
                             <div key={st.key} className="space-y-1">
-                              <div className="h-1.5 rounded-full bg-[#0B3D2B]/15 overflow-hidden">
+                              <div className="h-1.5 rounded-full bg-slate-200 dark:bg-white/12 overflow-hidden">
                                 <div
                                   className={`h-full transition-all ${
-                                    completed ? 'w-full bg-[#145A38]' : 'w-0'
+                                    completed ? 'w-full bg-[#B7E36D]' : 'w-0'
                                   }`}
                                 />
                               </div>
                               <div
-                                className={`text-[11px] font-bold leading-snug ${
+                                className={`text-[11px] font-semibold leading-snug ${
                                   isCurrent
-                                    ? 'text-[#062B1F]'
+                                    ? 'text-[#38765A] dark:text-[#B7E36D]'
                                     : completed
-                                      ? 'text-[#145A38]'
-                                      : 'text-[#0B3D2B]/45'
+                                    ? 'text-[#16181D] dark:text-[#F5F5F7]'
+                                    : 'text-[#68717C] dark:text-[#8B929C]'
                                 }`}
                               >
                                 {st.label}
@@ -333,19 +397,19 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
                   )}
 
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 overflow-x-auto">
+                    <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
                       {(order.items || []).map((item, idx) => (
                         <div
                           key={idx}
-                          className="flex items-center gap-1.5 bg-white/80 pr-2 rounded-lg border border-[#0B3D2B]/10 shrink-0"
+                          className="flex items-center gap-1.5 fb-glass-subtle pr-2 rounded-lg shrink-0"
                         >
                           <img
                             src={item.productImage}
                             alt=""
                             referrerPolicy="no-referrer"
-                            className="w-8 h-8 rounded-l-lg object-cover bg-[#DFF4E4]"
+                            className="w-8 h-8 rounded-l-lg object-cover bg-slate-200 dark:bg-[#181A1E]"
                           />
-                          <span className="text-[11px] font-medium text-[#062B1F]">
+                          <span className="text-[11px] font-medium text-[#16181D] dark:text-[#F5F5F7]">
                             {item.quantity}× {item.productName}
                           </span>
                         </div>
@@ -353,12 +417,12 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
                     </div>
                   </div>
 
-                  <div className="text-[11px] text-[#0B3D2B]/80 space-y-1 pt-2 border-t border-[#0B3D2B]/10">
+                  <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] space-y-1 pt-2 border-t border-slate-900/8 dark:border-white/10">
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex items-center gap-1 truncate">
                         {order.deliveryMethod === 'delivery' ? (
                           <>
-                            <Truck className="w-3.5 h-3.5 text-[#145A38] shrink-0" />
+                            <Truck className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                             <span className="truncate">
                               {order.deliveryLocation?.formattedAddress ||
                                 order.deliveryAddress ||
@@ -367,7 +431,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
                           </>
                         ) : (
                           <>
-                            <MapPin className="w-3.5 h-3.5 text-[#145A38] shrink-0" />
+                            <MapPin className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                             <span className="truncate">
                               Farm Pickup: {order.pickupLocation?.address || order.farmName}
                               {order.pickupTimeWindow ? ` (${order.pickupTimeWindow})` : ''}
@@ -375,7 +439,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
                           </>
                         )}
                       </span>
-                      <span className="flex items-center gap-1 text-[#0B3D2B]/65 shrink-0">
+                      <span className="flex items-center gap-1 text-[#68717C] dark:text-[#8B929C] shrink-0">
                         <CreditCard className="w-3 h-3" />
                         {getPaymentMethodLabel(order.paymentMethod)}
                       </span>
@@ -386,13 +450,13 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
                         <button
                           type="button"
                           onClick={() => setViewingPopOrder(order)}
-                          className="text-[#145A38] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-[#38765A] dark:text-[#B7E36D] font-semibold hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <FileCheck className="w-3.5 h-3.5" />
                           <span>View Uploaded POP</span>
                         </button>
                       ) : (
-                        <span className="text-[#0B3D2B]/55">
+                        <span className="text-[#68717C] dark:text-[#8B929C]">
                           {order.paymentMethod === 'cash_on_delivery'
                             ? 'Pay on delivery / collection'
                             : 'No POP uploaded yet'}
@@ -413,9 +477,9 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
                               return (
                                 <span
                                   title={commentVal || getRatingLabel(ratingVal)}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#F4D35E]/25 border border-[#F4D35E]/60 text-[#062B1F] font-bold text-[10px]"
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-400/20 border border-amber-400/40 text-[#16181D] dark:text-amber-300 font-semibold text-[10px]"
                                 >
-                                  <Star className="w-3 h-3 fill-[#F4D35E] text-[#F4D35E]" />
+                                  <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                                   Your Rating: {getRatingLabel(ratingVal)}
                                 </span>
                               );
@@ -425,10 +489,10 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onOpenReviewModal(order)}
-                                className="px-2.5 py-1 rounded-lg bg-[#F4D35E] hover:bg-[#e5c146] text-[#062B1F] font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                                className="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-[#16181D] font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer"
                               >
-                                <Star className="w-3 h-3 fill-[#062B1F]" />
-                                <span>Rate Your Order</span>
+                                <Star className="w-3 h-3 fill-[#16181D]" />
+                                <span>Rate Order</span>
                               </button>
                             ) : null;
                           })()}
@@ -436,7 +500,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
                         <button
                           type="button"
                           onClick={() => onNavigate('orders', { selectedOrder: order })}
-                          className="text-[#145A38] font-bold hover:underline flex items-center gap-1 cursor-pointer"
+                          className="text-[#38765A] dark:text-[#B7E36D] font-semibold hover:underline flex items-center gap-1 cursor-pointer"
                         >
                           <span>Track &amp; Manage</span>
                           <ChevronRight className="w-3.5 h-3.5" />
@@ -458,22 +522,22 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
       {favoriteProducts.length > 0 && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-extrabold text-[#062B1F] flex items-center gap-2">
+            <h2 className="text-lg font-bold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-2">
               <Heart className="w-4 h-4 text-rose-500 fill-current" />
               <span>Saved Favorites ({favoriteProducts.length})</span>
             </h2>
             <button
               type="button"
               onClick={() => onNavigate('favorites')}
-              className="text-xs font-bold text-[#145A38] hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs font-semibold text-[#38765A] dark:text-[#B7E36D] hover:underline flex items-center gap-1 cursor-pointer"
             >
               <span>View all</span>
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-6">
-            {favoriteProducts.slice(0, 4).map((product) => (
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
+            {favoriteProducts.slice(0, 3).map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
@@ -487,18 +551,20 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
       {/* Recommendations */}
       <div className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base sm:text-lg font-extrabold text-[#062B1F]">Recommended Farm Harvests</h2>
+          <h2 className="text-base sm:text-lg font-bold text-[#16181D] dark:text-[#F5F5F7]">
+            Featured Products
+          </h2>
           <button
             type="button"
             onClick={() => onNavigate('marketplace')}
-            className="text-xs font-bold text-[#145A38] hover:underline flex items-center gap-1 cursor-pointer"
+            className="text-xs font-semibold text-[#38765A] dark:text-[#B7E36D] hover:underline flex items-center gap-1 cursor-pointer"
           >
-            <span>Browse all produce</span>
+            <span>View Marketplace</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-6">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4">
           {recommended.map((product) => (
             <ProductCard
               key={product.id}
@@ -514,12 +580,12 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
         isOpen={Boolean(viewingPopOrder)}
         onClose={() => setViewingPopOrder(null)}
         title={viewingPopOrder ? `Payment Record — ${viewingPopOrder.orderNumber}` : ''}
-        icon={<Receipt className="w-5 h-5 text-[#A8E635]" />}
+        icon={<Receipt className="w-5 h-5" />}
         maxWidthClass="max-w-lg"
       >
         {viewingPopOrder && (
           <div className="p-4 sm:p-6">
-            <div className="max-h-96 overflow-auto rounded-2xl border border-[#0B3D2B]/15 bg-[#062B1F] flex items-center justify-center p-2">
+            <div className="max-h-96 overflow-auto rounded-2xl border border-slate-900/10 dark:border-white/12 bg-[#181A1E] flex items-center justify-center p-2">
               {viewingPopOrder.proofOfPaymentUrl?.startsWith('data:application/pdf') ? (
                 <iframe
                   src={viewingPopOrder.proofOfPaymentUrl}

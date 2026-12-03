@@ -204,13 +204,13 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
       {/* Section Header & Carousel Navigation */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
         <div className="space-y-0.5 sm:space-y-1">
-          <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#145A38]">
+          <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#38765A] dark:text-[#B7E36D]">
             Community Stories
           </p>
-          <h2 className="text-lg sm:text-3xl font-extrabold text-[#062B1F] tracking-tight">
+          <h2 className="text-lg sm:text-3xl font-extrabold text-[#16181D] dark:text-[#F5F5F7] tracking-tight">
             FarmBridge Community
           </h2>
-          <p className="text-xs sm:text-sm text-[#0B261C]/65">
+          <p className="text-xs sm:text-sm text-[#525B66] dark:text-[#A1A1AA]">
             Discover what farmers are growing, producing, and sharing across the network.
           </p>
         </div>
@@ -219,7 +219,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
           <button
             type="button"
             onClick={() => scrollCarousel('left')}
-            className="w-10 h-10 rounded-full lg-glass-light hover:bg-[#145A38] hover:text-white text-[#062B1F] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full fb-glass-subtle hover:bg-[#B7E36D] hover:text-[#101114] text-[#16181D] dark:text-[#F5F5F7] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Previous community posts"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -227,7 +227,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
           <button
             type="button"
             onClick={() => scrollCarousel('right')}
-            className="w-10 h-10 rounded-full lg-glass-light hover:bg-[#145A38] hover:text-white text-[#062B1F] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full fb-glass-subtle hover:bg-[#B7E36D] hover:text-[#101114] text-[#16181D] dark:text-[#F5F5F7] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Next community posts"
           >
             <ChevronRight className="w-5 h-5" />
@@ -241,7 +241,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
           {[1, 2, 3, 4].map(i => (
             <div
               key={i}
-              className="h-96 rounded-3xl lg-glass-light animate-pulse"
+              className="h-96 rounded-3xl fb-glass bg-slate-200/70 dark:bg-white/6"
             />
           ))}
         </div>
@@ -267,7 +267,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                 className="snap-start shrink-0 w-[78vw] max-w-[300px] sm:w-[320px] md:w-[336px] overflow-hidden flex flex-col"
               >
                 {/* Card Header */}
-                <div className="p-3 sm:p-4 flex items-center justify-between gap-2 border-b border-[#145A38]/10">
+                <div className="p-3 sm:p-4 flex items-center justify-between gap-2 border-b border-slate-900/10 dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => onSelectFarmer(post.farmerId)}
@@ -282,23 +282,23 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                         onError={() =>
                           setFailedImages(prev => ({ ...prev, [`avatar-${post.id}`]: true }))
                         }
-                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-[#145A38]/20 shrink-0"
+                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-slate-900/15 dark:border-white/15 shrink-0"
                       />
                     ) : (
-                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#DFF4E4] border border-[#145A38]/20 flex items-center justify-center text-xs font-bold text-[#145A38] shrink-0">
+                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#B7E36D]/25 border border-[#38765A]/25 dark:border-[#B7E36D]/30 flex items-center justify-center text-xs font-bold text-[#38765A] dark:text-[#B7E36D] shrink-0">
                         {(post.farmName || post.farmerName).slice(0, 2).toUpperCase()}
                       </div>
                     )}
                     <div className="min-w-0">
-                      <div className="font-bold text-xs text-[#062B1F] group-hover:text-[#145A38] truncate">
+                      <div className="font-bold text-xs text-[#16181D] dark:text-[#F5F5F7] group-hover:text-[#38765A] dark:group-hover:text-[#B7E36D] truncate">
                         {post.farmName || post.farmerName}
                       </div>
-                      <div className="text-[10px] sm:text-[11px] text-[#0B261C]/55 flex items-center gap-1 truncate">
+                      <div className="text-[10px] sm:text-[11px] text-[#68717C] dark:text-[#8B929C] flex items-center gap-1 truncate">
                         <span>{new Date(post.createdAt).toLocaleDateString()}</span>
                         {post.location && (
                           <>
                             <span>·</span>
-                            <MapPin className="w-3 h-3 text-[#145A38] shrink-0" />
+                            <MapPin className="w-3 h-3 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                             <span className="truncate">{post.location}</span>
                           </>
                         )}
@@ -307,7 +307,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                   </button>
 
                   {post.price !== undefined && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#DFF4E4] text-[11px] sm:text-xs font-extrabold text-[#062B1F] shrink-0 tabular-nums">
+                    <span className="px-2 py-0.5 rounded-full bg-[#B7E36D]/22 text-[11px] sm:text-xs font-extrabold text-[#16181D] dark:text-[#B7E36D] border border-[#38765A]/20 dark:border-[#B7E36D]/30 shrink-0 tabular-nums">
                       ${post.price.toFixed(2)}
                       {post.unit ? `/${post.unit}` : ''}
                     </span>
@@ -316,7 +316,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
 
                 {/* Media Viewport (or Typographic Liquid Glass Update Strip if text-only) */}
                 {(lead || post.media.length > 0) ? (
-                  <div className="relative aspect-[16/10] sm:aspect-[4/3] bg-[#DFF4E4]/40 overflow-hidden group">
+                  <div className="relative aspect-[16/10] sm:aspect-[4/3] bg-slate-200 dark:bg-[#101114] overflow-hidden group">
                     {lead?.type === 'video' ? (
                       <>
                         <video
@@ -336,7 +336,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                           <button
                             type="button"
                             onClick={() => handleToggleMute(post.id)}
-                            className="w-8 h-8 rounded-full bg-[#062B1F]/80 backdrop-blur-md text-white flex items-center justify-center hover:bg-[#062B1F] cursor-pointer"
+                            className="w-8 h-8 rounded-full bg-black/70 backdrop-blur-md text-white flex items-center justify-center hover:bg-black cursor-pointer"
                             aria-label={isUnmuted ? 'Mute video' : 'Unmute video'}
                           >
                             {isUnmuted ? (
@@ -348,7 +348,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                           <button
                             type="button"
                             onClick={() => handleToggleVideoPlay(post.id)}
-                            className="w-8 h-8 rounded-full bg-[#A8E635] text-[#062B1F] flex items-center justify-center shadow-md cursor-pointer"
+                            className="w-8 h-8 rounded-full bg-[#B7E36D] text-[#101114] flex items-center justify-center shadow-md cursor-pointer"
                             aria-label={isVideoPlaying ? 'Pause video' : 'Play video'}
                           >
                             {isVideoPlaying ? (
@@ -380,7 +380,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                         />
                       </button>
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-[#145A38]">
+                      <div className="w-full h-full flex items-center justify-center text-[#38765A] dark:text-[#B7E36D]">
                         <Sprout className="w-8 h-8 opacity-70" />
                       </div>
                     )}
@@ -392,7 +392,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                           setModalMediaIdx(0);
                           setModalPost(post);
                         }}
-                        className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#062B1F]/80 backdrop-blur-md text-white text-[11px] font-bold cursor-pointer"
+                        className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-white text-[11px] font-bold cursor-pointer"
                       >
                         +{post.media.length - 1} more
                       </button>
@@ -405,13 +405,13 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                       setModalMediaIdx(0);
                       setModalPost(post);
                     }}
-                    className="mx-3.5 mt-3 p-4 rounded-2xl bg-linear-to-br from-[#062B1F] to-[#145A38] text-left text-white space-y-1.5 border border-[#A8E635]/30 cursor-pointer hover:brightness-105 transition"
+                    className="mx-3.5 mt-3 p-4 rounded-2xl bg-[#16181D] dark:bg-[#24272C] text-left text-white space-y-1.5 border border-slate-900/15 dark:border-white/15 cursor-pointer hover:brightness-110 transition"
                   >
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#A8E635]">
+                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#B7E36D]">
                       <Sprout className="w-3.5 h-3.5" />
                       <span>Producer Field Update</span>
                     </div>
-                    <p className="text-xs text-[#DFF4E4]/90 line-clamp-3 leading-relaxed">
+                    <p className="text-xs text-white/85 line-clamp-3 leading-relaxed">
                       {post.description || post.caption}
                     </p>
                   </button>
@@ -428,27 +428,27 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                       }}
                       className="text-left block w-full cursor-pointer"
                     >
-                      <p className="text-sm font-bold text-[#062B1F] line-clamp-2 hover:text-[#145A38] transition-colors leading-snug">
+                      <p className="text-sm font-bold text-[#16181D] dark:text-[#F5F5F7] line-clamp-2 hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors leading-snug">
                         {post.caption}
                       </p>
                     </button>
 
                     {post.productName && (
-                      <div className="inline-flex items-center gap-1 text-xs font-semibold text-[#145A38]">
+                      <div className="inline-flex items-center gap-1 text-xs font-semibold text-[#38765A] dark:text-[#B7E36D]">
                         <Tag className="w-3 h-3" />
                         <span>{post.productName}</span>
                       </div>
                     )}
                   </div>
 
-                  <div className="pt-3 border-t border-[#145A38]/10 space-y-3">
+                  <div className="pt-3 border-t border-slate-900/10 dark:border-white/10 space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-4">
                         <button
                           type="button"
                           onClick={() => handleLike(post)}
                           className={`inline-flex items-center gap-1 text-xs font-bold transition-colors cursor-pointer ${
-                            isLiked ? 'text-rose-600' : 'text-[#0B261C]/65 hover:text-rose-600'
+                            isLiked ? 'text-rose-600 dark:text-rose-400' : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-rose-600 dark:hover:text-rose-400'
                           }`}
                         >
                           <Heart className={`w-4 h-4 ${isLiked ? 'fill-rose-500' : ''}`} />
@@ -458,12 +458,12 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                         <button
                           type="button"
                           onClick={() => handleShare(post)}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#0B261C]/65 hover:text-[#145A38] transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#525B66] dark:text-[#A1A1AA] hover:text-[#38765A] dark:hover:text-[#B7E36D] transition-colors cursor-pointer"
                         >
                           {copiedPostId === post.id ? (
                             <>
-                              <Check className="w-4 h-4 text-[#145A38]" />
-                              <span className="text-[#145A38]">Copied</span>
+                              <Check className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
+                              <span className="text-[#38765A] dark:text-[#B7E36D]">Copied</span>
                             </>
                           ) : (
                             <>
@@ -480,7 +480,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                           setModalMediaIdx(0);
                           setModalPost(post);
                         }}
-                        className="text-xs font-semibold text-[#0B261C]/65 hover:text-[#145A38] inline-flex items-center gap-1 cursor-pointer"
+                        className="text-xs font-semibold text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7] inline-flex items-center gap-1 cursor-pointer"
                       >
                         <span>Details</span>
                         <ExternalLink className="w-3 h-3" />
@@ -488,7 +488,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                     </div>
 
                     <LiquidGlassButton
-                      variant="emerald"
+                      variant="lime"
                       size="sm"
                       className="w-full"
                       onClick={() => handleQuote(post)}
@@ -519,17 +519,17 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
       {/* Full-View Post Detail Modal */}
       {modalPost && (
         <div
-          className="fixed inset-0 z-50 bg-[#062B1F]/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-6"
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-6"
           onClick={() => setModalPost(null)}
         >
           <div
-            className={`bg-[#F8FAF7]/95 backdrop-blur-2xl rounded-t-3xl sm:rounded-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 max-h-[92dvh] border border-white/80 ${
+            className={`bg-white/95 dark:bg-[#181A1E]/95 backdrop-blur-2xl rounded-t-3xl sm:rounded-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 max-h-[92dvh] border border-slate-900/10 dark:border-white/15 ${
               modalPost.media.length > 0 ? 'max-w-4xl md:grid-cols-2' : 'max-w-xl'
             }`}
             onClick={e => e.stopPropagation()}
           >
             {modalPost.media.length > 0 && (
-              <div className="relative bg-[#062B1F] flex items-center justify-center min-h-[190px] max-h-[38dvh] md:max-h-none md:min-h-[420px]">
+              <div className="relative bg-[#101114] flex items-center justify-center min-h-[190px] max-h-[38dvh] md:max-h-none md:min-h-[420px]">
                 {(() => {
                   const item = modalPost.media?.[modalMediaIdx] || modalPost.media?.[0];
                   if (!item) return null;
@@ -585,7 +585,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
 
             <div className="p-4 sm:p-6 flex flex-col justify-between overflow-y-auto space-y-3.5 sm:space-y-4">
               <div className="space-y-3 sm:space-y-4">
-                <div className="flex items-start justify-between gap-3 border-b border-[#145A38]/12 pb-3">
+                <div className="flex items-start justify-between gap-3 border-b border-slate-900/10 dark:border-white/10 pb-3">
                   <button
                     type="button"
                     onClick={() => {
@@ -599,13 +599,13 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                       src={modalPost.farmerAvatar}
                       alt={modalPost.farmerName}
                       referrerPolicy="no-referrer"
-                      className="w-11 h-11 rounded-full object-cover border border-[#145A38]/25"
+                      className="w-11 h-11 rounded-full object-cover border border-slate-900/15 dark:border-white/15"
                     />
                     <div>
-                      <div className="font-bold text-sm text-[#062B1F] group-hover:text-[#145A38]">
+                      <div className="font-bold text-sm text-[#16181D] dark:text-[#F5F5F7] group-hover:text-[#38765A] dark:group-hover:text-[#B7E36D]">
                         {modalPost.farmName}
                       </div>
-                      <div className="text-xs text-[#0B261C]/60">
+                      <div className="text-xs text-[#68717C] dark:text-[#8B929C]">
                         {modalPost.farmerName} · {new Date(modalPost.createdAt).toLocaleDateString()}
                       </div>
                     </div>
@@ -614,7 +614,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                   <button
                     type="button"
                     onClick={() => setModalPost(null)}
-                    className="p-2 rounded-full text-[#0B261C]/50 hover:text-[#062B1F] hover:bg-[#DFF4E4]/60 cursor-pointer"
+                    className="p-2 rounded-full text-[#68717C] dark:text-[#8B929C] hover:text-[#16181D] dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/10 cursor-pointer"
                     aria-label="Close post details"
                   >
                     <X className="w-5 h-5" />
@@ -622,30 +622,30 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                 </div>
 
                 {modalPost.location && (
-                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#145A38]">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#38765A] dark:text-[#B7E36D]">
                     <MapPin className="w-3.5 h-3.5" />
                     <span>{modalPost.location}</span>
                   </div>
                 )}
 
-                <h3 className="text-base font-extrabold text-[#062B1F] leading-snug">
+                <h3 className="text-base font-extrabold text-[#16181D] dark:text-[#F5F5F7] leading-snug">
                   {modalPost.caption}
                 </h3>
 
                 {modalPost.description && (
-                  <p className="text-xs sm:text-sm text-[#0B261C]/75 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#525B66] dark:text-[#A1A1AA] leading-relaxed">
                     {modalPost.description}
                   </p>
                 )}
 
                 {(modalPost.productName || modalPost.price !== undefined) && (
-                  <div className="p-3.5 rounded-2xl lg-glass-mint border border-[#145A38]/15 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#062B1F]">
-                      <Tag className="w-4 h-4 text-[#145A38]" />
+                  <div className="p-3.5 rounded-2xl fb-glass-subtle flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#16181D] dark:text-[#F5F5F7]">
+                      <Tag className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                       <span>{modalPost.productName || modalPost.taggedProductName || 'Featured Produce'}</span>
                     </div>
                     {modalPost.price !== undefined && (
-                      <span className="font-extrabold text-sm text-[#145A38] tabular-nums">
+                      <span className="font-extrabold text-sm text-[#38765A] dark:text-[#B7E36D] tabular-nums">
                         ${modalPost.price.toFixed(2)}
                         {modalPost.unit ? `/${modalPost.unit}` : ''}
                       </span>
@@ -654,7 +654,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                 )}
               </div>
 
-              <div className="pt-4 border-t border-[#145A38]/12 space-y-3">
+              <div className="pt-4 border-t border-slate-900/10 dark:border-white/10 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <button
@@ -662,8 +662,8 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                       onClick={() => handleLike(modalPost)}
                       className={`inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer ${
                         (modalPost.likedBy || []).includes(user?.id || 'guest-browser')
-                          ? 'text-rose-600'
-                          : 'text-[#0B261C]/65 hover:text-rose-600'
+                          ? 'text-rose-600 dark:text-rose-400'
+                          : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-rose-600 dark:hover:text-rose-400'
                       }`}
                     >
                       <Heart
@@ -679,12 +679,12 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                     <button
                       type="button"
                       onClick={() => handleShare(modalPost)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B261C]/65 hover:text-[#145A38] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#525B66] dark:text-[#A1A1AA] hover:text-[#38765A] dark:hover:text-[#B7E36D] cursor-pointer"
                     >
                       {copiedPostId === modalPost.id ? (
                         <>
-                          <Check className="w-4 h-4 text-[#145A38]" />
-                          <span className="text-[#145A38]">Link copied!</span>
+                          <Check className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
+                          <span className="text-[#38765A] dark:text-[#B7E36D]">Link copied!</span>
                         </>
                       ) : (
                         <>
@@ -702,7 +702,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                       setModalPost(null);
                       onSelectFarmer(fId);
                     }}
-                    className="text-xs font-bold text-[#145A38] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-[#38765A] dark:text-[#B7E36D] hover:underline cursor-pointer"
                   >
                     Visit Farm Profile →
                   </button>

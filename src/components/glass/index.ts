@@ -8,3 +8,4 @@ export {
 export { LiquidGlassModal } from './LiquidGlassModal';
 export { LiquidGlassSidebar, type SidebarNavItem } from './LiquidGlassSidebar';
 export { LiquidGlassInput } from './LiquidGlassInput';
+export { ThemeToggle } from './ThemeToggle';

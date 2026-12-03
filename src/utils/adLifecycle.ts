@@ -106,27 +106,27 @@ export function getAdStatusBadgeMeta(status: EffectiveAdStatus): { label: string
     case 'active':
       return {
         label: 'Active',
-        className: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+        className: 'bg-[#B7E36D]/25 text-[#38765A] dark:text-[#B7E36D] border-[#38765A]/25 dark:border-[#B7E36D]/35'
       };
     case 'approved':
       return {
         label: 'Approved',
-        className: 'bg-teal-50 text-teal-700 border-teal-200'
+        className: 'bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/30'
       };
     case 'expired':
       return {
         label: 'Expired',
-        className: 'bg-slate-100 text-slate-600 border-slate-200'
+        className: 'bg-slate-500/12 text-[#525B66] dark:text-[#A1A1AA] border-slate-500/20'
       };
     case 'rejected':
       return {
         label: 'Rejected',
-        className: 'bg-red-50 text-red-700 border-red-200'
+        className: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30'
       };
     default:
       return {
         label: 'Pending',
-        className: 'bg-amber-50 text-amber-800 border-amber-200'
+        className: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
       };
   }
 }

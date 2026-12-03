@@ -75,9 +75,9 @@ export const CookieAccessBanner: React.FC = () => {
 
   if (accessGranted) {
     return (
-      <div className="bg-[#145A38] text-white px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold flex items-center justify-between border-b border-white/15">
+      <div className="fb-glass-nav text-[#16181D] dark:text-[#F5F5F7] px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold flex items-center justify-between">
         <div className="flex items-center gap-2 max-w-7xl mx-auto w-full">
-          <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A8E635] shrink-0" />
+          <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
           <span className="truncate">Cookie &amp; storage access enabled for session persistence.</span>
         </div>
       </div>
@@ -91,16 +91,16 @@ export const CookieAccessBanner: React.FC = () => {
   return (
     <div
       id="cookie-access-request-banner"
-      className="bg-linear-to-r from-[#062B1F] via-[#0B3D2B] to-[#145A38] text-white px-3 py-2 sm:px-4 sm:py-2.5 shadow-md md:sticky md:top-0 z-45 border-b border-[#A8E635]/30 backdrop-blur-xl"
+      className="fb-glass-nav text-[#16181D] dark:text-[#F5F5F7] px-3 py-2 sm:px-4 sm:py-2.5 shadow-sm md:sticky md:top-0 z-45"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3 text-xs">
         <div className="flex items-center gap-2 text-left min-w-0 flex-1">
-          <div className="p-1 sm:p-1.5 bg-white/15 border border-white/20 rounded-lg sm:rounded-xl shrink-0">
-            <Cookie className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A8E635]" />
+          <div className="p-1 sm:p-1.5 bg-[#B7E36D]/20 border border-[#B7E36D]/35 rounded-lg sm:rounded-xl shrink-0">
+            <Cookie className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#38765A] dark:text-[#B7E36D]" />
           </div>
           <div className="min-w-0 truncate sm:whitespace-normal">
             <span className="font-bold">Keep Signed In:</span>{' '}
-            <span className="text-[#DFF4E4]/85">
+            <span className="text-[#525B66] dark:text-[#A1A1AA]">
               Allow cookies so your login stays saved.
             </span>
           </div>
@@ -111,7 +111,7 @@ export const CookieAccessBanner: React.FC = () => {
             id="allow-cookie-access-btn"
             onClick={handleGrantAccess}
             disabled={isRequesting}
-            className="px-2.5 sm:px-3.5 py-1.5 lg-cta-lime text-[#062B1F] rounded-full font-bold shadow-xs transition-all flex items-center gap-1 text-[11px] sm:text-xs cursor-pointer disabled:opacity-50"
+            className="px-2.5 sm:px-3.5 py-1.5 fb-btn-accent rounded-full font-bold shadow-xs transition-all flex items-center gap-1 text-[11px] sm:text-xs cursor-pointer disabled:opacity-50"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">{isRequesting ? 'Requesting...' : 'Allow Cookie Access'}</span>
@@ -119,7 +119,7 @@ export const CookieAccessBanner: React.FC = () => {
           </button>
           <button
             onClick={handleDismiss}
-            className="p-1 text-[#DFF4E4]/75 hover:text-white rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1 text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white rounded-full hover:bg-slate-900/8 dark:hover:bg-white/10 transition-colors cursor-pointer"
             title="Dismiss notification"
             aria-label="Dismiss notification"
           >

@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
+import { ThemeToggle } from './ThemeToggle';
 
 export interface SidebarNavItem {
   id: string;
@@ -26,6 +27,7 @@ interface LiquidGlassSidebarProps {
   mobileOpen?: boolean;
   onCloseMobile?: () => void;
   layoutNamespace?: string;
+  showThemeToggle?: boolean;
   userSummary?: {
     name: string;
     subtitle: string;
@@ -34,7 +36,7 @@ interface LiquidGlassSidebarProps {
 }
 
 export const LiquidGlassSidebar: React.FC<LiquidGlassSidebarProps> = ({
-  brandTitle = 'FarmBridge.',
+  brandTitle = 'FarmBridge',
   sectionTitle = 'HUB NAVIGATION',
   items,
   activeId,
@@ -44,24 +46,25 @@ export const LiquidGlassSidebar: React.FC<LiquidGlassSidebarProps> = ({
   mobileOpen = false,
   onCloseMobile,
   layoutNamespace = 'hub-sidebar',
+  showThemeToggle = false,
   userSummary
 }) => {
   const prefersReducedMotion = useReducedMotion();
 
   const renderSidebarBody = (inMobileDrawer: boolean) => (
-    <div className="flex flex-col h-full justify-between p-4 text-white">
-      <div className="space-y-5">
+    <div className="flex flex-col h-full justify-between p-4 text-[#16181D] dark:text-[#F5F5F7]">
+      <div className="space-y-4">
         {/* Brand Row */}
         <div className="flex items-center justify-between gap-2 px-2 pt-1">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 flex items-center justify-center shrink-0">
               <img
                 src="/assets/farmbridge-logo-white.png"
                 alt="FarmBridge logo"
-                className="w-full h-full object-contain drop-shadow-sm"
+                className="w-full h-full object-contain fb-brand-mark"
               />
             </div>
-            <span className="font-extrabold text-base tracking-tight text-white truncate">
+            <span className="font-bold text-base tracking-tight text-[#16181D] dark:text-[#F5F5F7] truncate">
               {brandTitle}
             </span>
           </div>
@@ -69,7 +72,7 @@ export const LiquidGlassSidebar: React.FC<LiquidGlassSidebarProps> = ({
             <button
               type="button"
               onClick={onCloseMobile}
-              className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white"
+              className="p-1.5 rounded-xl bg-slate-900/6 dark:bg-white/10 hover:bg-slate-900/12 dark:hover:bg-white/18 text-[#525B66] dark:text-[#F5F5F7]"
               aria-label="Close sidebar"
             >
               <X className="w-4 h-4" />
@@ -78,30 +81,32 @@ export const LiquidGlassSidebar: React.FC<LiquidGlassSidebarProps> = ({
         </div>
 
         {userSummary && (
-          <div className="flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-white/8 border border-white/12">
+          <div className="flex items-center gap-3 px-3 py-2.5 rounded-2xl fb-glass-subtle">
             {userSummary.avatar ? (
               <img
                 src={userSummary.avatar}
                 alt={userSummary.name}
-                className="w-9 h-9 rounded-full object-cover border border-[#A8E635]/60 shrink-0"
+                className="w-9 h-9 rounded-full object-cover border border-[#B7E36D]/60 shrink-0"
               />
             ) : (
-              <div className="w-9 h-9 rounded-full bg-[#A8E635]/20 text-[#A8E635] font-bold text-xs flex items-center justify-center shrink-0">
+              <div className="w-9 h-9 rounded-full bg-[#B7E36D]/25 text-[#38765A] dark:text-[#B7E36D] font-bold text-xs flex items-center justify-center shrink-0">
                 {userSummary.name.slice(0, 2).toUpperCase()}
               </div>
             )}
             <div className="min-w-0">
-              <p className="text-[10px] text-[#DFF4E4]/70 uppercase tracking-wider font-semibold">
-                Welcome back
+              <p className="text-[10px] text-[#68717C] dark:text-[#8B929C] uppercase tracking-wider font-semibold">
+                Workspace
               </p>
-              <p className="text-xs font-bold text-white truncate">{userSummary.name}</p>
-              <p className="text-[10px] text-[#A8E635] truncate">{userSummary.subtitle}</p>
+              <p className="text-xs font-bold text-[#16181D] dark:text-[#F5F5F7] truncate">{userSummary.name}</p>
+              <p className="text-[10px] text-[#38765A] dark:text-[#B7E36D] font-medium truncate">
+                {userSummary.subtitle}
+              </p>
             </div>
           </div>
         )}
 
         <div className="space-y-1.5">
-          <div className="px-3 text-[10px] font-extrabold tracking-widest uppercase text-[#DFF4E4]/55">
+          <div className="px-3 text-[10px] font-bold tracking-widest uppercase text-[#68717C] dark:text-[#8B929C]">
             {sectionTitle}
           </div>
 
@@ -117,33 +122,31 @@ export const LiquidGlassSidebar: React.FC<LiquidGlassSidebarProps> = ({
                     onSelect(item.id);
                     if (inMobileDrawer && onCloseMobile) onCloseMobile();
                   }}
-                  className={`relative w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`relative w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl text-xs font-medium transition-colors cursor-pointer ${
                     active
-                      ? 'text-[#062B1F] font-bold'
-                      : 'text-[#DFF4E4]/85 hover:text-white hover:bg-white/8'
+                      ? 'text-[#16181D] font-semibold'
+                      : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/6'
                   }`}
                 >
                   {active && (
                     <motion.span
-                      layoutId={
-                        prefersReducedMotion ? undefined : `${layoutNamespace}-active-pill`
-                      }
+                      layoutId={prefersReducedMotion ? undefined : `${layoutNamespace}-active-pill`}
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-2xl bg-linear-to-r from-[#A8E635] via-[#9EE233] to-[#68C42F] shadow-lg shadow-[#A8E635]/25 border border-white/55"
+                      className="absolute inset-0 rounded-2xl bg-gradient-to-b from-[#D4F394]/95 via-[#B7E36D] to-[#A2D450]/95 border border-white/65 shadow-[0_8px_18px_-8px_rgba(132,184,52,0.52),inset_0_1.5px_0_rgba(255,255,255,0.78)]"
                     />
                   )}
                   <span className="relative z-10 flex items-center gap-2.5 min-w-0">
-                    <span className={active ? 'text-[#062B1F]' : 'text-[#A8E635]'}>
+                    <span className={active ? 'text-[#16181D]' : 'text-[#525B66] dark:text-[#A1A1AA]'}>
                       {item.icon}
                     </span>
                     <span className="truncate">{item.label}</span>
                   </span>
                   {item.badge !== undefined && Number(item.badge) > 0 && (
                     <span
-                      className={`relative z-10 min-w-5 h-5 px-1.5 rounded-full text-[10px] font-extrabold flex items-center justify-center tabular-nums ${
+                      className={`relative z-10 min-w-5 h-5 px-1.5 rounded-full text-[10px] font-bold flex items-center justify-center tabular-nums ${
                         active
-                          ? 'bg-[#062B1F] text-[#A8E635]'
-                          : 'bg-[#A8E635] text-[#062B1F]'
+                          ? 'bg-[#16181D] text-[#B7E36D]'
+                          : 'bg-[#B7E36D] text-[#16181D]'
                       }`}
                     >
                       {item.badge}
@@ -155,7 +158,7 @@ export const LiquidGlassSidebar: React.FC<LiquidGlassSidebarProps> = ({
           </nav>
 
           {secondaryLinks && secondaryLinks.length > 0 && (
-            <div className="pt-3 mt-3 border-t border-white/12 space-y-1">
+            <div className="pt-3 mt-3 border-t border-slate-900/8 dark:border-white/10 space-y-1">
               {secondaryLinks.map((sec) => (
                 <button
                   key={sec.id}
@@ -165,14 +168,14 @@ export const LiquidGlassSidebar: React.FC<LiquidGlassSidebarProps> = ({
                     onSelect(sec.id);
                     if (inMobileDrawer && onCloseMobile) onCloseMobile();
                   }}
-                  className="w-full flex items-center justify-between gap-2.5 px-3.5 py-2 rounded-2xl text-xs font-medium text-[#DFF4E4]/80 hover:text-white hover:bg-white/8 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between gap-2.5 px-3.5 py-2 rounded-2xl text-xs font-medium text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white hover:bg-slate-900/5 dark:hover:bg-white/6 transition-colors cursor-pointer"
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
-                    <span className="text-[#DFF4E4]/70">{sec.icon}</span>
+                    <span className="text-[#68717C] dark:text-[#8B929C]">{sec.icon}</span>
                     <span className="truncate">{sec.label}</span>
                   </span>
                   {sec.badge !== undefined && Number(sec.badge) > 0 && (
-                    <span className="min-w-5 h-5 px-1.5 rounded-full bg-white/16 text-[#A8E635] text-[10px] font-bold flex items-center justify-center tabular-nums">
+                    <span className="min-w-5 h-5 px-1.5 rounded-full bg-[#B7E36D]/25 text-[#38765A] dark:text-[#B7E36D] text-[10px] font-bold flex items-center justify-center tabular-nums">
                       {sec.badge}
                     </span>
                   )}
@@ -183,8 +186,9 @@ export const LiquidGlassSidebar: React.FC<LiquidGlassSidebarProps> = ({
         </div>
       </div>
 
-      {footerAction && (
-        <div className="pt-4 mt-4 border-t border-white/12">
+      <div className="pt-4 mt-4 border-t border-slate-900/8 dark:border-white/10 space-y-2.5">
+        {showThemeToggle && <ThemeToggle />}
+        {footerAction && (
           <button
             id={footerAction.id}
             type="button"
@@ -192,29 +196,27 @@ export const LiquidGlassSidebar: React.FC<LiquidGlassSidebarProps> = ({
               footerAction.onClick();
               if (inMobileDrawer && onCloseMobile) onCloseMobile();
             }}
-            className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/8 hover:bg-white/15 border border-white/18 text-xs font-semibold text-white transition-colors cursor-pointer"
+            className="fb-btn-glass w-full flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs font-semibold cursor-pointer"
           >
             {footerAction.icon}
             <span>{footerAction.label}</span>
           </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 
   return (
     <>
-      {/* Desktop Sticky Liquid Glass Forest Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0">
-        <div className="lg-glass-dark rounded-3xl sticky top-20 min-h-[640px] max-h-[calc(100vh-6rem)] overflow-y-auto">
+        <div className="fb-sidebar rounded-3xl sticky top-20 min-h-[600px] max-h-[calc(100vh-6rem)] overflow-y-auto">
           {renderSidebarBody(false)}
         </div>
       </aside>
 
-      {/* Mobile Slide-Over Liquid Glass Sidebar */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-50 lg:hidden bg-[#062B1F]/70 backdrop-blur-sm flex"
+          className="fixed inset-0 z-50 lg:hidden bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm flex"
           onClick={onCloseMobile}
         >
           <motion.div
@@ -223,7 +225,7 @@ export const LiquidGlassSidebar: React.FC<LiquidGlassSidebarProps> = ({
             exit={{ x: -280 }}
             transition={{ type: 'spring', stiffness: 380, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-[min(82vw,288px)] h-full bg-[#062B1F]/95 backdrop-blur-2xl border-r border-white/20 overflow-y-auto shadow-2xl"
+            className="fb-glass-elevated w-[min(82vw,288px)] h-full rounded-r-3xl border-l-0 overflow-y-auto"
           >
             {renderSidebarBody(true)}
           </motion.div>

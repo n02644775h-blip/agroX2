@@ -1,7 +1,7 @@
 {
-  "totalQueries": 27,
+  "totalQueries": 30,
   "languageBreakdown": {
-    "en": 23,
+    "en": 26,
     "sn": 2,
     "nd": 2
   },
@@ -19,7 +19,9 @@
     "Soil Science": 4,
     "Crop Production": 1,
     "Wheat Production": 1,
-    "Agricultural Pests and Diseases": 2
+    "Agricultural Pests and Diseases": 2,
+    "Conservation Agriculture": 1,
+    "Maize Production": 2
   },
   "feedback": [],
   "unansweredQuestions": [

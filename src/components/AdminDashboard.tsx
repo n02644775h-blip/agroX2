@@ -42,6 +42,7 @@ import {
 import { db } from '../firebase/config';
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { sanitizeForFirestore, useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { uploadMediaAsset } from '../services/firebaseStorage';
 import { getAdLifecycle, getAdStatusBadgeMeta, formatAdDate } from '../utils/adLifecycle';
 import {
@@ -117,6 +118,8 @@ type AdminTabId =
 
 export const AdminDashboard: React.FC = () => {
   const { user: adminUser, updateUserProfile } = useAuth();
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
   const [stats, setStats] = useState<any>(null);
   const [users, setUsers] = useState<User[]>([]);
   const [signupStats, setSignupStats] = useState<FirebaseSignupStats | null>(null);
@@ -869,13 +872,13 @@ export const AdminDashboard: React.FC = () => {
     <div className="flex flex-col lg:flex-row gap-6 pb-16">
       {/* Toast Notification */}
       {syncToast && (
-        <div className="fixed bottom-24 right-4 left-4 sm:left-auto sm:right-6 md:bottom-6 z-50 lg-glass-dark text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-[#A8E635]/40 flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-[#A8E635] shrink-0" />
+        <div className="fixed bottom-24 right-4 left-4 sm:left-auto sm:right-6 md:bottom-6 z-50 fb-glass-elevated text-[#16181D] dark:text-[#F5F5F7] text-xs font-semibold px-4 py-3 rounded-2xl border border-[#B7E36D]/50 flex items-center gap-2">
+          <Sparkles className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
           <span>{syncToast}</span>
         </div>
       )}
 
-      {/* Left Deep Forest Liquid Glass Sidebar */}
+      {/* Left Liquid Glass Sidebar */}
       <LiquidGlassSidebar
         brandTitle="FarmBridge Admin"
         sectionTitle="GOVERNANCE HUB"
@@ -884,6 +887,7 @@ export const AdminDashboard: React.FC = () => {
         onSelect={(id) => setActiveTab(id as AdminTabId)}
         mobileOpen={mobileSidebarOpen}
         onCloseMobile={() => setMobileSidebarOpen(false)}
+        showThemeToggle={true}
         layoutNamespace="admin-sidebar"
         userSummary={{
           name: adminUser?.name || 'Administrator',
@@ -892,7 +896,7 @@ export const AdminDashboard: React.FC = () => {
         }}
         footerAction={{
           label: 'Edit Avatar',
-          icon: <Camera className="w-4 h-4 text-[#A8E635]" />,
+          icon: <Camera className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />,
           onClick: handleOpenAdminAvatarModal,
           id: 'admin-sidebar-avatar-btn'
         }}
@@ -907,15 +911,15 @@ export const AdminDashboard: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setMobileSidebarOpen(true)}
-                className="lg:hidden p-2 rounded-xl bg-[#062B1F] text-[#A8E635] cursor-pointer shrink-0"
+                className="lg:hidden p-2 rounded-xl fb-btn-glass text-[#16181D] dark:text-[#F5F5F7] cursor-pointer shrink-0"
                 aria-label="Open admin navigation"
               >
                 <Menu className="w-4 h-4" />
               </button>
               <div className="flex items-center gap-2 min-w-0">
-                <Database className="w-4 h-4 text-[#145A38] shrink-0" />
+                <Database className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                 <div className="min-w-0">
-                  <div className="text-xs font-extrabold text-[#062B1F] truncate">
+                  <div className="text-xs font-extrabold text-[#16181D] dark:text-[#F5F5F7] truncate">
                     {isLiveConnected ? 'Live Cloud Firestore Stream' : 'Sync Reconnecting'}
                     {lastSyncTime ? ` · Updated ${lastSyncTime}` : ''}
                   </div>
@@ -932,7 +936,7 @@ export const AdminDashboard: React.FC = () => {
                   onClick={handleSeedDefaultUsersToFirebase}
                   disabled={isSeedingUsers}
                 >
-                  <UserPlus className="w-3.5 h-3.5 text-[#145A38]" />
+                  <UserPlus className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                   <span>{isSeedingUsers ? 'Seeding...' : 'Populate Verified Users'}</span>
                 </LiquidGlassButton>
               )}
@@ -944,7 +948,7 @@ export const AdminDashboard: React.FC = () => {
                 onClick={handleManualSync}
                 disabled={isManualSyncing}
               >
-                <RefreshCw className={`w-3.5 h-3.5 text-[#145A38] ${isManualSyncing ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] ${isManualSyncing ? 'animate-spin' : ''}`} />
                 <span>{isManualSyncing ? 'Syncing...' : 'Force Sync'}</span>
               </LiquidGlassButton>
 
@@ -962,14 +966,21 @@ export const AdminDashboard: React.FC = () => {
           </div>
         </LiquidGlassCard>
 
-        {/* Sunrise Panorama Executive Banner + Frosted KPI Strip */}
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-white/35">
+        {/* Sunrise Panorama Executive Banner + Near-Transparent Liquid Glass KPI Strip */}
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden fb-glass">
           <img
             src={heroFarmlandSunrise}
             alt="Agricultural overview landscape"
-            className="absolute inset-0 w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover object-right opacity-90 dark:opacity-55"
           />
-          <div className="absolute inset-0 bg-linear-to-br from-[#062B1F]/92 via-[#0B3D2B]/84 to-[#145A38]/76" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-white/64 via-white/40 to-white/12 dark:from-[#101114]/84 dark:via-[#101114]/58 dark:to-black/26 backdrop-blur-[2px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/45 via-transparent to-transparent dark:from-white/10"
+          />
 
           <div className="relative z-10 p-4 sm:p-8 space-y-4 sm:space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
@@ -982,27 +993,27 @@ export const AdminDashboard: React.FC = () => {
                     }
                     alt={adminUser?.name || 'Admin'}
                     referrerPolicy="no-referrer"
-                    className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-[#A8E635] shadow-lg"
+                    className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl object-cover border-2 border-[#B7E36D] shadow-lg"
                   />
                   <button
                     id="admin-avatar-overlay-btn"
                     type="button"
                     onClick={handleOpenAdminAvatarModal}
-                    className="absolute inset-0 bg-black/45 rounded-2xl flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                    className="absolute inset-0 bg-black/50 rounded-2xl flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                     title="Edit Admin Profile Picture"
                   >
                     <Camera className="w-5 h-5" />
                   </button>
                 </div>
                 <div className="space-y-1 min-w-0">
-                  <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#A8E635]">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-[#275E44] dark:text-[#B7E36D] drop-shadow-[0_1px_1px_rgba(255,255,255,0.7)] dark:drop-shadow-none">
                     <ShieldCheck className="w-4 h-4 shrink-0" />
                     <span>Platform Administration &amp; Governance</span>
                   </div>
-                  <h1 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+                  <h1 className="text-xl sm:text-3xl font-extrabold text-[#0D1117] dark:text-white tracking-tight drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)] dark:drop-shadow-none">
                     FarmBridge Executive Controls
                   </h1>
-                  <p className="text-xs text-[#DFF4E4]/85 line-clamp-2 sm:line-clamp-none">
+                  <p className="text-xs font-medium text-[#1F2732] dark:text-white/85 line-clamp-2 sm:line-clamp-none drop-shadow-[0_1px_1px_rgba(255,255,255,0.65)] dark:drop-shadow-none">
                     Signed in as <strong>{adminUser?.name || 'Administrator'}</strong> · Live Firebase analytics, ad governance, and official broadcasts.
                   </p>
                 </div>
@@ -1016,7 +1027,7 @@ export const AdminDashboard: React.FC = () => {
                   size="xs"
                   onClick={handleOpenAdminAvatarModal}
                 >
-                  <Camera className="w-3.5 h-3.5 text-[#A8E635]" />
+                  <Camera className="w-3.5 h-3.5 text-[#275E44] dark:text-[#B7E36D]" />
                   <span>Edit Picture</span>
                 </LiquidGlassButton>
                 <LiquidGlassButton
@@ -1031,44 +1042,44 @@ export const AdminDashboard: React.FC = () => {
               </div>
             </div>
 
-            {/* Frosted Glass Metrics Strip */}
+            {/* Translucent Liquid Glass Metrics Strip */}
             <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-2 sm:gap-3">
-              <div className="lg-glass-frosted rounded-xl sm:rounded-2xl p-3 sm:p-4 text-white tabular-nums">
-                <div className="text-[10px] sm:text-[11px] font-semibold text-[#DFF4E4]/80">Total Signups</div>
-                <div className="text-xl sm:text-2xl font-black text-white mt-0.5 sm:mt-1">{totalSignups}</div>
-                <div className="text-[10px] sm:text-[11px] text-[#A8E635] font-semibold mt-0.5">
+              <div className="fb-glass-subtle dark:bg-[#181A1E]/55! rounded-xl sm:rounded-2xl p-3 sm:p-4 tabular-nums">
+                <div className="text-[10px] sm:text-[11px] font-semibold text-[#2B3440] dark:text-white/75">Total Signups</div>
+                <div className="text-xl sm:text-2xl font-black text-[#0D1117] dark:text-white mt-0.5 sm:mt-1">{totalSignups}</div>
+                <div className="text-[10px] sm:text-[11px] text-[#275E44] dark:text-[#B7E36D] font-bold mt-0.5">
                   +{signupsToday} today · +{signupsThisWeek} wk
                 </div>
               </div>
 
-              <div className="lg-glass-frosted rounded-xl sm:rounded-2xl p-3 sm:p-4 text-white tabular-nums">
-                <div className="text-[10px] sm:text-[11px] font-semibold text-[#DFF4E4]/80">Producers</div>
-                <div className="text-xl sm:text-2xl font-black text-white mt-0.5 sm:mt-1">{farmersCount}</div>
-                <div className="text-[10px] sm:text-[11px] text-[#DFF4E4]/70 mt-0.5">Farmers &amp; Suppliers</div>
+              <div className="fb-glass-subtle dark:bg-[#181A1E]/55! rounded-xl sm:rounded-2xl p-3 sm:p-4 tabular-nums">
+                <div className="text-[10px] sm:text-[11px] font-semibold text-[#2B3440] dark:text-white/75">Producers</div>
+                <div className="text-xl sm:text-2xl font-black text-[#0D1117] dark:text-white mt-0.5 sm:mt-1">{farmersCount}</div>
+                <div className="text-[10px] sm:text-[11px] text-[#475569] dark:text-white/70 mt-0.5">Farmers &amp; Suppliers</div>
               </div>
 
-              <div className="lg-glass-frosted rounded-xl sm:rounded-2xl p-3 sm:p-4 text-white tabular-nums">
-                <div className="text-[10px] sm:text-[11px] font-semibold text-[#DFF4E4]/80">Buyers</div>
-                <div className="text-xl sm:text-2xl font-black text-white mt-0.5 sm:mt-1">{buyersCount}</div>
-                <div className="text-[10px] sm:text-[11px] text-[#DFF4E4]/70 mt-0.5">Active Accounts</div>
+              <div className="fb-glass-subtle dark:bg-[#181A1E]/55! rounded-xl sm:rounded-2xl p-3 sm:p-4 tabular-nums">
+                <div className="text-[10px] sm:text-[11px] font-semibold text-[#2B3440] dark:text-white/75">Buyers</div>
+                <div className="text-xl sm:text-2xl font-black text-[#0D1117] dark:text-white mt-0.5 sm:mt-1">{buyersCount}</div>
+                <div className="text-[10px] sm:text-[11px] text-[#475569] dark:text-white/70 mt-0.5">Active Accounts</div>
               </div>
 
-              <div className="lg-glass-frosted rounded-xl sm:rounded-2xl p-3 sm:p-4 text-white tabular-nums">
-                <div className="text-[10px] sm:text-[11px] font-semibold text-[#DFF4E4]/80">Ad Requests</div>
-                <div className="text-xl sm:text-2xl font-black text-[#F4D35E] mt-0.5 sm:mt-1">{adRequests.length}</div>
-                <div className="text-[10px] sm:text-[11px] text-[#DFF4E4]/75 mt-0.5">{pendingAdsCount} pending</div>
+              <div className="fb-glass-subtle dark:bg-[#181A1E]/55! rounded-xl sm:rounded-2xl p-3 sm:p-4 tabular-nums">
+                <div className="text-[10px] sm:text-[11px] font-semibold text-[#2B3440] dark:text-white/75">Ad Requests</div>
+                <div className="text-xl sm:text-2xl font-black text-amber-700 dark:text-[#F4D35E] mt-0.5 sm:mt-1">{adRequests.length}</div>
+                <div className="text-[10px] sm:text-[11px] text-[#475569] dark:text-white/70 mt-0.5">{pendingAdsCount} pending</div>
               </div>
 
-              <div className="lg-glass-frosted rounded-xl sm:rounded-2xl p-3 sm:p-4 text-white tabular-nums">
-                <div className="text-[10px] sm:text-[11px] font-semibold text-[#DFF4E4]/80">Products</div>
-                <div className="text-xl sm:text-2xl font-black text-white mt-0.5 sm:mt-1">{products.length}</div>
-                <div className="text-[10px] sm:text-[11px] text-[#DFF4E4]/70 mt-0.5">Listed Produce</div>
+              <div className="fb-glass-subtle dark:bg-[#181A1E]/55! rounded-xl sm:rounded-2xl p-3 sm:p-4 tabular-nums">
+                <div className="text-[10px] sm:text-[11px] font-semibold text-[#2B3440] dark:text-white/75">Products</div>
+                <div className="text-xl sm:text-2xl font-black text-[#0D1117] dark:text-white mt-0.5 sm:mt-1">{products.length}</div>
+                <div className="text-[10px] sm:text-[11px] text-[#475569] dark:text-white/70 mt-0.5">Listed Produce</div>
               </div>
 
-              <div className="lg-glass-frosted rounded-xl sm:rounded-2xl p-3 sm:p-4 text-white tabular-nums">
-                <div className="text-[10px] sm:text-[11px] font-semibold text-[#DFF4E4]/80">Reports</div>
-                <div className="text-xl sm:text-2xl font-black text-rose-300 mt-0.5 sm:mt-1">{pendingReportsCount}</div>
-                <div className="text-[10px] sm:text-[11px] text-[#DFF4E4]/70 mt-0.5">Needs Review</div>
+              <div className="fb-glass-subtle dark:bg-[#181A1E]/55! rounded-xl sm:rounded-2xl p-3 sm:p-4 tabular-nums">
+                <div className="text-[10px] sm:text-[11px] font-semibold text-[#2B3440] dark:text-white/75">Reports</div>
+                <div className="text-xl sm:text-2xl font-black text-rose-700 dark:text-rose-300 mt-0.5 sm:mt-1">{pendingReportsCount}</div>
+                <div className="text-[10px] sm:text-[11px] text-[#475569] dark:text-white/70 mt-0.5">Needs Review</div>
               </div>
             </div>
           </div>
@@ -1083,14 +1094,14 @@ export const AdminDashboard: React.FC = () => {
               onClick={() => setActiveTab(tab.id as AdminTabId)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 shrink-0 transition-all cursor-pointer ${
                 activeTab === tab.id
-                  ? 'lg-cta-lime text-[#062B1F]'
-                  : 'lg-glass-light text-[#0B3D2B]'
+                  ? 'fb-btn-accent text-[#16181D]'
+                  : 'fb-glass-subtle text-[#525B66] dark:text-[#A1A1AA]'
               }`}
             >
               {tab.icon}
               <span>{tab.label}</span>
               {tab.badge !== undefined && Number(tab.badge) > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#062B1F] text-[#A8E635] tabular-nums">
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#16181D] text-[#B7E36D] tabular-nums">
                   {tab.badge}
                 </span>
               )}
@@ -1105,26 +1116,33 @@ export const AdminDashboard: React.FC = () => {
               <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 space-y-3 sm:space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h3 className="font-extrabold text-[#062B1F] text-base">Firebase User Signups Timeline</h3>
-                    <p className="text-xs text-[#0B3D2B]/70">Live breakdown of farmer vs buyer registrations</p>
+                    <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base">Firebase User Signups Timeline</h3>
+                    <p className="text-xs text-[#525B66] dark:text-[#A1A1AA]">Live breakdown of farmer vs buyer registrations</p>
                   </div>
-                  <div className="flex items-center gap-3 text-xs font-semibold text-[#062B1F] shrink-0">
+                  <div className="flex items-center gap-3 text-xs font-semibold text-[#16181D] dark:text-[#F5F5F7] shrink-0">
                     <span>Farmers</span>
                     <span aria-hidden="true">·</span>
-                    <span className="text-[#145A38]">Buyers</span>
+                    <span className="text-[#38765A] dark:text-[#B7E36D]">Buyers</span>
                   </div>
                 </div>
                 <div className="h-52 sm:h-64 w-full pt-1">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={signupStats?.signupsByMonth || stats?.volumeChart || []}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(6,43,31,0.08)" />
-                      <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#0B3D2B' }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fontSize: 11, fill: '#0B3D2B' }} axisLine={false} tickLine={false} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'} />
+                      <XAxis dataKey="month" tick={{ fontSize: 11, fill: isDark ? '#A1A1AA' : '#525B66' }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fontSize: 11, fill: isDark ? '#A1A1AA' : '#525B66' }} axisLine={false} tickLine={false} />
                       <Tooltip
-                        contentStyle={{ backgroundColor: '#062B1F', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', fontSize: '12px' }}
+                        contentStyle={{
+                          backgroundColor: isDark ? 'rgba(24, 26, 30, 0.84)' : 'rgba(255, 255, 255, 0.78)',
+                          backdropFilter: 'blur(16px)',
+                          borderRadius: '14px',
+                          border: isDark ? '1px solid rgba(255,255,255,0.18)' : '1px solid rgba(255,255,255,0.88)',
+                          color: isDark ? '#F5F7FA' : '#0D1117',
+                          fontSize: '12px'
+                        }}
                       />
-                      <Bar dataKey="farmers" fill="#145A38" name="Farmers" radius={[6, 6, 0, 0]} />
-                      <Bar dataKey="buyers" fill="#A8E635" name="Buyers" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="farmers" fill={isDark ? '#38765A' : '#16181D'} name="Farmers" radius={[6, 6, 0, 0]} />
+                      <Bar dataKey="buyers" fill="#B7E36D" name="Buyers" radius={[6, 6, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -1133,24 +1151,31 @@ export const AdminDashboard: React.FC = () => {
               <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 space-y-3 sm:space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h3 className="font-extrabold text-[#062B1F] text-base">Marketplace Transaction Volume ($)</h3>
-                    <p className="text-xs text-[#0B3D2B]/70">Gross transaction turnover through farm-gate sales</p>
+                    <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base">Marketplace Transaction Volume ($)</h3>
+                    <p className="text-xs text-[#525B66] dark:text-[#A1A1AA]">Gross transaction turnover through farm-gate sales</p>
                   </div>
-                  <span className="text-xs font-bold text-[#062B1F] bg-[#DFF4E4] px-2.5 sm:px-3 py-1 rounded-full border border-[#145A38]/20 tabular-nums shrink-0">
+                  <span className="text-xs font-bold text-[#38765A] dark:text-[#B7E36D] bg-[#B7E36D]/20 px-2.5 sm:px-3 py-1 rounded-full border border-[#B7E36D]/35 tabular-nums shrink-0">
                     GMV: ${Number(stats?.totalVolume || 0).toFixed(2)}
                   </span>
                 </div>
                 <div className="h-52 sm:h-64 w-full pt-1">
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart data={stats?.volumeChart || []}>
-                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(6,43,31,0.08)" />
-                      <XAxis dataKey="month" tick={{ fontSize: 11, fill: '#0B3D2B' }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fontSize: 11, fill: '#0B3D2B' }} axisLine={false} tickLine={false} tickFormatter={v => `$${v}`} />
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'} />
+                      <XAxis dataKey="month" tick={{ fontSize: 11, fill: isDark ? '#A1A1AA' : '#525B66' }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fontSize: 11, fill: isDark ? '#A1A1AA' : '#525B66' }} axisLine={false} tickLine={false} tickFormatter={v => `$${v}`} />
                       <Tooltip
-                        contentStyle={{ backgroundColor: '#062B1F', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', fontSize: '12px' }}
+                        contentStyle={{
+                          backgroundColor: isDark ? 'rgba(24, 26, 30, 0.84)' : 'rgba(255, 255, 255, 0.78)',
+                          backdropFilter: 'blur(16px)',
+                          borderRadius: '14px',
+                          border: isDark ? '1px solid rgba(255,255,255,0.18)' : '1px solid rgba(255,255,255,0.88)',
+                          color: isDark ? '#F5F7FA' : '#0D1117',
+                          fontSize: '12px'
+                        }}
                         formatter={(val: number) => [`$${val}`, 'Gross Sales']}
                       />
-                      <Line type="monotone" dataKey="volume" stroke="#145A38" strokeWidth={3} dot={{ r: 4, fill: '#A8E635', stroke: '#062B1F' }} />
+                      <Line type="monotone" dataKey="volume" stroke={isDark ? '#B7E36D' : '#38765A'} strokeWidth={3} dot={{ r: 4, fill: '#B7E36D', stroke: isDark ? '#181A1E' : '#16181D' }} />
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
@@ -1160,13 +1185,13 @@ export const AdminDashboard: React.FC = () => {
             <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-[#145A38]" />
-                  <h3 className="font-extrabold text-[#062B1F] text-base">Live Real-Time Signups Stream</h3>
+                  <Sparkles className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D]" />
+                  <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base">Live Real-Time Signups Stream</h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveTab('users')}
-                  className="text-xs font-bold text-[#145A38] hover:text-[#062B1F] flex items-center gap-1 cursor-pointer tabular-nums"
+                  className="text-xs font-bold text-[#38765A] dark:text-[#B7E36D] hover:underline flex items-center gap-1 cursor-pointer tabular-nums"
                 >
                   <span>View all ({users.length})</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1174,10 +1199,10 @@ export const AdminDashboard: React.FC = () => {
               </div>
 
               {users.length === 0 ? (
-                <div className="text-center py-10 border border-dashed border-[#062B1F]/15 rounded-2xl p-6 space-y-3">
-                  <Users className="w-10 h-10 text-[#145A38]/40 mx-auto" />
-                  <div className="text-sm font-bold text-[#062B1F]">No registered signups recorded yet in Firestore</div>
-                  <p className="text-xs text-[#0B3D2B]/70 max-w-md mx-auto">
+                <div className="text-center py-10 border border-dashed border-slate-300 dark:border-white/15 rounded-2xl p-6 space-y-3">
+                  <Users className="w-10 h-10 text-[#68717C] dark:text-[#8B929C] mx-auto" />
+                  <div className="text-sm font-bold text-[#16181D] dark:text-[#F5F5F7]">No registered signups recorded yet in Firestore</div>
+                  <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] max-w-md mx-auto">
                     New registrations via the Login/Signup modal will appear here instantly in real-time.
                   </p>
                   <LiquidGlassButton
@@ -1196,28 +1221,28 @@ export const AdminDashboard: React.FC = () => {
                   {users.slice(0, 6).map(u => (
                     <div
                       key={u.id}
-                      className="p-3.5 rounded-2xl border border-white/80 bg-white/70 flex items-start gap-3 hover:bg-white/90 transition-colors"
+                      className="p-3.5 rounded-2xl fb-glass-subtle flex items-start gap-3 hover:border-[#B7E36D]/45 transition-colors"
                     >
                       <img
                         src={u.avatar}
                         alt={u.name}
                         referrerPolicy="no-referrer"
-                        className="w-10 h-10 rounded-full object-cover bg-[#DFF4E4] shrink-0"
+                        className="w-10 h-10 rounded-full object-cover bg-slate-200 dark:bg-white/10 shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-1">
-                          <div className="font-bold text-[#062B1F] text-xs truncate">{u.name}</div>
-                          <span className="px-2 py-0.5 rounded-full font-extrabold text-[9px] uppercase bg-[#DFF4E4] text-[#062B1F]">
+                          <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs truncate">{u.name}</div>
+                          <span className="px-2 py-0.5 rounded-full font-extrabold text-[9px] uppercase bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D]">
                             {u.role === 'fodder_supplier' ? 'Fodder Supplier' : u.role}
                           </span>
                         </div>
-                        <div className="text-[11px] text-[#0B3D2B]/70 truncate">{u.email}</div>
+                        <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] truncate">{u.email}</div>
                         {u.farmerProfile?.farmName && (
-                          <div className="text-[10px] font-semibold text-[#145A38] truncate mt-0.5">
+                          <div className="text-[10px] font-semibold text-[#38765A] dark:text-[#B7E36D] truncate mt-0.5">
                             {u.farmerProfile.farmName}
                           </div>
                         )}
-                        <div className="text-[10px] text-[#0B3D2B]/55 mt-1 flex items-center justify-between">
+                        <div className="text-[10px] text-[#68717C] dark:text-[#8B929C] mt-1 flex items-center justify-between">
                           <span>{u.location?.city || 'Harare'}</span>
                           <span className="tabular-nums">
                             {u.createdAt ? new Date(u.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'Recent'}
@@ -1238,18 +1263,18 @@ export const AdminDashboard: React.FC = () => {
             <LiquidGlassCard variant="light" className="p-3.5 sm:p-4">
               <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-4">
                 <div className="flex-1 w-full relative">
-                  <Search className="w-4 h-4 text-[#0B3D2B]/45 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#68717C] dark:text-[#8B929C] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={userSearch}
                     onChange={e => setUserSearch(e.target.value)}
                     placeholder="Search registered users by name, email, farm, phone, city..."
-                    className="w-full pl-9 pr-4 py-2 rounded-xl bg-white/85 border border-[#062B1F]/12 text-base sm:text-xs text-[#062B1F] focus:outline-hidden focus:ring-2 focus:ring-[#145A38]/25"
+                    className="w-full pl-9 pr-4 py-2 rounded-xl fb-input text-base sm:text-xs"
                   />
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
-                  <div className="flex items-center bg-white/65 p-1 rounded-xl text-xs overflow-x-auto no-scrollbar max-w-full border border-white/80">
+                  <div className="flex items-center fb-glass-subtle p-1 rounded-xl text-xs overflow-x-auto no-scrollbar max-w-full">
                     {(['all', 'farmer', 'fodder_supplier', 'buyer', 'admin'] as const).map(role => (
                       <button
                         key={role}
@@ -1257,8 +1282,8 @@ export const AdminDashboard: React.FC = () => {
                         onClick={() => setUserRoleFilter(role)}
                         className={`px-3 py-1 rounded-lg font-bold capitalize transition-colors cursor-pointer whitespace-nowrap ${
                           userRoleFilter === role
-                            ? 'bg-[#062B1F] text-[#A8E635] shadow-xs'
-                            : 'text-[#0B3D2B]/75 hover:text-[#062B1F]'
+                            ? 'bg-[#16181D] dark:bg-[#B7E36D] text-[#B7E36D] dark:text-[#101114] shadow-xs'
+                            : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7]'
                         }`}
                       >
                         {role === 'all' ? 'All Roles' : role === 'fodder_supplier' ? 'Fodder Supplier' : role}
@@ -1266,7 +1291,7 @@ export const AdminDashboard: React.FC = () => {
                     ))}
                   </div>
 
-                  <div className="flex items-center bg-white/65 p-1 rounded-xl text-xs overflow-x-auto no-scrollbar max-w-full border border-white/80">
+                  <div className="flex items-center fb-glass-subtle p-1 rounded-xl text-xs overflow-x-auto no-scrollbar max-w-full">
                     {(['all', 'active', 'suspended'] as const).map(st => (
                       <button
                         key={st}
@@ -1274,8 +1299,8 @@ export const AdminDashboard: React.FC = () => {
                         onClick={() => setUserStatusFilter(st)}
                         className={`px-2.5 py-1 rounded-lg font-bold capitalize transition-colors cursor-pointer whitespace-nowrap ${
                           userStatusFilter === st
-                            ? 'bg-[#145A38] text-white shadow-xs'
-                            : 'text-[#0B3D2B]/75 hover:text-[#062B1F]'
+                            ? 'bg-[#16181D] dark:bg-[#B7E36D] text-white dark:text-[#101114] shadow-xs'
+                            : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7]'
                         }`}
                       >
                         {st}
@@ -1283,7 +1308,7 @@ export const AdminDashboard: React.FC = () => {
                     ))}
                   </div>
 
-                  <div className="flex items-center bg-white/65 p-1 rounded-xl text-xs overflow-x-auto no-scrollbar max-w-full border border-white/80">
+                  <div className="flex items-center fb-glass-subtle p-1 rounded-xl text-xs overflow-x-auto no-scrollbar max-w-full">
                     {[
                       { id: 'all', label: 'All Time' },
                       { id: 'today', label: 'Today (24h)' },
@@ -1295,8 +1320,8 @@ export const AdminDashboard: React.FC = () => {
                         onClick={() => setUserTimeFilter(t.id as any)}
                         className={`px-3 py-1 rounded-lg font-bold transition-colors cursor-pointer whitespace-nowrap ${
                           userTimeFilter === t.id
-                            ? 'bg-[#062B1F] text-[#A8E635] shadow-xs'
-                            : 'text-[#0B3D2B]/75 hover:text-[#062B1F]'
+                            ? 'bg-[#16181D] dark:bg-[#B7E36D] text-[#B7E36D] dark:text-[#101114] shadow-xs'
+                            : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7]'
                         }`}
                       >
                         {t.label}
@@ -1308,23 +1333,23 @@ export const AdminDashboard: React.FC = () => {
             </LiquidGlassCard>
 
             <LiquidGlassCard variant="light" className="overflow-hidden p-0">
-              <div className="p-3.5 sm:p-4 border-b border-[#062B1F]/10 flex flex-wrap items-center justify-between gap-2">
+              <div className="p-3.5 sm:p-4 border-b border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[#145A38]" />
-                  <h3 className="font-extrabold text-[#062B1F] text-sm tabular-nums">
+                  <Users className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
+                  <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm tabular-nums">
                     Registered Accounts ({filteredUsers.length})
                   </h3>
                 </div>
-                <span className="text-[11px] sm:text-xs text-[#0B3D2B]/65 font-medium">
+                <span className="text-[11px] sm:text-xs text-[#68717C] dark:text-[#8B929C] font-medium">
                   Live stream updating from Firestore
                 </span>
               </div>
 
               {filteredUsers.length === 0 ? (
                 <div className="text-center py-12 sm:py-16 p-5 sm:p-6 space-y-3">
-                  <Users className="w-12 h-12 text-[#145A38]/35 mx-auto" />
-                  <h4 className="font-bold text-[#062B1F] text-base">No matching signups found</h4>
-                  <p className="text-xs text-[#0B3D2B]/65 max-w-sm mx-auto">
+                  <Users className="w-12 h-12 text-[#68717C] dark:text-[#8B929C] mx-auto" />
+                  <h4 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-base">No matching signups found</h4>
+                  <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] max-w-sm mx-auto">
                     {users.length === 0
                       ? 'No user documents currently exist in Firestore collection "users".'
                       : 'Try clearing your search query or adjusting role/date filters.'}
@@ -1345,7 +1370,7 @@ export const AdminDashboard: React.FC = () => {
               ) : (
                 <>
                   {/* Mobile Card List */}
-                  <div className="md:hidden divide-y divide-[#062B1F]/10">
+                  <div className="md:hidden divide-y divide-slate-200/80 dark:divide-white/10">
                     {filteredUsers.map(u => (
                       <div key={u.id} className="p-3.5 space-y-2.5 text-xs">
                         <div className="flex items-start justify-between gap-2.5">
@@ -1354,23 +1379,23 @@ export const AdminDashboard: React.FC = () => {
                               src={u.avatar}
                               alt={u.name}
                               referrerPolicy="no-referrer"
-                              className="w-9 h-9 rounded-full object-cover bg-[#DFF4E4] shrink-0"
+                              className="w-9 h-9 rounded-full object-cover bg-slate-200 dark:bg-white/10 shrink-0"
                             />
                             <div className="min-w-0 flex-1">
-                              <div className="font-bold text-[#062B1F] truncate">{u.name}</div>
-                              <div className="text-[11px] text-[#0B3D2B]/65 truncate">{u.email}</div>
-                              {u.phone && <div className="text-[10px] text-[#0B3D2B]/55 tabular-nums">{u.phone}</div>}
+                              <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] truncate">{u.name}</div>
+                              <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] truncate">{u.email}</div>
+                              {u.phone && <div className="text-[10px] text-[#68717C] dark:text-[#8B929C] tabular-nums">{u.phone}</div>}
                             </div>
                           </div>
                           <div className="flex flex-col items-end gap-1 shrink-0">
-                            <span className="px-2 py-0.5 rounded-full font-bold text-[10px] uppercase bg-[#DFF4E4] text-[#062B1F]">
+                            <span className="px-2 py-0.5 rounded-full font-bold text-[10px] uppercase bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D]">
                               {u.role === 'fodder_supplier' ? 'Fodder Supplier' : u.role}
                             </span>
                             <span
                               className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                 u.status === 'active'
-                                  ? 'bg-[#DFF4E4] text-[#145A38]'
-                                  : 'bg-rose-500/15 text-rose-800'
+                                  ? 'bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D]'
+                                  : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
                               }`}
                             >
                               {u.status}
@@ -1378,16 +1403,16 @@ export const AdminDashboard: React.FC = () => {
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#0B3D2B]/75 bg-white/60 px-2.5 py-1.5 rounded-xl">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#525B66] dark:text-[#A1A1AA] fb-glass-subtle px-2.5 py-1.5 rounded-xl">
                           <div className="min-w-0 truncate">
-                            <span className="font-semibold text-[#062B1F]">
+                            <span className="font-semibold text-[#16181D] dark:text-[#F5F5F7]">
                               {u.location?.city || 'Harare'}, {u.location?.province || 'Harare'}
                             </span>
                             {u.farmerProfile?.farmName && (
-                              <span className="text-[#145A38] font-medium"> · {u.farmerProfile.farmName}</span>
+                              <span className="text-[#38765A] dark:text-[#B7E36D] font-medium"> · {u.farmerProfile.farmName}</span>
                             )}
                           </div>
-                          <span className="text-[10px] text-[#0B3D2B]/60 tabular-nums shrink-0">
+                          <span className="text-[10px] text-[#68717C] dark:text-[#8B929C] tabular-nums shrink-0">
                             {u.createdAt
                               ? new Date(u.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
                               : 'Recent'}
@@ -1399,9 +1424,9 @@ export const AdminDashboard: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setEditingFarmer(u)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl font-bold text-xs bg-[#DFF4E4] hover:bg-[#c8ebd0] text-[#062B1F] border border-[#145A38]/20 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl font-bold text-xs bg-[#B7E36D]/20 hover:bg-[#B7E36D]/30 text-[#38765A] dark:text-[#B7E36D] border border-[#B7E36D]/35 transition-colors cursor-pointer"
                             >
-                              <Edit2 className="w-3.5 h-3.5 text-[#145A38]" />
+                              <Edit2 className="w-3.5 h-3.5" />
                               <span>Edit Farmer Info</span>
                             </button>
                           )}
@@ -1410,8 +1435,8 @@ export const AdminDashboard: React.FC = () => {
                             onClick={() => handleToggleUserStatus(u.id, u.status, u.email)}
                             className={`px-3 py-1.5 rounded-xl font-bold text-xs transition-colors cursor-pointer ${
                               u.status === 'active'
-                                ? 'bg-white border border-[#062B1F]/15 hover:bg-white/90 text-[#062B1F]'
-                                : 'bg-[#145A38] hover:bg-[#0B3D2B] text-white'
+                                ? 'fb-btn-glass text-[#16181D] dark:text-[#F5F5F7]'
+                                : 'bg-[#16181D] dark:bg-[#B7E36D] text-white dark:text-[#101114]'
                             }`}
                           >
                             {u.status === 'active' ? 'Suspend' : 'Activate'}
@@ -1420,13 +1445,13 @@ export const AdminDashboard: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleOpenDeleteUserModal(u)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl font-bold text-xs bg-rose-500/10 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-500/25 hover:border-rose-600 transition-colors cursor-pointer ml-auto"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl font-bold text-xs bg-rose-500/12 hover:bg-rose-600 text-rose-700 dark:text-rose-300 hover:text-white border border-rose-500/25 hover:border-rose-600 transition-colors cursor-pointer ml-auto"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               <span>Delete</span>
                             </button>
                           ) : (
-                            <span className="px-2 py-1 rounded-xl text-[10px] font-semibold bg-[#062B1F] text-[#A8E635] ml-auto">
+                            <span className="px-2 py-1 rounded-xl text-[10px] font-semibold bg-[#16181D] dark:bg-[#B7E36D] text-[#B7E36D] dark:text-[#101114] ml-auto">
                               Current Admin
                             </span>
                           )}
@@ -1438,7 +1463,7 @@ export const AdminDashboard: React.FC = () => {
                   {/* Desktop Table */}
                   <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-white/55 text-[#0B3D2B]/70 font-bold uppercase tracking-wider border-b border-[#062B1F]/10">
+                      <thead className="bg-white/35 dark:bg-white/5 text-[#2B3440] dark:text-[#A1A1AA] font-bold uppercase tracking-wider border-b border-white/60 dark:border-white/10">
                         <tr>
                           <th className="px-4 py-3">User &amp; Identity</th>
                           <th className="px-4 py-3">Role</th>
@@ -1448,40 +1473,40 @@ export const AdminDashboard: React.FC = () => {
                           <th className="px-4 py-3 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#062B1F]/8">
+                      <tbody className="divide-y divide-slate-900/6 dark:divide-white/10">
                         {filteredUsers.map(u => (
-                          <tr key={u.id} className="hover:bg-white/55 transition-colors">
+                          <tr key={u.id} className="hover:bg-white/35 dark:hover:bg-white/5 transition-colors">
                             <td className="px-4 py-3">
                               <div className="flex items-center gap-3">
                                 <img
                                   src={u.avatar}
                                   alt={u.name}
                                   referrerPolicy="no-referrer"
-                                  className="w-8 h-8 rounded-full object-cover bg-[#DFF4E4] shrink-0"
+                                  className="w-8 h-8 rounded-full object-cover bg-slate-200 dark:bg-white/10 shrink-0"
                                 />
                                 <div>
-                                  <div className="font-bold text-[#062B1F]">{u.name}</div>
-                                  <div className="text-[11px] text-[#0B3D2B]/65">{u.email}</div>
-                                  {u.phone && <div className="text-[10px] text-[#0B3D2B]/55 tabular-nums">{u.phone}</div>}
+                                  <div className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{u.name}</div>
+                                  <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">{u.email}</div>
+                                  {u.phone && <div className="text-[10px] text-[#68717C] dark:text-[#8B929C] tabular-nums">{u.phone}</div>}
                                 </div>
                               </div>
                             </td>
                             <td className="px-4 py-3">
-                              <span className="px-2.5 py-1 rounded-full font-bold text-[10px] uppercase bg-[#DFF4E4] text-[#062B1F]">
+                              <span className="px-2.5 py-1 rounded-full font-bold text-[10px] uppercase bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D]">
                                 {u.role === 'fodder_supplier' ? 'Fodder Supplier' : u.role}
                               </span>
                             </td>
-                            <td className="px-4 py-3 text-[#0B3D2B]">
-                              <div className="font-semibold text-[#062B1F]">
+                            <td className="px-4 py-3 text-[#525B66] dark:text-[#A1A1AA]">
+                              <div className="font-semibold text-[#16181D] dark:text-[#F5F5F7]">
                                 {u.location?.city || 'Harare'}, {u.location?.province || 'Harare'}
                               </div>
                               {u.farmerProfile?.farmName && (
-                                <div className="text-[11px] text-[#145A38] font-medium">
+                                <div className="text-[11px] text-[#38765A] dark:text-[#B7E36D] font-medium">
                                   {u.farmerProfile.farmName}
                                 </div>
                               )}
                             </td>
-                            <td className="px-4 py-3 text-[#0B3D2B]/70 tabular-nums">
+                            <td className="px-4 py-3 text-[#68717C] dark:text-[#8B929C] tabular-nums">
                               {u.createdAt
                                 ? new Date(u.createdAt).toLocaleString(undefined, {
                                     month: 'short',
@@ -1495,8 +1520,8 @@ export const AdminDashboard: React.FC = () => {
                               <span
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                                   u.status === 'active'
-                                    ? 'bg-[#DFF4E4] text-[#145A38]'
-                                    : 'bg-rose-500/15 text-rose-800'
+                                    ? 'bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D]'
+                                    : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
                                 }`}
                               >
                                 {u.status}
@@ -1509,10 +1534,10 @@ export const AdminDashboard: React.FC = () => {
                                     id={`admin-edit-farmer-${u.id}`}
                                     type="button"
                                     onClick={() => setEditingFarmer(u)}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-xl font-bold text-xs bg-[#DFF4E4] hover:bg-[#c8ebd0] text-[#062B1F] border border-[#145A38]/20 transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-xl font-bold text-xs bg-[#B7E36D]/20 hover:bg-[#B7E36D]/30 text-[#38765A] dark:text-[#B7E36D] border border-[#B7E36D]/35 transition-colors cursor-pointer"
                                     title={`Edit ${u.name}'s farmer profile & info`}
                                   >
-                                    <Edit2 className="w-3.5 h-3.5 text-[#145A38]" />
+                                    <Edit2 className="w-3.5 h-3.5" />
                                     <span>Edit Farmer Info</span>
                                   </button>
                                 )}
@@ -1521,8 +1546,8 @@ export const AdminDashboard: React.FC = () => {
                                   onClick={() => handleToggleUserStatus(u.id, u.status, u.email)}
                                   className={`px-3 py-1.5 sm:py-1 rounded-xl font-bold text-xs transition-colors cursor-pointer ${
                                     u.status === 'active'
-                                      ? 'bg-white border border-[#062B1F]/15 hover:bg-white/90 text-[#062B1F]'
-                                      : 'bg-[#145A38] hover:bg-[#0B3D2B] text-white'
+                                      ? 'fb-btn-glass text-[#16181D] dark:text-[#F5F5F7]'
+                                      : 'bg-[#16181D] dark:bg-[#B7E36D] text-white dark:text-[#101114]'
                                   }`}
                                 >
                                   {u.status === 'active' ? 'Suspend' : 'Activate'}
@@ -1532,14 +1557,14 @@ export const AdminDashboard: React.FC = () => {
                                     id={`admin-delete-user-${u.id}`}
                                     type="button"
                                     onClick={() => handleOpenDeleteUserModal(u)}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-xl font-bold text-xs bg-rose-500/10 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-500/25 hover:border-rose-600 transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 sm:py-1 rounded-xl font-bold text-xs bg-rose-500/12 hover:bg-rose-600 text-rose-700 dark:text-rose-300 hover:text-white border border-rose-500/25 hover:border-rose-600 transition-colors cursor-pointer"
                                     title={`Permanently delete ${u.name}'s account`}
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                     <span>Delete</span>
                                   </button>
                                 ) : (
-                                  <span className="px-2 py-1 rounded-xl text-[10px] font-semibold bg-[#062B1F] text-[#A8E635]">
+                                  <span className="px-2 py-1 rounded-xl text-[10px] font-semibold bg-[#16181D] dark:bg-[#B7E36D] text-[#B7E36D] dark:text-[#101114]">
                                     Current Admin
                                   </span>
                                 )}
@@ -1563,12 +1588,12 @@ export const AdminDashboard: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <Flame className="w-5 h-5 text-amber-600 fill-amber-500 shrink-0" />
-                    <h2 className="text-base sm:text-lg font-extrabold text-[#062B1F]">
+                    <Flame className="w-5 h-5 text-amber-500 fill-amber-500 shrink-0" />
+                    <h2 className="text-base sm:text-lg font-extrabold text-[#16181D] dark:text-[#F5F5F7]">
                       Farmer Advertisement Requests &amp; POP Approvals
                     </h2>
                   </div>
-                  <p className="text-xs text-[#0B3D2B]/70 mt-0.5">
+                  <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
                     Review farmer Hot Deals submissions, verify Proof of Payments (POP), and approve or decline $1/day promotions.
                   </p>
                 </div>
@@ -1588,8 +1613,8 @@ export const AdminDashboard: React.FC = () => {
                       onClick={() => setAdStatusFilter(pill.id as any)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                         adStatusFilter === pill.id
-                          ? 'bg-[#062B1F] text-[#A8E635] shadow-xs'
-                          : 'bg-white/75 text-[#0B3D2B]/75 hover:bg-white'
+                          ? 'bg-[#16181D] text-white dark:bg-[#B7E36D] dark:text-[#101114] shadow-xs'
+                          : 'fb-glass-subtle text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7]'
                       }`}
                     >
                       {pill.label}
@@ -1601,9 +1626,9 @@ export const AdminDashboard: React.FC = () => {
 
             {filteredAds.length === 0 ? (
               <LiquidGlassCard variant="light" className="text-center py-12 sm:py-16 p-5 sm:p-6 space-y-3">
-                <Flame className="w-12 h-12 text-[#145A38]/35 mx-auto" />
-                <h3 className="font-bold text-[#062B1F] text-base">No advertisement requests found</h3>
-                <p className="text-xs text-[#0B3D2B]/65 max-w-sm mx-auto">
+                <Flame className="w-12 h-12 text-[#38765A]/45 dark:text-[#B7E36D]/45 mx-auto" />
+                <h3 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-base">No advertisement requests found</h3>
+                <p className="text-xs text-[#68717C] dark:text-[#8B929C] max-w-sm mx-auto">
                   {adStatusFilter === 'all'
                     ? 'No farmers have submitted ad requests yet. Farmers can request ads at $1/day from their dashboard.'
                     : `No requests match the "${adStatusFilter}" filter.`}
@@ -1619,92 +1644,92 @@ export const AdminDashboard: React.FC = () => {
 
                   return (
                     <LiquidGlassCard key={ad.id} variant="light" className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#062B1F]/10 pb-3">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-200/80 dark:border-white/10 pb-3">
                         <div className="flex items-start sm:items-center gap-3 min-w-0">
-                          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F4D35E]/30 text-[#694800] flex items-center justify-center shrink-0">
-                            <Flame className="w-5 h-5 fill-amber-500 text-amber-700" />
+                          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                            <Flame className="w-5 h-5 fill-amber-500 text-amber-500" />
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="font-extrabold text-[#062B1F] text-sm sm:text-base">{ad.dealHeadline}</h3>
+                              <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm sm:text-base">{ad.dealHeadline}</h3>
                               <span
                                 className={`px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold border uppercase tracking-wider ${badge.className}`}
                               >
                                 {badge.label}
                               </span>
                             </div>
-                            <div className="text-xs text-[#0B3D2B]/70 mt-0.5 break-words">
-                              Farmer: <strong>{ad.farmerName}</strong> ({ad.farmName}) · {ad.farmerPhone || 'No phone'}
+                            <div className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-0.5 break-words">
+                              Farmer: <strong className="text-[#16181D] dark:text-[#F5F5F7]">{ad.farmerName}</strong> ({ad.farmName}) · {ad.farmerPhone || 'No phone'}
                             </div>
                           </div>
                         </div>
 
                         <div className="flex items-center justify-between sm:justify-end gap-4 sm:text-right tabular-nums pt-1 sm:pt-0">
                           <div>
-                            <div className="text-[11px] sm:text-xs text-[#0B3D2B]/60">Campaign Fee</div>
-                            <div className="text-base font-black text-[#145A38]">${feeVal.toFixed(2)}</div>
+                            <div className="text-[11px] sm:text-xs text-[#68717C] dark:text-[#8B929C]">Campaign Fee</div>
+                            <div className="text-base font-black text-[#38765A] dark:text-[#B7E36D]">${feeVal.toFixed(2)}</div>
                           </div>
-                          <div className="text-xs text-[#0B3D2B]/60 text-right">
+                          <div className="text-xs text-[#68717C] dark:text-[#8B929C] text-right">
                             <div>Duration</div>
-                            <div className="font-bold text-[#062B1F]">{daysVal} Days ($1/day)</div>
+                            <div className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{daysVal} Days ($1/day)</div>
                           </div>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 bg-white/65 px-3.5 sm:px-4 py-2.5 rounded-2xl border border-white/80 text-xs tabular-nums">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 fb-glass-subtle px-3.5 sm:px-4 py-2.5 rounded-2xl text-xs tabular-nums">
                         <div>
-                          <span className="text-[#0B3D2B]/60 font-semibold block text-[11px]">Start Date</span>
-                          <span className="font-bold text-[#062B1F]">{formatAdDate(lifecycle.startDateIso)}</span>
+                          <span className="text-[#68717C] dark:text-[#8B929C] font-semibold block text-[11px]">Start Date</span>
+                          <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{formatAdDate(lifecycle.startDateIso)}</span>
                         </div>
                         <div>
-                          <span className="text-[#0B3D2B]/60 font-semibold block text-[11px]">Expiry Date</span>
-                          <span className="font-bold text-[#062B1F]">{formatAdDate(lifecycle.endDateIso)}</span>
+                          <span className="text-[#68717C] dark:text-[#8B929C] font-semibold block text-[11px]">Expiry Date</span>
+                          <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{formatAdDate(lifecycle.endDateIso)}</span>
                         </div>
                         <div>
-                          <span className="text-[#0B3D2B]/60 font-semibold block text-[11px]">Remaining Duration</span>
-                          <span className="font-bold text-[#145A38]">{lifecycle.remainingLabel}</span>
+                          <span className="text-[#68717C] dark:text-[#8B929C] font-semibold block text-[11px]">Remaining Duration</span>
+                          <span className="font-bold text-[#38765A] dark:text-[#B7E36D]">{lifecycle.remainingLabel}</span>
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 text-xs">
-                        <div className="bg-white/65 p-3 sm:p-3.5 rounded-2xl border border-white/80 space-y-1">
-                          <div className="text-[#0B3D2B]/60 font-semibold text-[11px]">Product &amp; Discount</div>
-                          <div className="font-bold text-[#062B1F] text-sm">{ad.productName}</div>
-                          <div className="text-amber-700 font-bold">Offer: {ad.discountText}</div>
-                          <div className="text-[#0B3D2B]/70 mt-1 line-clamp-2">{ad.dealDescription}</div>
+                        <div className="fb-glass-subtle p-3 sm:p-3.5 rounded-2xl space-y-1">
+                          <div className="text-[#68717C] dark:text-[#8B929C] font-semibold text-[11px]">Product &amp; Discount</div>
+                          <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm">{ad.productName}</div>
+                          <div className="text-amber-600 dark:text-amber-400 font-bold">Offer: {ad.discountText}</div>
+                          <div className="text-[#525B66] dark:text-[#A1A1AA] mt-1 line-clamp-2">{ad.dealDescription}</div>
                         </div>
 
-                        <div className="bg-white/65 p-3 sm:p-3.5 rounded-2xl border border-white/80 space-y-1">
-                          <div className="text-[#0B3D2B]/60 font-semibold text-[11px]">Payment Verification</div>
+                        <div className="fb-glass-subtle p-3 sm:p-3.5 rounded-2xl space-y-1">
+                          <div className="text-[#68717C] dark:text-[#8B929C] font-semibold text-[11px]">Payment Verification</div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-bold uppercase text-[#062B1F]">{ad.paymentMethod}</span>
+                            <span className="font-bold uppercase text-[#16181D] dark:text-[#F5F5F7]">{ad.paymentMethod}</span>
                             {ad.paymentReference && (
-                              <span className="font-mono text-[#0B3D2B]/65 break-all">Ref: {ad.paymentReference}</span>
+                              <span className="font-mono text-[#525B66] dark:text-[#A1A1AA] break-all">Ref: {ad.paymentReference}</span>
                             )}
                           </div>
                           {ad.proofOfPaymentUrl ? (
                             <button
                               type="button"
                               onClick={() => setViewingPopAd(ad)}
-                              className="mt-2 text-xs font-bold text-[#145A38] hover:text-[#062B1F] underline flex items-center gap-1 cursor-pointer"
+                              className="mt-2 text-xs font-bold text-[#38765A] dark:text-[#B7E36D] hover:opacity-80 underline flex items-center gap-1 cursor-pointer"
                             >
                               <FileCheck className="w-3.5 h-3.5" />
                               <span>View Attached POP Receipt</span>
                             </button>
                           ) : (
-                            <div className="text-amber-700 font-medium mt-1">No proof of payment uploaded</div>
+                            <div className="text-amber-600 dark:text-amber-400 font-medium mt-1">No proof of payment uploaded</div>
                           )}
                         </div>
 
-                        <div className="bg-white/65 p-3 sm:p-3.5 rounded-2xl border border-white/80 space-y-2 flex flex-col justify-between">
+                        <div className="fb-glass-subtle p-3 sm:p-3.5 rounded-2xl space-y-2 flex flex-col justify-between">
                           <div>
-                            <div className="text-[#0B3D2B]/60 font-semibold text-[11px]">Admin Decision Notes</div>
+                            <div className="text-[#68717C] dark:text-[#8B929C] font-semibold text-[11px]">Admin Decision Notes</div>
                             <input
                               type="text"
                               placeholder="Add reason or note for farmer..."
                               defaultValue={ad.adminNotes || ''}
                               onChange={e => setAdminNotesInput({ ...adminNotesInput, [ad.id]: e.target.value })}
-                              className="w-full text-base sm:text-xs p-2 bg-white border border-[#062B1F]/15 rounded-xl mt-1 text-[#062B1F] focus:outline-hidden focus:ring-1 focus:ring-[#145A38]"
+                              className="fb-input w-full text-base sm:text-xs px-3 py-2 rounded-xl mt-1"
                             />
                           </div>
 
@@ -1751,7 +1776,7 @@ export const AdminDashboard: React.FC = () => {
                               type="button"
                               onClick={() => handleDeleteAd(ad.id)}
                               disabled={updatingAdId === ad.id}
-                              className="p-1.5 text-[#0B3D2B]/45 hover:text-rose-600 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer ml-auto"
+                              className="p-1.5 text-[#68717C] dark:text-[#8B929C] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors cursor-pointer ml-auto"
                               title="Delete Ad Request"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -1770,14 +1795,14 @@ export const AdminDashboard: React.FC = () => {
         {/* TAB: PRODUCTS */}
         {activeTab === 'products' && (
           <LiquidGlassCard variant="light" className="overflow-hidden p-0">
-            <div className="p-3.5 sm:p-4 border-b border-[#062B1F]/10 flex items-center justify-between">
-              <h3 className="font-extrabold text-[#062B1F] text-sm tabular-nums">
+            <div className="p-3.5 sm:p-4 border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between">
+              <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm tabular-nums">
                 Active Product Listings ({products.length})
               </h3>
             </div>
 
             {/* Mobile Card List */}
-            <div className="md:hidden divide-y divide-[#062B1F]/10">
+            <div className="md:hidden divide-y divide-slate-200/80 dark:divide-white/10">
               {products.map(prod => (
                 <div key={prod.id} className="p-3.5 space-y-2 text-xs">
                   <div className="flex items-start justify-between gap-2.5">
@@ -1786,12 +1811,12 @@ export const AdminDashboard: React.FC = () => {
                         src={prod.images[0]}
                         alt={prod.name}
                         referrerPolicy="no-referrer"
-                        className="w-10 h-10 rounded-xl object-cover bg-[#DFF4E4] shrink-0"
+                        className="w-10 h-10 rounded-xl object-cover bg-slate-100 dark:bg-white/10 shrink-0"
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="font-bold text-[#062B1F] truncate">{prod.name}</div>
-                        <div className="text-[11px] text-[#0B3D2B]/65 truncate">{prod.categoryName}</div>
-                        <div className="text-[11px] text-[#0B3D2B] font-medium truncate">
+                        <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] truncate">{prod.name}</div>
+                        <div className="text-[11px] text-[#68717C] dark:text-[#8B929C] truncate">{prod.categoryName}</div>
+                        <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] font-medium truncate">
                           {prod.farmerName} ({prod.farmName})
                         </div>
                       </div>
@@ -1809,7 +1834,7 @@ export const AdminDashboard: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setPendingDeleteProductId(null)}
-                          className="px-2.5 py-1.5 rounded-lg bg-white border border-[#062B1F]/15 text-[#062B1F] text-[10px] font-bold cursor-pointer"
+                          className="fb-btn-glass px-2.5 py-1.5 rounded-lg text-[10px] font-bold cursor-pointer"
                         >
                           Cancel
                         </button>
@@ -1818,7 +1843,7 @@ export const AdminDashboard: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setPendingDeleteProductId(prod.id)}
-                        className="p-2 text-[#0B3D2B]/55 hover:text-rose-600 rounded-xl hover:bg-rose-500/10 transition-colors cursor-pointer shrink-0"
+                        className="p-2 text-[#68717C] dark:text-[#8B929C] hover:text-rose-600 dark:hover:text-rose-400 rounded-xl hover:bg-rose-500/10 transition-colors cursor-pointer shrink-0"
                         title="Remove Listing"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -1827,14 +1852,14 @@ export const AdminDashboard: React.FC = () => {
                   </div>
 
                   <div className="flex items-center justify-between gap-2 pt-1 tabular-nums">
-                    <span className="font-bold text-[#145A38]">
+                    <span className="font-bold text-[#38765A] dark:text-[#B7E36D]">
                       ${prod.price.toFixed(2)} / {prod.unit}
                     </span>
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                         prod.availability === 'available'
-                          ? 'bg-[#DFF4E4] text-[#145A38]'
-                          : 'bg-[#F4D35E]/35 text-[#694800]'
+                          ? 'bg-[#B7E36D]/25 text-[#38765A] dark:bg-[#B7E36D]/15 dark:text-[#B7E36D]'
+                          : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
                       }`}
                     >
                       {prod.quantityAvailable} {prod.unit}s
@@ -1847,7 +1872,7 @@ export const AdminDashboard: React.FC = () => {
             {/* Desktop Table */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-white/55 text-[#0B3D2B]/70 font-bold uppercase tracking-wider border-b border-[#062B1F]/10">
+                <thead className="bg-white/35 dark:bg-white/5 text-[#2B3440] dark:text-[#A1A1AA] font-bold uppercase tracking-wider border-b border-white/60 dark:border-white/10">
                   <tr>
                     <th className="px-4 py-3">Listing</th>
                     <th className="px-4 py-3">Producer</th>
@@ -1856,35 +1881,35 @@ export const AdminDashboard: React.FC = () => {
                     <th className="px-4 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#062B1F]/8">
+                <tbody className="divide-y divide-slate-900/6 dark:divide-white/8">
                   {products.map(prod => (
-                    <tr key={prod.id} className="hover:bg-white/55">
+                    <tr key={prod.id} className="hover:bg-white/35 dark:hover:bg-white/5 transition-colors">
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
                           <img
                             src={prod.images[0]}
                             alt={prod.name}
                             referrerPolicy="no-referrer"
-                            className="w-8 h-8 rounded-lg object-cover bg-[#DFF4E4]"
+                            className="w-8 h-8 rounded-lg object-cover bg-slate-100 dark:bg-white/10"
                           />
                           <div>
-                            <div className="font-bold text-[#062B1F]">{prod.name}</div>
-                            <div className="text-[11px] text-[#0B3D2B]/60">{prod.categoryName}</div>
+                            <div className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{prod.name}</div>
+                            <div className="text-[11px] text-[#68717C] dark:text-[#8B929C]">{prod.categoryName}</div>
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-[#0B3D2B] font-medium">
+                      <td className="px-4 py-3 text-[#525B66] dark:text-[#A1A1AA] font-medium">
                         {prod.farmerName} ({prod.farmName})
                       </td>
-                      <td className="px-4 py-3 font-bold text-[#145A38] tabular-nums">
+                      <td className="px-4 py-3 font-bold text-[#38765A] dark:text-[#B7E36D] tabular-nums">
                         ${prod.price.toFixed(2)} / {prod.unit}
                       </td>
                       <td className="px-4 py-3">
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold tabular-nums ${
                             prod.availability === 'available'
-                              ? 'bg-[#DFF4E4] text-[#145A38]'
-                              : 'bg-[#F4D35E]/35 text-[#694800]'
+                              ? 'bg-[#B7E36D]/25 text-[#38765A] dark:bg-[#B7E36D]/15 dark:text-[#B7E36D]'
+                              : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
                           }`}
                         >
                           {prod.quantityAvailable} {prod.unit}s
@@ -1903,7 +1928,7 @@ export const AdminDashboard: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setPendingDeleteProductId(null)}
-                              className="px-2 py-1 rounded-md bg-white border border-[#062B1F]/15 text-[#062B1F] text-[10px] font-bold cursor-pointer"
+                              className="fb-btn-glass px-2 py-1 rounded-md text-[10px] font-bold cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -1912,7 +1937,7 @@ export const AdminDashboard: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setPendingDeleteProductId(prod.id)}
-                            className="p-1.5 text-[#0B3D2B]/45 hover:text-rose-600 rounded-lg hover:bg-rose-500/10 transition-colors cursor-pointer"
+                            className="p-1.5 text-[#68717C] dark:text-[#8B929C] hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-rose-500/10 transition-colors cursor-pointer"
                             title="Remove Listing"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -1930,29 +1955,29 @@ export const AdminDashboard: React.FC = () => {
         {/* TAB: REPORTS */}
         {activeTab === 'reports' && (
           <LiquidGlassCard variant="light" className="overflow-hidden p-0">
-            <div className="p-3.5 sm:p-4 border-b border-[#062B1F]/10 flex items-center justify-between">
-              <h3 className="font-extrabold text-[#062B1F] text-sm">Marketplace Incident &amp; Content Reports</h3>
+            <div className="p-3.5 sm:p-4 border-b border-slate-200/80 dark:border-white/10 flex items-center justify-between">
+              <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm">Marketplace Incident &amp; Content Reports</h3>
             </div>
-            <div className="divide-y divide-[#062B1F]/10">
+            <div className="divide-y divide-slate-200/80 dark:divide-white/10">
               {reports.length === 0 ? (
-                <div className="p-10 text-center text-xs text-[#0B3D2B]/65">No reports filed.</div>
+                <div className="p-10 text-center text-xs text-[#68717C] dark:text-[#8B929C]">No reports filed.</div>
               ) : (
                 reports.map(rep => (
                   <div key={rep.id} className="p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 text-xs">
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-bold text-[#062B1F]">{rep.reason.toUpperCase()}</span>
+                        <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{rep.reason.toUpperCase()}</span>
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             rep.status === 'pending'
-                              ? 'bg-rose-500/15 text-rose-800'
-                              : 'bg-[#DFF4E4] text-[#145A38]'
+                              ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                              : 'bg-[#B7E36D]/25 text-[#38765A] dark:bg-[#B7E36D]/15 dark:text-[#B7E36D]'
                           }`}
                         >
                           {rep.status}
                         </span>
                       </div>
-                      <p className="text-[#0B3D2B]/80 break-words">{rep.description}</p>
+                      <p className="text-[#525B66] dark:text-[#A1A1AA] break-words">{rep.description}</p>
                     </div>
                     {rep.status === 'pending' && (
                       <div className="flex items-center gap-2 shrink-0">
@@ -1985,38 +2010,38 @@ export const AdminDashboard: React.FC = () => {
         {activeTab === 'announcements' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             <LiquidGlassCard variant="light" className="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
-              <h3 className="font-extrabold text-[#062B1F] text-base">Broadcast Platform Announcement</h3>
+              <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base">Broadcast Platform Announcement</h3>
               {annSuccess && (
-                <div className="p-3 bg-[#DFF4E4] border border-[#145A38]/25 text-[#062B1F] rounded-xl text-xs font-semibold flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-[#145A38]" />
+                <div className="p-3 bg-[#B7E36D]/20 border border-[#38765A]/30 dark:border-[#B7E36D]/35 text-[#16181D] dark:text-[#F5F5F7] rounded-xl text-xs font-semibold flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                   <span>Broadcast successfully published.</span>
                 </div>
               )}
               {annError && (
-                <div className="p-3 bg-rose-500/10 border border-rose-500/25 text-rose-800 rounded-xl text-xs font-semibold flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-rose-600" />
+                <div className="p-3 bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 rounded-xl text-xs font-semibold flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
                   <span>{annError}</span>
                 </div>
               )}
               <form onSubmit={handleSendAnnouncement} className="space-y-3 text-xs">
                 <div>
-                  <label className="font-bold text-[#062B1F]">Headline</label>
+                  <label className="font-bold text-[#16181D] dark:text-[#F5F5F7]">Headline</label>
                   <input
                     type="text"
                     value={annTitle}
                     onChange={e => setAnnTitle(e.target.value)}
                     placeholder="e.g. Harare Regional Logistics Update"
-                    className="w-full mt-1 p-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:ring-2 focus:ring-[#145A38]/25 focus:outline-hidden"
+                    className="fb-input w-full mt-1 px-3 py-2.5 rounded-xl text-base sm:text-xs"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="font-bold text-[#062B1F]">Target Group</label>
+                    <label className="font-bold text-[#16181D] dark:text-[#F5F5F7]">Target Group</label>
                     <select
                       value={annTarget}
                       onChange={e => setAnnTarget(e.target.value as any)}
-                      className="w-full mt-1 p-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:ring-2 focus:ring-[#145A38]/25 focus:outline-hidden"
+                      className="fb-input w-full mt-1 px-3 py-2.5 rounded-xl text-base sm:text-xs"
                     >
                       <option value="all">Everyone</option>
                       <option value="farmers">Farmers &amp; Producers</option>
@@ -2024,11 +2049,11 @@ export const AdminDashboard: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="font-bold text-[#062B1F]">Urgency Level</label>
+                    <label className="font-bold text-[#16181D] dark:text-[#F5F5F7]">Urgency Level</label>
                     <select
                       value={annPriority}
                       onChange={e => setAnnPriority(e.target.value as any)}
-                      className="w-full mt-1 p-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:ring-2 focus:ring-[#145A38]/25 focus:outline-hidden"
+                      className="fb-input w-full mt-1 px-3 py-2.5 rounded-xl text-base sm:text-xs"
                     >
                       <option value="normal">Normal Priority</option>
                       <option value="urgent">Urgent / Alert</option>
@@ -2037,13 +2062,13 @@ export const AdminDashboard: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="font-bold text-[#062B1F]">Announcement Body</label>
+                  <label className="font-bold text-[#16181D] dark:text-[#F5F5F7]">Announcement Body</label>
                   <textarea
                     rows={4}
                     value={annContent}
                     onChange={e => setAnnContent(e.target.value)}
                     placeholder="Detailed broadcast content for stakeholders..."
-                    className="w-full mt-1 p-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:ring-2 focus:ring-[#145A38]/25 focus:outline-hidden"
+                    className="fb-input w-full mt-1 px-3 py-2.5 rounded-xl text-base sm:text-xs"
                   />
                 </div>
 
@@ -2061,23 +2086,23 @@ export const AdminDashboard: React.FC = () => {
             </LiquidGlassCard>
 
             <LiquidGlassCard variant="light" className="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
-              <h3 className="font-extrabold text-[#062B1F] text-base tabular-nums">
+              <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base tabular-nums">
                 Past Platform Broadcasts ({announcementsList.length})
               </h3>
               <div className="space-y-3 lg:max-h-96 lg:overflow-y-auto lg:pr-1">
                 {announcementsList.map(ann => (
                   <div
                     key={ann.id}
-                    className="p-3.5 rounded-2xl border border-white/80 bg-white/65 space-y-1.5 text-xs"
+                    className="fb-glass-subtle p-3.5 rounded-2xl space-y-1.5 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-[#062B1F]">{ann.title}</span>
+                      <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{ann.title}</span>
                       <div className="flex items-center gap-1.5 shrink-0">
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             ann.priority === 'urgent'
-                              ? 'bg-rose-500/15 text-rose-800'
-                              : 'bg-[#DFF4E4] text-[#145A38]'
+                              ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                              : 'bg-[#B7E36D]/25 text-[#38765A] dark:bg-[#B7E36D]/15 dark:text-[#B7E36D]'
                           }`}
                         >
                           {ann.priority}
@@ -2094,7 +2119,7 @@ export const AdminDashboard: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => setPendingDeleteAnnId(null)}
-                              className="px-2 py-0.5 rounded bg-white border border-[#062B1F]/15 text-[#062B1F] text-[10px] font-bold cursor-pointer"
+                              className="fb-btn-glass px-2 py-0.5 rounded text-[10px] font-bold cursor-pointer"
                             >
                               Keep
                             </button>
@@ -2103,7 +2128,7 @@ export const AdminDashboard: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setPendingDeleteAnnId(ann.id)}
-                            className="text-[#0B3D2B]/45 hover:text-rose-600 p-1 rounded-md hover:bg-rose-500/10 cursor-pointer"
+                            className="text-[#68717C] dark:text-[#8B929C] hover:text-rose-600 dark:hover:text-rose-400 p-1 rounded-md hover:bg-rose-500/10 cursor-pointer"
                             title="Delete broadcast"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -2111,8 +2136,8 @@ export const AdminDashboard: React.FC = () => {
                         )}
                       </div>
                     </div>
-                    <p className="text-[#0B3D2B]/80 line-clamp-2">{ann.content}</p>
-                    <div className="flex items-center justify-between text-[10px] text-[#0B3D2B]/55 pt-1 border-t border-[#062B1F]/10 tabular-nums">
+                    <p className="text-[#525B66] dark:text-[#A1A1AA] line-clamp-2">{ann.content}</p>
+                    <div className="flex items-center justify-between text-[10px] text-[#68717C] dark:text-[#8B929C] pt-1 border-t border-slate-200/80 dark:border-white/10 tabular-nums">
                       <span>Target: {ann.targetAudience}</span>
                       <span>{new Date(ann.createdAt).toLocaleDateString()}</span>
                     </div>
@@ -2126,18 +2151,18 @@ export const AdminDashboard: React.FC = () => {
         {/* TAB: CATEGORIES */}
         {activeTab === 'categories' && (
           <LiquidGlassCard variant="light" className="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
-            <h3 className="font-extrabold text-[#062B1F] text-base">Agricultural Catalog Categories</h3>
+            <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base">Agricultural Catalog Categories</h3>
             <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
               {categories.map(cat => (
                 <div
                   key={cat.id}
-                  className="p-3 sm:p-3.5 rounded-2xl border border-white/80 bg-white/70 flex items-center justify-between gap-2 text-xs"
+                  className="fb-glass-subtle p-3 sm:p-3.5 rounded-2xl flex items-center justify-between gap-2 text-xs"
                 >
                   <div className="min-w-0">
-                    <div className="font-bold text-[#062B1F] truncate">{cat.name}</div>
-                    <div className="text-[11px] text-[#0B3D2B]/60 truncate">{cat.slug}</div>
+                    <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] truncate">{cat.name}</div>
+                    <div className="text-[11px] text-[#68717C] dark:text-[#8B929C] truncate">{cat.slug}</div>
                   </div>
-                  <Tag className="w-4 h-4 text-[#145A38] shrink-0" />
+                  <Tag className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
                 </div>
               ))}
             </div>
@@ -2151,12 +2176,12 @@ export const AdminDashboard: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <Headphones className="w-5 h-5 text-[#145A38] shrink-0" />
-                    <h2 className="text-base sm:text-lg font-extrabold text-[#062B1F]">
+                    <Headphones className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
+                    <h2 className="text-base sm:text-lg font-extrabold text-[#16181D] dark:text-[#F5F5F7]">
                       Identity Update Support Queue
                     </h2>
                   </div>
-                  <p className="text-xs text-[#0B3D2B]/70 mt-0.5">
+                  <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
                     Review buyer &amp; farmer requests to update locked Full Name or Phone Number details.
                   </p>
                 </div>
@@ -2177,8 +2202,8 @@ export const AdminDashboard: React.FC = () => {
                       onClick={() => setSupportStatusFilter(pill.id)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                         supportStatusFilter === pill.id
-                          ? 'bg-[#062B1F] text-[#A8E635] shadow-xs'
-                          : 'bg-white/75 text-[#0B3D2B]/75 hover:bg-white'
+                          ? 'bg-[#16181D] text-white dark:bg-[#B7E36D] dark:text-[#101114] shadow-xs'
+                          : 'fb-glass-subtle text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-[#F5F5F7]'
                       }`}
                     >
                       {pill.label}
@@ -2190,9 +2215,9 @@ export const AdminDashboard: React.FC = () => {
 
             {filteredSupportRequests.length === 0 ? (
               <LiquidGlassCard variant="light" className="text-center py-12 p-6 space-y-2">
-                <Headphones className="w-10 h-10 text-[#145A38]/40 mx-auto" />
-                <h3 className="font-bold text-[#062B1F] text-sm">No support requests in this view</h3>
-                <p className="text-xs text-[#0B3D2B]/65">
+                <Headphones className="w-10 h-10 text-[#38765A]/45 dark:text-[#B7E36D]/45 mx-auto" />
+                <h3 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-sm">No support requests in this view</h3>
+                <p className="text-xs text-[#68717C] dark:text-[#8B929C]">
                   Requests submitted via &ldquo;Contact Support to Update Details&rdquo; appear here automatically.
                 </p>
               </LiquidGlassCard>
@@ -2201,65 +2226,65 @@ export const AdminDashboard: React.FC = () => {
                 {filteredSupportRequests.map(req => {
                   const statusColor =
                     req.status === 'resolved'
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      ? 'bg-emerald-500/15 text-emerald-700 border-emerald-500/25 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30'
                       : req.status === 'in_review'
-                        ? 'bg-amber-50 text-amber-800 border-amber-200'
+                        ? 'bg-amber-500/15 text-amber-800 border-amber-500/25 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30'
                         : req.status === 'rejected'
-                          ? 'bg-rose-50 text-rose-700 border-rose-200'
-                          : 'bg-sky-50 text-sky-700 border-sky-200';
+                          ? 'bg-rose-500/15 text-rose-700 border-rose-500/25 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/30'
+                          : 'bg-sky-500/15 text-sky-700 border-sky-500/25 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/30';
 
                   return (
                     <LiquidGlassCard key={req.id} variant="light" className="p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 text-xs">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#062B1F]/10 pb-3">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200/80 dark:border-white/10 pb-3">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-extrabold text-[#062B1F] text-sm">
+                            <span className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm">
                               {req.currentName}
                             </span>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#DFF4E4] text-[#062B1F]">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#B7E36D]/25 text-[#38765A] dark:bg-[#B7E36D]/15 dark:text-[#B7E36D]">
                               {req.userRole.replace('_', ' ')}
                             </span>
                             <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${statusColor}`}>
                               {req.status.replace('_', ' ')}
                             </span>
                           </div>
-                          <div className="text-[11px] text-[#0B3D2B]/70 mt-0.5 break-all">
-                            {req.userEmail} • Current Phone: <strong>{req.currentPhone || 'Not set'}</strong> • Ref: <span className="font-mono">{req.id}</span>
+                          <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] mt-0.5 break-all">
+                            {req.userEmail} • Current Phone: <strong className="text-[#16181D] dark:text-[#F5F5F7]">{req.currentPhone || 'Not set'}</strong> • Ref: <span className="font-mono">{req.id}</span>
                           </div>
                         </div>
 
-                        <div className="text-[11px] text-[#0B3D2B]/60 flex items-center gap-1 shrink-0">
+                        <div className="text-[11px] text-[#68717C] dark:text-[#8B929C] flex items-center gap-1 shrink-0">
                           <Clock className="w-3.5 h-3.5" />
                           <span>{new Date(req.createdAt).toLocaleString()}</span>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/75 p-3 sm:p-3.5 rounded-2xl border border-[#062B1F]/10">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 fb-glass-subtle p-3 sm:p-3.5 rounded-2xl">
                         {req.requestedName && (
                           <div>
-                            <span className="text-[10px] font-bold uppercase text-[#0B3D2B]/60 block">
+                            <span className="text-[10px] font-bold uppercase text-[#68717C] dark:text-[#8B929C] block">
                               Requested New Full Name
                             </span>
-                            <span className="font-extrabold text-[#145A38] text-sm">
+                            <span className="font-extrabold text-[#38765A] dark:text-[#B7E36D] text-sm">
                               {req.requestedName}
                             </span>
                           </div>
                         )}
                         {req.requestedPhone && (
                           <div>
-                            <span className="text-[10px] font-bold uppercase text-[#0B3D2B]/60 block">
+                            <span className="text-[10px] font-bold uppercase text-[#68717C] dark:text-[#8B929C] block">
                               Requested New Phone Number
                             </span>
-                            <span className="font-extrabold text-[#145A38] text-sm">
+                            <span className="font-extrabold text-[#38765A] dark:text-[#B7E36D] text-sm">
                               {req.requestedPhone}
                             </span>
                           </div>
                         )}
                         <div className="sm:col-span-2">
-                          <span className="text-[10px] font-bold uppercase text-[#0B3D2B]/60 block">
+                          <span className="text-[10px] font-bold uppercase text-[#68717C] dark:text-[#8B929C] block">
                             User Reason
                           </span>
-                          <p className="text-[#062B1F] font-medium mt-0.5 leading-relaxed">
+                          <p className="text-[#16181D] dark:text-[#F5F5F7] font-medium mt-0.5 leading-relaxed">
                             {req.reason}
                           </p>
                         </div>
@@ -2273,7 +2298,7 @@ export const AdminDashboard: React.FC = () => {
                             setSupportNoteDrafts(prev => ({ ...prev, [req.id]: e.target.value }))
                           }
                           placeholder="Add admin resolution note..."
-                          className="flex-1 px-3.5 py-2 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
+                          className="fb-input flex-1 px-3.5 py-2 rounded-xl text-base sm:text-xs"
                         />
 
                         <div className="flex flex-wrap items-center gap-2">
@@ -2281,9 +2306,9 @@ export const AdminDashboard: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleOpenFarmerFromSupport(req)}
-                              className="px-3 py-2 rounded-xl bg-[#DFF4E4] hover:bg-[#c8ebd0] border border-[#145A38]/20 text-[#062B1F] font-bold flex items-center gap-1 cursor-pointer"
+                              className="fb-btn-glass px-3 py-2 rounded-xl font-bold flex items-center gap-1 cursor-pointer"
                             >
-                              <Edit2 className="w-3.5 h-3.5 text-[#145A38]" />
+                              <Edit2 className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                               <span>Edit Farmer Info</span>
                             </button>
                           )}
@@ -2293,7 +2318,7 @@ export const AdminDashboard: React.FC = () => {
                               type="button"
                               disabled={updatingSupportId === req.id}
                               onClick={() => handleUpdateSupportRequest(req, 'in_review')}
-                              className="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold cursor-pointer disabled:opacity-50"
+                              className="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-800 dark:text-amber-300 font-bold cursor-pointer disabled:opacity-50 transition-colors"
                             >
                               Mark In Review
                             </button>
@@ -2304,7 +2329,7 @@ export const AdminDashboard: React.FC = () => {
                               type="button"
                               disabled={updatingSupportId === req.id}
                               onClick={() => handleUpdateSupportRequest(req, 'resolved')}
-                              className="px-3 py-2 rounded-xl bg-[#145A38] hover:bg-[#0B3D2B] text-white font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                              className="fb-btn-accent px-3 py-2 rounded-xl font-bold flex items-center gap-1 cursor-pointer disabled:opacity-50"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>Resolve</span>
@@ -2316,7 +2341,7 @@ export const AdminDashboard: React.FC = () => {
                               type="button"
                               disabled={updatingSupportId === req.id}
                               onClick={() => handleUpdateSupportRequest(req, 'rejected')}
-                              className="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold cursor-pointer disabled:opacity-50"
+                              className="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 font-bold cursor-pointer disabled:opacity-50 transition-colors"
                             >
                               Reject
                             </button>
@@ -2331,20 +2356,20 @@ export const AdminDashboard: React.FC = () => {
 
             {/* Immutable Admin Audit Trail */}
             <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
-              <div className="flex items-center justify-between gap-2 border-b border-[#062B1F]/10 pb-3">
+              <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 dark:border-white/10 pb-3">
                 <div className="flex items-center gap-2">
-                  <History className="w-4 h-4 text-[#145A38]" />
-                  <h3 className="font-extrabold text-[#062B1F] text-sm">
+                  <History className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
+                  <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-sm">
                     Immutable Admin Audit Trail
                   </h3>
                 </div>
-                <span className="text-[11px] font-bold text-[#0B3D2B]/65">
+                <span className="text-[11px] font-bold text-[#68717C] dark:text-[#8B929C]">
                   {adminAuditLogs.length} recorded edits
                 </span>
               </div>
 
               {adminAuditLogs.length === 0 ? (
-                <p className="text-xs text-[#0B3D2B]/65 py-4 text-center">
+                <p className="text-xs text-[#68717C] dark:text-[#8B929C] py-4 text-center">
                   Admin farmer profile edits will appear here with before/after field diffs.
                 </p>
               ) : (
@@ -2352,19 +2377,19 @@ export const AdminDashboard: React.FC = () => {
                   {adminAuditLogs.map(log => (
                     <div
                       key={log.id}
-                      className="p-3.5 rounded-2xl bg-white/75 border border-[#062B1F]/10 text-xs space-y-1.5"
+                      className="fb-glass-subtle p-3.5 rounded-2xl text-xs space-y-1.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="font-bold text-[#062B1F]">
+                        <div className="font-bold text-[#16181D] dark:text-[#F5F5F7]">
                           {log.adminName} updated{' '}
-                          <span className="text-[#145A38]">{log.affectedUserName}</span>
+                          <span className="text-[#38765A] dark:text-[#B7E36D]">{log.affectedUserName}</span>
                         </div>
-                        <span className="text-[11px] text-[#0B3D2B]/60">
+                        <span className="text-[11px] text-[#68717C] dark:text-[#8B929C]">
                           {new Date(log.timestamp).toLocaleString()}
                         </span>
                       </div>
                       {log.note && (
-                        <div className="text-[11px] text-[#0B3D2B]/80 italic">
+                        <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] italic">
                           Note: {log.note}
                         </div>
                       )}
@@ -2372,13 +2397,13 @@ export const AdminDashboard: React.FC = () => {
                         {Object.entries(log.changedFields || {}).map(([field, diff]) => {
                           const diffObj = diff as { before?: unknown; after?: unknown } | undefined;
                           return (
-                            <div key={field} className="text-[11px] text-[#0B3D2B]/80">
-                              <span className="font-bold text-[#062B1F]">{field}:</span>{' '}
-                              <span className="line-through text-rose-700/80">
+                            <div key={field} className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
+                              <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{field}:</span>{' '}
+                              <span className="line-through text-rose-600/80 dark:text-rose-400/80">
                                 {String(diffObj?.before ?? '—')}
                               </span>{' '}
                               &rarr;{' '}
-                              <span className="font-semibold text-[#145A38]">
+                              <span className="font-semibold text-[#38765A] dark:text-[#B7E36D]">
                                 {String(diffObj?.after ?? '—')}
                               </span>
                             </div>
@@ -2411,21 +2436,21 @@ export const AdminDashboard: React.FC = () => {
         onClose={() => setViewingPopAd(null)}
         title={viewingPopAd ? `Proof of Payment: ${viewingPopAd.farmerName}` : 'Proof of Payment'}
         subtitle={viewingPopAd?.dealHeadline}
-        icon={<Receipt className="w-5 h-5 text-[#A8E635]" />}
+        icon={<Receipt className="w-5 h-5 text-[#B7E36D]" />}
         maxWidthClass="max-w-2xl"
       >
         {viewingPopAd && (
           <div className="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs bg-white/75 p-3.5 rounded-2xl border border-[#062B1F]/12 tabular-nums">
-              <div><strong>Deal Headline:</strong> {viewingPopAd.dealHeadline}</div>
-              <div><strong>Method:</strong> {viewingPopAd.paymentMethod.toUpperCase()}</div>
-              <div><strong>Duration:</strong> {viewingPopAd.durationDays ?? viewingPopAd.days ?? 7} Days @ $1/day</div>
-              <div><strong>Amount Due:</strong> <span className="font-bold text-[#145A38]">${Number(viewingPopAd.totalFee ?? viewingPopAd.totalAmount ?? 7).toFixed(2)}</span></div>
-              <div><strong>Ref ID:</strong> {viewingPopAd.paymentReference || 'N/A'}</div>
-              <div><strong>Status:</strong> <span className="uppercase font-bold text-amber-700">{viewingPopAd.status}</span></div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 text-xs fb-glass-subtle p-3.5 rounded-2xl tabular-nums text-[#525B66] dark:text-[#A1A1AA]">
+              <div><strong className="text-[#16181D] dark:text-[#F5F5F7]">Deal Headline:</strong> {viewingPopAd.dealHeadline}</div>
+              <div><strong className="text-[#16181D] dark:text-[#F5F5F7]">Method:</strong> {viewingPopAd.paymentMethod.toUpperCase()}</div>
+              <div><strong className="text-[#16181D] dark:text-[#F5F5F7]">Duration:</strong> {viewingPopAd.durationDays ?? viewingPopAd.days ?? 7} Days @ $1/day</div>
+              <div><strong className="text-[#16181D] dark:text-[#F5F5F7]">Amount Due:</strong> <span className="font-bold text-[#38765A] dark:text-[#B7E36D]">${Number(viewingPopAd.totalFee ?? viewingPopAd.totalAmount ?? 7).toFixed(2)}</span></div>
+              <div><strong className="text-[#16181D] dark:text-[#F5F5F7]">Ref ID:</strong> {viewingPopAd.paymentReference || 'N/A'}</div>
+              <div><strong className="text-[#16181D] dark:text-[#F5F5F7]">Status:</strong> <span className="uppercase font-bold text-amber-600 dark:text-amber-400">{viewingPopAd.status}</span></div>
             </div>
 
-            <div className="max-h-80 sm:max-h-96 overflow-auto rounded-2xl border border-[#062B1F]/15 bg-[#062B1F] flex items-center justify-center p-2">
+            <div className="max-h-80 sm:max-h-96 overflow-auto rounded-2xl border border-slate-200/80 dark:border-white/10 bg-[#101114] flex items-center justify-center p-2">
               {viewingPopAd.proofOfPaymentUrl?.startsWith('data:application/pdf') ? (
                 <iframe
                   src={viewingPopAd.proofOfPaymentUrl}
@@ -2471,39 +2496,39 @@ export const AdminDashboard: React.FC = () => {
         onClose={() => setShowAdminAvatarModal(false)}
         title="Edit Admin Profile Picture"
         subtitle="Shown on navbar and official broadcasts"
-        icon={<Camera className="w-5 h-5 text-[#A8E635]" />}
+        icon={<Camera className="w-5 h-5 text-[#B7E36D]" />}
         maxWidthClass="max-w-md"
       >
         <div className="p-4 sm:p-6 space-y-4">
           {avatarError && (
-            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-800 text-xs font-semibold flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{avatarError}</span>
             </div>
           )}
 
           {avatarUploadNotice && (
-            <div className="p-3 rounded-xl bg-[#DFF4E4] border border-[#145A38]/25 text-[#062B1F] text-xs font-semibold flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#145A38] shrink-0" />
+            <div className="p-3 rounded-xl bg-[#B7E36D]/20 border border-[#38765A]/30 dark:border-[#B7E36D]/35 text-[#16181D] dark:text-[#F5F5F7] text-xs font-semibold flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0" />
               <span>{avatarUploadNotice}</span>
             </div>
           )}
 
           <form onSubmit={handleSaveAdminAvatar} className="space-y-4 text-xs">
-            <div className="flex items-center gap-3.5 sm:gap-4 bg-white/75 p-3.5 sm:p-4 rounded-2xl border border-[#062B1F]/12">
+            <div className="flex items-center gap-3.5 sm:gap-4 fb-glass-subtle p-3.5 sm:p-4 rounded-2xl">
               <img
                 src={adminAvatarDraft}
                 alt="Admin Avatar Preview"
                 referrerPolicy="no-referrer"
-                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#145A38] shadow-sm bg-white shrink-0"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#B7E36D] shadow-sm bg-white dark:bg-[#181A1E] shrink-0"
               />
               <div className="flex-1 min-w-0 space-y-2">
-                <label className="font-bold text-[#062B1F] block">Upload Photo (400×400px)</label>
-                <label className="inline-flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-[#DFF4E4]/60 border border-[#062B1F]/15 rounded-xl font-bold text-[#062B1F] cursor-pointer transition-colors">
+                <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block">Upload Photo (400×400px)</label>
+                <label className="fb-btn-glass inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-bold cursor-pointer transition-colors">
                   {isUploadingAvatar ? (
-                    <RefreshCw className="w-3.5 h-3.5 text-[#145A38] animate-spin" />
+                    <RefreshCw className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D] animate-spin" />
                   ) : (
-                    <Upload className="w-3.5 h-3.5 text-[#145A38]" />
+                    <Upload className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                   )}
                   <span>{isUploadingAvatar ? 'Uploading photo...' : 'Choose Image File'}</span>
                   <input
@@ -2519,19 +2544,19 @@ export const AdminDashboard: React.FC = () => {
             </div>
 
             <div>
-              <label className="font-bold text-[#062B1F] block mb-1">Or Paste Image URL</label>
+              <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Or Paste Image URL</label>
               <input
                 id="admin-avatar-url-input"
                 type="text"
                 value={adminAvatarDraft}
                 onChange={e => setAdminAvatarDraft(e.target.value)}
                 placeholder="https://..."
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-hidden focus:ring-2 focus:ring-[#145A38]/25"
+                className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
               />
             </div>
 
             <div>
-              <label className="font-bold text-[#0B3D2B]/65 uppercase text-[10px] tracking-wider block mb-1.5">
+              <label className="font-bold text-[#68717C] dark:text-[#8B929C] uppercase text-[10px] tracking-wider block mb-1.5">
                 Executive Presets
               </label>
               <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
@@ -2542,8 +2567,8 @@ export const AdminDashboard: React.FC = () => {
                     onClick={() => setAdminAvatarDraft(preset.url)}
                     className={`w-10 h-10 shrink-0 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
                       adminAvatarDraft === preset.url
-                        ? 'border-[#145A38] scale-105 shadow-xs'
-                        : 'border-white opacity-75 hover:opacity-100'
+                        ? 'border-[#38765A] dark:border-[#B7E36D] scale-105 shadow-xs'
+                        : 'border-white/70 dark:border-white/15 opacity-75 hover:opacity-100'
                     }`}
                     title={preset.label}
                   >
@@ -2553,7 +2578,7 @@ export const AdminDashboard: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#062B1F]/10">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/80 dark:border-white/10">
               <LiquidGlassButton
                 type="button"
                 variant="light"
@@ -2584,27 +2609,27 @@ export const AdminDashboard: React.FC = () => {
         onClose={() => !deletingUserId && setPendingDeleteUser(null)}
         title="Delete User Account"
         subtitle="Permanent Firebase & marketplace removal"
-        icon={<AlertTriangle className="w-5 h-5 text-rose-300" />}
+        icon={<AlertTriangle className="w-5 h-5 text-rose-400" />}
         maxWidthClass="max-w-md"
       >
         {pendingDeleteUser && (
           <div className="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
-            <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/75 border border-[#062B1F]/12">
+            <div className="flex items-center gap-3 p-3 rounded-2xl fb-glass-subtle">
               <img
                 src={pendingDeleteUser.avatar}
                 alt={pendingDeleteUser.name}
                 referrerPolicy="no-referrer"
-                className="w-11 h-11 rounded-full object-cover bg-[#DFF4E4] shrink-0"
+                className="w-11 h-11 rounded-full object-cover bg-slate-100 dark:bg-white/10 shrink-0"
               />
               <div className="min-w-0 flex-1">
-                <div className="font-bold text-[#062B1F] text-xs truncate">{pendingDeleteUser.name}</div>
-                <div className="text-[11px] text-[#0B3D2B]/70 truncate">{pendingDeleteUser.email}</div>
+                <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs truncate">{pendingDeleteUser.name}</div>
+                <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] truncate">{pendingDeleteUser.email}</div>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <span className="text-[10px] font-bold uppercase text-[#062B1F] bg-[#DFF4E4] px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold uppercase text-[#38765A] dark:text-[#B7E36D] bg-[#B7E36D]/25 dark:bg-[#B7E36D]/15 px-2 py-0.5 rounded-full">
                     {pendingDeleteUser.role === 'fodder_supplier' ? 'Fodder Supplier' : pendingDeleteUser.role}
                   </span>
                   {pendingDeleteUser.farmerProfile?.farmName && (
-                    <span className="text-[10px] text-[#145A38] font-medium truncate">
+                    <span className="text-[10px] text-[#38765A] dark:text-[#B7E36D] font-medium truncate">
                       {pendingDeleteUser.farmerProfile.farmName}
                     </span>
                   )}
@@ -2612,12 +2637,12 @@ export const AdminDashboard: React.FC = () => {
               </div>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-950 text-xs space-y-1.5">
-              <div className="font-bold flex items-center gap-1.5 text-rose-800">
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+            <div className="p-3.5 rounded-2xl bg-rose-500/12 border border-rose-500/25 text-rose-800 dark:text-rose-200 text-xs space-y-1.5">
+              <div className="font-bold flex items-center gap-1.5 text-rose-700 dark:text-rose-300">
+                <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                 <span>This action cannot be undone</span>
               </div>
-              <ul className="list-disc pl-5 text-[11px] text-rose-900 space-y-0.5">
+              <ul className="list-disc pl-5 text-[11px] text-rose-800 dark:text-rose-200/90 space-y-0.5">
                 <li>Deletes the user profile from Firebase Firestore and the marketplace directory.</li>
                 <li>Removes all products, community media posts, ad requests, buyer requests, and notifications created by this account.</li>
                 <li>Anonymizes historical order records and blocks this account from signing back in.</li>
@@ -2625,9 +2650,9 @@ export const AdminDashboard: React.FC = () => {
             </div>
 
             {deleteUserError && (
-              <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-900 text-xs space-y-1">
+              <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-800 dark:text-rose-200 text-xs space-y-1">
                 <div className="font-bold flex items-center gap-1.5">
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0" />
                   <span>Deletion blocked</span>
                 </div>
                 <p className="text-[11px]">{deleteUserError}</p>
@@ -2641,19 +2666,19 @@ export const AdminDashboard: React.FC = () => {
 
             <form onSubmit={handleConfirmDeleteUser} className="space-y-3.5 text-xs">
               <div>
-                <label className="font-bold text-[#062B1F] block mb-1">Removal Reason (Audit Log)</label>
+                <label className="font-bold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Removal Reason (Audit Log)</label>
                 <input
                   id="admin-delete-reason-input"
                   type="text"
                   value={deleteReason}
                   onChange={e => setDeleteReason(e.target.value)}
                   placeholder="e.g. Spam / fake listings"
-                  className="w-full px-3 py-2 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-hidden focus:ring-2 focus:ring-rose-500/25"
+                  className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs"
                 />
               </div>
 
               {isSellerRole(pendingDeleteUser.role) && (
-                <label className="flex items-start gap-2.5 p-3 rounded-xl bg-[#F4D35E]/20 border border-[#F4D35E]/60 text-[#062B1F] cursor-pointer">
+                <label className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-500/12 border border-amber-500/30 text-[#16181D] dark:text-[#F5F5F7] cursor-pointer">
                   <input
                     id="admin-force-delete-checkbox"
                     type="checkbox"
@@ -2661,14 +2686,14 @@ export const AdminDashboard: React.FC = () => {
                     onChange={e => setDeleteForceConfirm(e.target.checked)}
                     className="mt-0.5 accent-rose-600 cursor-pointer"
                   />
-                  <span className="text-[11px] leading-snug">
-                    <strong className="block font-bold">Force delete spam seller account</strong>
+                  <span className="text-[11px] leading-snug text-[#525B66] dark:text-[#A1A1AA]">
+                    <strong className="block font-bold text-[#16181D] dark:text-[#F5F5F7]">Force delete spam seller account</strong>
                     Cancel any open or unverified orders from this seller automatically (preserving anonymized order records) and purge immediately.
                   </span>
                 </label>
               )}
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#062B1F]/10">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200/80 dark:border-white/10">
                 <LiquidGlassButton
                   type="button"
                   variant="light"

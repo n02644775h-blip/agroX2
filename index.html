@@ -3,32 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>agroX - FarmBridge Direct Farm Market</title>
-    <meta name="description" content="agroX - Direct agricultural marketplace connecting farmers with buyers." />
-    
+    <title>FarmBridge — Agricultural Marketplace</title>
+    <meta name="description" content="FarmBridge — Direct agricultural marketplace connecting farmers, buyers, and suppliers." />
+
+    <!-- Synchronous Anti-FOUC Theme Initialisation -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('farmbridge_theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = stored === 'dark' || stored === 'light' ? stored : (prefersDark ? 'dark' : 'light');
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+          root.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Android & PWA Meta Tags -->
-    <meta name="theme-color" content="#062B1F" />
+    <meta name="theme-color" content="#F1F3F6" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="agroX" />
-    <meta name="application-name" content="agroX" />
+    <meta name="apple-mobile-web-app-title" content="FarmBridge" />
+    <meta name="application-name" content="FarmBridge" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" type="image/png" href="/assets/farmbridge-logo-white.png" />
     <link rel="apple-touch-icon" href="/assets/farmbridge-logo-white.png" />
     <link rel="manifest" href="/manifest.json" />
 
-    <!-- Typography: Manrope & Plus Jakarta Sans -->
+    <!-- Typography: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
 
     <!-- Open Graph / SEO -->
-    <meta property="og:title" content="agroX - Direct Farm Market" />
-    <meta property="og:description" content="agroX - Direct agricultural marketplace connecting farmers with buyers." />
+    <meta property="og:title" content="FarmBridge — Agricultural Marketplace" />
+    <meta property="og:description" content="FarmBridge — Direct agricultural marketplace connecting farmers, buyers, and suppliers." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
@@ -37,4 +57,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

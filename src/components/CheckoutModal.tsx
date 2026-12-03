@@ -163,17 +163,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         maxWidthClass="max-w-md"
         title="Checkout"
         subtitle="Your cart is currently empty"
-        icon={<ShoppingBag className="w-5 h-5 text-[#A8E635]" />}
+        icon={<ShoppingBag className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D]" />}
       >
         <div className="p-8 text-center space-y-4">
-          <div className="w-16 h-16 rounded-3xl bg-[#DFF4E4] text-[#145A38] flex items-center justify-center mx-auto">
+          <div className="w-16 h-16 rounded-3xl bg-[#B7E36D]/20 text-[#38765A] dark:text-[#B7E36D] flex items-center justify-center mx-auto">
             <ShoppingBag className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-extrabold text-[#062B1F]">Your Cart is Empty</h2>
-          <p className="text-xs text-[#2B4338] leading-relaxed">
+          <h2 className="text-xl font-extrabold text-[#16181D] dark:text-[#F5F5F7]">Your Cart is Empty</h2>
+          <p className="text-xs text-[#525B66] dark:text-[#A1A1AA] leading-relaxed">
             Add fresh farm produce from our marketplace to proceed to checkout.
           </p>
-          <LiquidGlassButton variant="emerald" size="md" onClick={onClose} className="w-full">
+          <LiquidGlassButton variant="lime" size="md" onClick={onClose} className="w-full">
             Browse Produce
           </LiquidGlassButton>
         </div>
@@ -424,7 +424,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     : '';
 
   const lightInputClass =
-    'w-full px-3.5 py-2 sm:py-2.5 rounded-xl border border-[#0B3D2B]/18 bg-white/90 text-[#062B1F] text-base sm:text-xs placeholder-[#2B4338]/50 focus:outline-none focus:ring-2 focus:ring-[#145A38]/25 focus:border-[#145A38] transition-all';
+    'w-full px-3.5 py-2 sm:py-2.5 rounded-xl fb-input text-base sm:text-xs';
 
   return (
     <LiquidGlassModal
@@ -434,20 +434,20 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       maxWidthClass="max-w-3xl"
       title="Farm Checkout"
       subtitle={`Ordering directly from ${farmNameInCart}`}
-      icon={<ShoppingBag className="w-5 h-5 text-[#A8E635]" />}
+      icon={<ShoppingBag className="w-5 h-5 text-[#38765A] dark:text-[#B7E36D]" />}
     >
       <form onSubmit={handlePlaceOrder} className="p-3.5 sm:p-6 space-y-4 sm:space-y-6">
         {!user && (
-          <div className="p-4 rounded-2xl bg-[#F4D35E]/20 border border-[#F4D35E]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-start gap-2.5 text-xs text-[#062B1F]">
-              <Lock className="w-4 h-4 text-[#145A38] shrink-0 mt-0.5" />
+          <div className="p-4 rounded-2xl bg-amber-500/12 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-2.5 text-xs text-[#16181D] dark:text-[#F5F5F7]">
+              <Lock className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D] shrink-0 mt-0.5" />
               <div>
                 <p className="font-bold">Sign in to complete your order</p>
-                <p className="text-[#2B4338] mt-0.5">Your cart items stay saved while you sign in or register.</p>
+                <p className="text-[#525B66] dark:text-[#A1A1AA] mt-0.5">Your cart items stay saved while you sign in or register.</p>
               </div>
             </div>
             {onRequireAuth && (
-              <LiquidGlassButton variant="emerald" size="xs" onClick={onRequireAuth}>
+              <LiquidGlassButton variant="lime" size="xs" onClick={onRequireAuth}>
                 Sign In / Register
               </LiquidGlassButton>
             )}
@@ -455,18 +455,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         )}
 
         {errorMessage && (
-          <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
+          <div className="p-3.5 rounded-2xl bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
             <span>{errorMessage}</span>
           </div>
         )}
 
         {/* 1. Cart Item Summary */}
         <div className="space-y-2.5">
-          <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-[#145A38]">
+          <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-[#38765A] dark:text-[#B7E36D]">
             Order Items ({items.length})
           </h3>
-          <div className="divide-y divide-[#0B3D2B]/10 border border-[#0B3D2B]/12 rounded-2xl overflow-hidden max-h-48 overflow-y-auto bg-white/80 backdrop-blur-md">
+          <div className="divide-y divide-slate-900/8 dark:divide-white/10 fb-glass-subtle rounded-2xl overflow-hidden max-h-48 overflow-y-auto">
             {items.map((item) => (
               <div key={item.product.id} className="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
                 <div className="flex items-center gap-3 min-w-0">
@@ -474,41 +474,41 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     src={item.product.images?.[0]}
                     alt={item.product.name}
                     referrerPolicy="no-referrer"
-                    className="w-11 h-11 rounded-xl object-cover bg-[#DFF4E4] shrink-0 border border-[#0B3D2B]/10"
+                    className="w-11 h-11 rounded-xl object-cover bg-slate-200 dark:bg-[#24272C] shrink-0 border border-slate-900/8 dark:border-white/10"
                   />
                   <div className="min-w-0">
-                    <div className="font-bold text-[#062B1F] text-xs truncate">{item.product.name}</div>
-                    <div className="text-[11px] text-[#2B4338] tabular-nums">
+                    <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs truncate">{item.product.name}</div>
+                    <div className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] tabular-nums">
                       ${item.product.price.toFixed(2)} / {item.product.unit}
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-end sm:justify-start gap-2.5 shrink-0">
-                  <div className="flex items-center border border-[#0B3D2B]/18 rounded-xl bg-[#F8FAF7] text-xs">
+                  <div className="flex items-center border border-slate-900/12 dark:border-white/15 rounded-xl bg-white dark:bg-[#24272C] text-xs">
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-                      className="px-2.5 py-1 text-[#062B1F] hover:bg-[#DFF4E4] rounded-l-xl font-bold cursor-pointer"
+                      className="px-2.5 py-1 text-[#16181D] dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 rounded-l-xl font-bold cursor-pointer"
                     >
                       -
                     </button>
-                    <span className="px-2 font-bold text-[#062B1F] tabular-nums">{item.quantity}</span>
+                    <span className="px-2 font-bold text-[#16181D] dark:text-white tabular-nums">{item.quantity}</span>
                     <button
                       type="button"
                       onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-                      className="px-2.5 py-1 text-[#062B1F] hover:bg-[#DFF4E4] rounded-r-xl font-bold cursor-pointer"
+                      className="px-2.5 py-1 text-[#16181D] dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 rounded-r-xl font-bold cursor-pointer"
                     >
                       +
                     </button>
                   </div>
-                  <span className="font-extrabold text-xs text-[#062B1F] min-w-14 text-right tabular-nums">
+                  <span className="font-extrabold text-xs text-[#16181D] dark:text-white min-w-14 text-right tabular-nums">
                     ${(item.product.price * item.quantity).toFixed(2)}
                   </span>
                   <button
                     type="button"
                     onClick={() => removeFromCart(item.product.id)}
-                    className="text-[#2B4338]/60 hover:text-rose-600 p-1 cursor-pointer"
+                    className="text-[#68717C] dark:text-[#8B929C] hover:text-rose-600 dark:hover:text-rose-400 p-1 cursor-pointer"
                     aria-label="Remove item"
                   >
                     <X className="w-3.5 h-3.5" />
@@ -521,7 +521,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
         {/* 2. Fulfillment Method */}
         <div className="space-y-3">
-          <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-[#145A38]">
+          <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-[#38765A] dark:text-[#B7E36D]">
             Fulfillment Method
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
@@ -531,18 +531,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               onClick={() => setDeliveryMethod('delivery')}
               className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-2.5 sm:gap-3 cursor-pointer ${
                 deliveryMethod === 'delivery'
-                  ? 'border-[#145A38] bg-[#DFF4E4]/65 shadow-sm'
-                  : 'border-[#0B3D2B]/14 bg-white/75 hover:border-[#145A38]/40'
+                  ? 'border-[#38765A] dark:border-[#B7E36D] bg-[#B7E36D]/14 shadow-sm'
+                  : 'border-slate-900/10 dark:border-white/12 fb-glass-subtle'
               }`}
             >
               <Truck
                 className={`w-5 h-5 shrink-0 mt-0.5 ${
-                  deliveryMethod === 'delivery' ? 'text-[#145A38]' : 'text-[#2B4338]/60'
+                  deliveryMethod === 'delivery' ? 'text-[#38765A] dark:text-[#B7E36D]' : 'text-[#68717C] dark:text-[#8B929C]'
                 }`}
               />
               <div>
-                <div className="font-bold text-[#062B1F] text-xs">Home Delivery</div>
-                <p className="text-[11px] text-[#2B4338] mt-0.5 tabular-nums">
+                <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs">Home Delivery</div>
+                <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] mt-0.5 tabular-nums">
                   Delivered to your GPS pin or street address (${DELIVERY_FLAT_FEE.toFixed(2)})
                 </p>
               </div>
@@ -554,18 +554,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               onClick={() => setDeliveryMethod('pickup')}
               className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-2.5 sm:gap-3 cursor-pointer ${
                 deliveryMethod === 'pickup'
-                  ? 'border-[#145A38] bg-[#DFF4E4]/65 shadow-sm'
-                  : 'border-[#0B3D2B]/14 bg-white/75 hover:border-[#145A38]/40'
+                  ? 'border-[#38765A] dark:border-[#B7E36D] bg-[#B7E36D]/14 shadow-sm'
+                  : 'border-slate-900/10 dark:border-white/12 fb-glass-subtle'
               }`}
             >
               <Store
                 className={`w-5 h-5 shrink-0 mt-0.5 ${
-                  deliveryMethod === 'pickup' ? 'text-[#145A38]' : 'text-[#2B4338]/60'
+                  deliveryMethod === 'pickup' ? 'text-[#38765A] dark:text-[#B7E36D]' : 'text-[#68717C] dark:text-[#8B929C]'
                 }`}
               />
               <div>
-                <div className="font-bold text-[#062B1F] text-xs">Pickup at Farm</div>
-                <p className="text-[11px] text-[#2B4338] mt-0.5">
+                <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs">Pickup at Farm</div>
+                <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
                   Collect directly from {farmNameInCart} (FREE)
                 </p>
               </div>
@@ -573,18 +573,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </div>
 
           {deliveryMethod === 'delivery' ? (
-            <div className="p-4 rounded-2xl border border-[#0B3D2B]/14 bg-white/70 backdrop-blur-md space-y-4">
+            <div className="p-4 rounded-2xl fb-glass-subtle space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-bold text-[#062B1F] flex items-center gap-1.5">
-                  <MapPin className="w-4 h-4 text-[#145A38]" />
+                <span className="text-xs font-bold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                   Delivery Location
                 </span>
-                <div className="inline-flex rounded-xl border border-[#0B3D2B]/15 bg-white p-0.5 text-[11px] font-bold">
+                <div className="inline-flex rounded-xl border border-slate-900/12 dark:border-white/12 bg-white dark:bg-[#24272C] p-0.5 text-[11px] font-bold">
                   <button
                     type="button"
                     onClick={() => setLocationMode('gps')}
                     className={`px-3 py-1.5 rounded-lg transition-colors flex items-center gap-1 cursor-pointer ${
-                      locationMode === 'gps' ? 'bg-[#062B1F] text-[#A8E635]' : 'text-[#2B4338] hover:bg-[#DFF4E4]/50'
+                      locationMode === 'gps' ? 'bg-[#B7E36D] text-[#101114]' : 'text-[#525B66] dark:text-[#A1A1AA]'
                     }`}
                   >
                     <Navigation className="w-3 h-3" />
@@ -594,7 +594,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     type="button"
                     onClick={() => setLocationMode('manual')}
                     className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                      locationMode === 'manual' ? 'bg-[#062B1F] text-[#A8E635]' : 'text-[#2B4338] hover:bg-[#DFF4E4]/50'
+                      locationMode === 'manual' ? 'bg-[#B7E36D] text-[#101114]' : 'text-[#525B66] dark:text-[#A1A1AA]'
                     }`}
                   >
                     Manual Address
@@ -606,7 +606,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <LiquidGlassButton
-                      variant="emerald"
+                      variant="lime"
                       size="xs"
                       onClick={handleDetectLocation}
                       disabled={gpsLoading}
@@ -620,7 +620,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     </LiquidGlassButton>
 
                     {gpsCoords && (
-                      <span className="text-[11px] font-bold text-[#145A38] bg-[#DFF4E4] border border-[#145A38]/25 px-2.5 py-1 rounded-lg tabular-nums">
+                      <span className="text-[11px] font-bold text-[#38765A] dark:text-[#B7E36D] bg-[#B7E36D]/20 border border-[#B7E36D]/35 px-2.5 py-1 rounded-lg tabular-nums">
                         GPS: {gpsCoords.lat.toFixed(5)}, {gpsCoords.lng.toFixed(5)}
                         {gpsCoords.accuracy ? ` (±${gpsCoords.accuracy}m)` : ''}
                       </span>
@@ -628,15 +628,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   </div>
 
                   {gpsError && (
-                    <div className="p-3 rounded-xl bg-[#F4D35E]/20 border border-[#F4D35E]/50 text-[#062B1F] text-xs flex items-start gap-2">
-                      <AlertCircle className="w-4 h-4 text-[#B48A18] shrink-0 mt-0.5" />
+                    <div className="p-3 rounded-xl bg-amber-500/12 border border-amber-500/30 text-[#16181D] dark:text-[#F5F5F7] text-xs flex items-start gap-2">
+                      <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                       <span>{gpsError}</span>
                     </div>
                   )}
 
                   {gpsCoords && (
                     <div className="space-y-2.5">
-                      <div className="rounded-2xl overflow-hidden border border-[#0B3D2B]/15 bg-white h-44">
+                      <div className="rounded-2xl overflow-hidden border border-slate-900/12 dark:border-white/12 bg-white h-44">
                         <iframe
                           title="Detected Delivery Location Map"
                           src={osmEmbedUrl}
@@ -647,7 +647,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
                       <div className="grid grid-cols-2 gap-2 text-xs">
                         <div>
-                          <label className="text-[11px] font-semibold text-[#2B4338] block mb-1">
+                          <label className="text-[11px] font-semibold text-[#525B66] dark:text-[#A1A1AA] block mb-1">
                             Adjust Latitude
                           </label>
                           <input
@@ -661,7 +661,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                           />
                         </div>
                         <div>
-                          <label className="text-[11px] font-semibold text-[#2B4338] block mb-1">
+                          <label className="text-[11px] font-semibold text-[#525B66] dark:text-[#A1A1AA] block mb-1">
                             Adjust Longitude
                           </label>
                           <input
@@ -681,8 +681,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                         onClick={() => setGpsConfirmed(true)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition-colors cursor-pointer ${
                           gpsConfirmed
-                            ? 'bg-[#145A38] text-white border-[#145A38]'
-                            : 'bg-white text-[#145A38] border-[#145A38]/30 hover:bg-[#DFF4E4]'
+                            ? 'bg-[#B7E36D] text-[#101114] border-[#B7E36D]'
+                            : 'fb-btn-glass'
                         }`}
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
@@ -695,7 +695,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div className="sm:col-span-1">
-                  <label className="font-semibold text-[#062B1F] block mb-1">
+                  <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                     Street Address {locationMode === 'manual' ? '*' : '(Optional)'}
                   </label>
                   <input
@@ -707,7 +707,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-[#062B1F] block mb-1">Suburb / Area</label>
+                  <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Suburb / Area</label>
                   <input
                     type="text"
                     value={suburb}
@@ -717,7 +717,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="font-semibold text-[#062B1F] block mb-1">
+                  <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                     City / Town {locationMode === 'manual' ? '*' : ''}
                   </label>
                   <input
@@ -731,7 +731,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
 
               <div className="text-xs">
-                <label className="font-semibold text-[#062B1F] block mb-1">
+                <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                   Delivery Instructions (Optional)
                 </label>
                 <input
@@ -744,33 +744,33 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
             </div>
           ) : (
-            <div className="p-4 rounded-2xl border border-[#145A38]/25 bg-[#DFF4E4]/55 space-y-3 text-xs">
+            <div className="p-4 rounded-2xl bg-[#B7E36D]/12 border border-[#B7E36D]/30 space-y-3 text-xs">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h4 className="font-bold text-[#062B1F] flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-[#145A38]" />
+                  <h4 className="font-bold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5">
+                    <MapPin className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                     Designated Farm Pickup Location
                   </h4>
-                  <p className="text-[#062B1F] font-semibold mt-1">{farmNameInCart}</p>
-                  <p className="text-[#2B4338] mt-0.5">
+                  <p className="text-[#16181D] dark:text-[#F5F5F7] font-semibold mt-1">{farmNameInCart}</p>
+                  <p className="text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
                     {loadingSeller ? 'Loading farm pickup address...' : designatedPickupAddress}
                   </p>
                 </div>
                 {sellerPaymentInfo.phone && (
-                  <span className="text-[11px] font-bold text-[#062B1F] bg-white px-2.5 py-1 rounded-xl border border-[#145A38]/20 shrink-0 tabular-nums">
+                  <span className="text-[11px] font-bold text-[#16181D] dark:text-[#F5F5F7] bg-white dark:bg-[#24272C] px-2.5 py-1 rounded-xl border border-slate-900/12 dark:border-white/12 shrink-0 tabular-nums">
                     {sellerPaymentInfo.phone}
                   </span>
                 )}
               </div>
 
-              <div className="p-3 rounded-xl bg-white/85 border border-[#145A38]/15 text-[#2B4338]">
-                <span className="font-bold text-[#062B1F]">Collection Instructions: </span>
+              <div className="p-3 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 text-[#525B66] dark:text-[#A1A1AA]">
+                <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">Collection Instructions: </span>
                 {designatedPickupInstructions}
               </div>
 
               <div>
-                <label className="font-semibold text-[#062B1F] block mb-1 flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-[#145A38]" />
+                <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1 flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
                   Preferred Collection Window
                 </label>
                 <input
@@ -788,7 +788,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         {/* 3. Contact & Order Notes */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
-            <label className="font-semibold text-[#062B1F] block mb-1">Contact Phone Number *</label>
+            <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Contact Phone Number *</label>
             <input
               type="tel"
               value={buyerPhone}
@@ -800,7 +800,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </div>
 
           <div>
-            <label className="font-semibold text-[#062B1F] block mb-1">Notes for Farmer (Optional)</label>
+            <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">Notes for Farmer (Optional)</label>
             <input
               type="text"
               value={notes}
@@ -813,7 +813,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
         {/* 4. Payment Options */}
         <div className="space-y-3">
-          <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-[#145A38]">
+          <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-[#38765A] dark:text-[#B7E36D]">
             Payment Option
           </h3>
 
@@ -824,18 +824,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               onClick={() => setPaymentCategory('cash_on_delivery')}
               className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-2.5 sm:gap-3 cursor-pointer ${
                 paymentCategory === 'cash_on_delivery'
-                  ? 'border-[#145A38] bg-[#DFF4E4]/65 shadow-sm'
-                  : 'border-[#0B3D2B]/14 bg-white/75 hover:border-[#145A38]/40'
+                  ? 'border-[#38765A] dark:border-[#B7E36D] bg-[#B7E36D]/14 shadow-sm'
+                  : 'border-slate-900/10 dark:border-white/12 fb-glass-subtle'
               }`}
             >
               <Banknote
                 className={`w-5 h-5 shrink-0 mt-0.5 ${
-                  paymentCategory === 'cash_on_delivery' ? 'text-[#145A38]' : 'text-[#2B4338]/60'
+                  paymentCategory === 'cash_on_delivery' ? 'text-[#38765A] dark:text-[#B7E36D]' : 'text-[#68717C] dark:text-[#8B929C]'
                 }`}
               />
               <div>
-                <div className="font-bold text-[#062B1F] text-xs">Option A: Cash on Delivery</div>
-                <p className="text-[11px] text-[#2B4338] mt-0.5">
+                <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs">Option A: Cash on Delivery</div>
+                <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
                   Pay in cash when your products are delivered or collected.
                 </p>
               </div>
@@ -847,18 +847,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               onClick={() => setPaymentCategory('electronic')}
               className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-2.5 sm:gap-3 cursor-pointer ${
                 paymentCategory === 'electronic'
-                  ? 'border-[#145A38] bg-[#DFF4E4]/65 shadow-sm'
-                  : 'border-[#0B3D2B]/14 bg-white/75 hover:border-[#145A38]/40'
+                  ? 'border-[#38765A] dark:border-[#B7E36D] bg-[#B7E36D]/14 shadow-sm'
+                  : 'border-slate-900/10 dark:border-white/12 fb-glass-subtle'
               }`}
             >
               <Smartphone
                 className={`w-5 h-5 shrink-0 mt-0.5 ${
-                  paymentCategory === 'electronic' ? 'text-[#145A38]' : 'text-[#2B4338]/60'
+                  paymentCategory === 'electronic' ? 'text-[#38765A] dark:text-[#B7E36D]' : 'text-[#68717C] dark:text-[#8B929C]'
                 }`}
               />
               <div>
-                <div className="font-bold text-[#062B1F] text-xs">Option B: Electronic Payment</div>
-                <p className="text-[11px] text-[#2B4338] mt-0.5">
+                <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs">Option B: Electronic Payment</div>
+                <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] mt-0.5">
                   Bank Transfer, EcoCash, or OneMoney with Proof of Payment (POP).
                 </p>
               </div>
@@ -866,16 +866,16 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </div>
 
           {paymentCategory === 'cash_on_delivery' ? (
-            <div className="p-3 sm:p-3.5 rounded-2xl bg-white/80 border border-[#0B3D2B]/12 text-xs text-[#2B4338] flex items-center gap-2.5">
-              <Clock className="w-4 h-4 text-[#B48A18] shrink-0" />
+            <div className="p-3 sm:p-3.5 rounded-2xl fb-glass-subtle text-xs text-[#525B66] dark:text-[#A1A1AA] flex items-center gap-2.5">
+              <Clock className="w-4 h-4 text-amber-500 shrink-0" />
               <span>
                 Payment status will remain{' '}
-                <strong className="text-[#062B1F]">Awaiting Payment (Pending until delivery)</strong> until you pay
+                <strong className="text-[#16181D] dark:text-[#F5F5F7]">Awaiting Payment (Pending until delivery)</strong> until you pay
                 upon delivery or pickup.
               </span>
             </div>
           ) : (
-            <div className="p-3 sm:p-4 rounded-2xl border border-[#0B3D2B]/14 bg-white/75 backdrop-blur-md space-y-3 sm:space-y-4">
+            <div className="p-3 sm:p-4 rounded-2xl fb-glass-subtle space-y-3 sm:space-y-4">
               <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                 {[
                   { id: 'ecocash', label: 'EcoCash', icon: Smartphone },
@@ -891,8 +891,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       onClick={() => setElectronicMethod(m.id as any)}
                       className={`p-2 sm:p-2.5 rounded-xl border text-[10px] sm:text-xs font-bold flex flex-col items-center gap-1 text-center leading-tight transition-all cursor-pointer ${
                         active
-                          ? 'border-[#062B1F] bg-[#062B1F] text-[#A8E635] shadow-md'
-                          : 'border-[#0B3D2B]/14 bg-white text-[#2B4338] hover:bg-[#DFF4E4]/50'
+                          ? 'border-[#B7E36D] bg-[#B7E36D] text-[#101114] shadow-sm'
+                          : 'border-slate-900/12 dark:border-white/12 bg-white dark:bg-[#24272C] text-[#525B66] dark:text-[#A1A1AA]'
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -902,41 +902,41 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 })}
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#DFF4E4]/55 border border-[#145A38]/20 space-y-1.5 text-xs">
-                <div className="font-bold text-[#062B1F] flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#145A38]" />
+              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 space-y-1.5 text-xs">
+                <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
                   <span>{farmNameInCart} Payment Details</span>
                 </div>
                 {electronicMethod === 'ecocash' && (
-                  <p className="text-[#2B4338]">
+                  <p className="text-[#525B66] dark:text-[#A1A1AA]">
                     <span className="font-semibold">EcoCash Number / Merchant:</span>{' '}
-                    <span className="font-mono font-bold text-[#062B1F]">{sellerPaymentInfo.ecocash}</span>
+                    <span className="font-mono font-bold text-[#16181D] dark:text-white">{sellerPaymentInfo.ecocash}</span>
                   </p>
                 )}
                 {electronicMethod === 'onemoney' && (
-                  <p className="text-[#2B4338]">
+                  <p className="text-[#525B66] dark:text-[#A1A1AA]">
                     <span className="font-semibold">OneMoney Number:</span>{' '}
-                    <span className="font-mono font-bold text-[#062B1F]">{sellerPaymentInfo.onemoney}</span>
+                    <span className="font-mono font-bold text-[#16181D] dark:text-white">{sellerPaymentInfo.onemoney}</span>
                   </p>
                 )}
                 {electronicMethod === 'bank_transfer' && (
-                  <p className="text-[#2B4338]">
+                  <p className="text-[#525B66] dark:text-[#A1A1AA]">
                     <span className="font-semibold">Bank Account Details:</span>{' '}
-                    <span className="font-mono font-bold text-[#062B1F]">{sellerPaymentInfo.bankAccount}</span>
+                    <span className="font-mono font-bold text-[#16181D] dark:text-white">{sellerPaymentInfo.bankAccount}</span>
                   </p>
                 )}
-                <p className="text-[11px] text-[#2B4338]">
-                  Reference to use: <span className="font-bold text-[#062B1F]">{user?.name || 'Your Name'}</span>
+                <p className="text-[11px] text-[#68717C] dark:text-[#8B929C]">
+                  Reference to use: <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{user?.name || 'Your Name'}</span>
                 </p>
               </div>
 
               {isDemoMode && (
-                <div className="p-3 rounded-xl bg-[#062B1F] text-white border border-[#A8E635]/40 space-y-2 text-xs">
+                <div className="p-3 rounded-xl bg-[#16181D] dark:bg-[#101114] text-white border border-[#B7E36D]/35 space-y-2 text-xs">
                   <div className="flex items-start gap-2">
-                    <Sparkles className="w-4 h-4 text-[#A8E635] shrink-0 mt-0.5" />
+                    <Sparkles className="w-4 h-4 text-[#B7E36D] shrink-0 mt-0.5" />
                     <div>
-                      <p className="font-bold text-[#A8E635]">Simulated Demo Payment</p>
-                      <p className="text-[11px] text-[#DFF4E4]/85 mt-0.5">
+                      <p className="font-bold text-[#B7E36D]">Simulated Demo Payment</p>
+                      <p className="text-[11px] text-white/75 mt-0.5">
                         No real money or PIN is needed. Attach a simulated demo Proof of Payment receipt in one click.
                       </p>
                     </div>
@@ -958,7 +958,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       setPopUploadNotice('Simulated demo POP attached — no real transfer required!');
                       setErrorMessage('');
                     }}
-                    className="w-full py-2 px-3 rounded-lg bg-[#A8E635] text-[#062B1F] font-extrabold text-[11px] hover:bg-[#b8f04e] transition-colors cursor-pointer"
+                    className="w-full py-2 px-3 rounded-lg fb-btn-accent font-extrabold text-[11px] cursor-pointer"
                   >
                     Attach Sample Demo POP (Simulated)
                   </button>
@@ -967,7 +967,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
-                  <label className="font-semibold text-[#062B1F] block mb-1">
+                  <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                     Transaction Reference (Optional)
                   </label>
                   <input
@@ -980,11 +980,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="font-semibold text-[#062B1F] block mb-1">
+                  <label className="font-semibold text-[#16181D] dark:text-[#F5F5F7] block mb-1">
                     Upload Proof of Payment (Image or PDF)
                   </label>
                   <div className="flex items-center gap-2">
-                    <label className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-dashed border-[#145A38] bg-[#DFF4E4]/50 hover:bg-[#DFF4E4] text-[#062B1F] font-bold cursor-pointer transition-colors">
+                    <label className="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-dashed border-[#38765A]/45 dark:border-[#B7E36D]/45 bg-[#B7E36D]/12 hover:bg-[#B7E36D]/20 text-[#16181D] dark:text-[#F5F5F7] font-bold cursor-pointer transition-colors">
                       {popUploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                       <span>
                         {popUploading
@@ -1005,14 +1005,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       <button
                         type="button"
                         onClick={handleCancelPopUpload}
-                        className="px-3 py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs cursor-pointer shrink-0"
+                        className="px-3 py-2.5 rounded-xl bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-500/25 font-bold text-xs cursor-pointer shrink-0"
                       >
                         Cancel
                       </button>
                     )}
                   </div>
                   {popUploadNotice && !popUploading && (
-                    <p className="text-[11px] text-[#145A38] font-bold mt-1 flex items-center gap-1">
+                    <p className="text-[11px] text-[#38765A] dark:text-[#B7E36D] font-bold mt-1 flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                       <span>{popUploadNotice}</span>
                     </p>
@@ -1021,24 +1021,24 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
 
               {popUrl && (
-                <div className="p-3 rounded-xl bg-white border border-[#0B3D2B]/15 flex items-center justify-between gap-3">
+                <div className="p-3 rounded-xl bg-white dark:bg-[#24272C] border border-slate-900/10 dark:border-white/12 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     {popUrl.startsWith('data:application/pdf') ||
                     popFileName.toLowerCase().endsWith('.pdf') ||
                     popUrl.toLowerCase().includes('.pdf') ? (
-                      <div className="w-10 h-10 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
                         <FileText className="w-5 h-5" />
                       </div>
                     ) : (
                       <img
                         src={popUrl}
                         alt="Proof of payment preview"
-                        className="w-10 h-10 rounded-lg object-cover border border-[#0B3D2B]/15 shrink-0"
+                        className="w-10 h-10 rounded-lg object-cover border border-slate-900/12 dark:border-white/12 shrink-0"
                       />
                     )}
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#062B1F] truncate">{popFileName}</p>
-                      <p className="text-[11px] text-[#B48A18] font-semibold">
+                      <p className="text-xs font-bold text-[#16181D] dark:text-[#F5F5F7] truncate">{popFileName}</p>
+                      <p className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold">
                         Status upon checkout: Pending Verification
                       </p>
                     </div>
@@ -1050,17 +1050,17 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       setPopFileName('');
                       setPopUploadNotice('');
                     }}
-                    className="text-xs text-[#2B4338] hover:text-rose-600 font-semibold px-2 py-1 cursor-pointer"
+                    className="text-xs text-[#525B66] dark:text-[#A1A1AA] hover:text-rose-600 dark:hover:text-rose-400 font-semibold px-2 py-1 cursor-pointer"
                   >
                     Remove
                   </button>
                 </div>
               )}
 
-              <p className="text-[11px] text-[#2B4338] leading-relaxed">
+              <p className="text-[11px] text-[#525B66] dark:text-[#A1A1AA] leading-relaxed">
                 Note: Your order will be marked{' '}
-                <span className="font-bold text-[#062B1F]">{popUrl ? 'Pending Verification' : 'Awaiting Payment'}</span>.
-                Payment is only marked <span className="font-bold text-[#062B1F]">Paid</span> after the farmer verifies
+                <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">{popUrl ? 'Pending Verification' : 'Awaiting Payment'}</span>.
+                Payment is only marked <span className="font-bold text-[#16181D] dark:text-[#F5F5F7]">Paid</span> after the farmer verifies
                 your Proof of Payment.
               </p>
             </div>
@@ -1068,20 +1068,20 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         </div>
 
         {/* 5. Total Breakdown & Place Order Button */}
-        <div className="p-4 rounded-2xl bg-[#062B1F] text-white space-y-2 text-xs shadow-lg border border-white/15">
-          <div className="flex justify-between text-[#DFF4E4]/80">
+        <div className="p-4 rounded-2xl bg-[#16181D] dark:bg-[#24272C] text-white space-y-2 text-xs shadow-lg border border-slate-900/10 dark:border-white/12">
+          <div className="flex justify-between text-white/75">
             <span>Produce Subtotal</span>
             <span className="tabular-nums font-bold text-white">${subtotal.toFixed(2)}</span>
           </div>
-          <div className="flex justify-between text-[#DFF4E4]/80">
+          <div className="flex justify-between text-white/75">
             <span>Fulfillment Fee</span>
             <span className="tabular-nums font-bold text-white">
               {deliveryMethod === 'delivery' ? `$${appliedDeliveryFee.toFixed(2)}` : 'FREE (Farm Pickup)'}
             </span>
           </div>
-          <div className="flex justify-between text-base font-extrabold pt-2 border-t border-white/15">
+          <div className="flex justify-between text-base font-extrabold pt-2 border-t border-white/12">
             <span>Total Amount</span>
-            <span className="text-[#A8E635] tabular-nums">${finalTotal.toFixed(2)}</span>
+            <span className="text-[#B7E36D] tabular-nums">${finalTotal.toFixed(2)}</span>
           </div>
         </div>
 
@@ -1091,7 +1091,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           variant="lime"
           size="lg"
           disabled={isSubmitting || popUploading}
-          className="w-full shadow-xl"
+          className="w-full shadow-md"
         >
           {isSubmitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
           <span>
