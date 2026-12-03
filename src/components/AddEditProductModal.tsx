@@ -358,7 +358,7 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
       }
       subtitle="Direct farm gate listing with instant photo upload & real-time buyer visibility"
     >
-      <form onSubmit={handleSubmit} className="p-6 space-y-5 text-xs">
+      <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 sm:space-y-5 text-xs">
         {successNotice && (
           <div className="p-3.5 rounded-2xl bg-[#DFF4E4] border border-[#145A38]/25 text-[#062B1F] font-bold flex items-center gap-2.5">
             <CheckCircle2 className="w-5 h-5 text-[#145A38] shrink-0" />
@@ -505,22 +505,22 @@ export const AddEditProductModal: React.FC<AddEditProductModalProps> = ({
           />
         </div>
 
-        <div className="space-y-3 bg-[#DFF4E4]/45 p-4 rounded-2xl border border-[#145A38]/15">
-          <div className="flex items-center justify-between">
+        <div className="space-y-2.5 sm:space-y-3 bg-[#DFF4E4]/45 p-3 sm:p-4 rounded-2xl border border-[#145A38]/15">
+          <div className="flex items-center justify-between gap-2">
             <label className="font-bold text-[#062B1F] block">
-              Product Photo (Mobile Camera &amp; Gallery Upload)
+              Product Photo
             </label>
-            <span className="text-[11px] text-[#145A38] font-semibold flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5" /> Auto-compressed &amp; optimized
+            <span className="text-[10px] sm:text-[11px] text-[#145A38] font-semibold flex items-center gap-1">
+              <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5" /> Auto-compressed
             </span>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
             <div className="relative group shrink-0">
               <img
                 src={previewObjectUrl || imageUrl}
                 alt="Produce preview"
-                className="w-24 h-24 rounded-2xl object-cover border-2 border-[#145A38] bg-white shadow-md"
+                className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-[#145A38] bg-white shadow-md"
               />
               {isUploadingPhoto && (
                 <div className="absolute inset-0 bg-[#062B1F]/75 rounded-2xl flex flex-col items-center justify-center text-white text-[10px] font-bold">

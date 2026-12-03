@@ -96,22 +96,22 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
       id="order-confirmation-overlay"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="fixed inset-0 z-50 bg-[#062B1F]/78 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#062B1F]/78 backdrop-blur-xl flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
     >
       <motion.div
         initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 16 }}
         animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-        className="w-full max-w-lg my-4"
+        className="w-full max-w-lg my-2 sm:my-4"
       >
         <LiquidGlassCard
           id="order-confirmation-card"
           variant="dark"
           shimmer
-          className="p-6 sm:p-8 text-center space-y-6"
+          className="p-4 sm:p-8 text-center space-y-4 sm:space-y-6"
         >
           {/* Smooth Animated Green Checkmark */}
-          <div className="relative mx-auto w-22 h-22 flex items-center justify-center">
+          <div className="relative mx-auto w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
             {!prefersReducedMotion && (
               <motion.span
                 animate={{ scale: [1, 1.35, 1], opacity: [0.5, 0, 0.5] }}
@@ -123,18 +123,18 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
               initial={prefersReducedMotion ? undefined : { scale: 0.5, rotate: -15 }}
               animate={prefersReducedMotion ? undefined : { scale: 1, rotate: 0 }}
               transition={{ type: 'spring', stiffness: 340, damping: 20 }}
-              className="relative w-20 h-20 rounded-full bg-linear-to-br from-[#A8E635] to-[#145A38] border-2 border-white/60 flex items-center justify-center text-[#062B1F] shadow-xl shadow-[#A8E635]/30"
+              className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-linear-to-br from-[#A8E635] to-[#145A38] border-2 border-white/60 flex items-center justify-center text-[#062B1F] shadow-xl shadow-[#A8E635]/30"
             >
-              <CheckCircle2 className="w-11 h-11 stroke-[2.5]" />
+              <CheckCircle2 className="w-9 h-9 sm:w-11 sm:h-11 stroke-[2.5]" />
             </motion.div>
           </div>
 
           {/* Confirmation Copy */}
-          <div className="space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          <div className="space-y-1.5 sm:space-y-2">
+            <h2 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
               Order Placed Successfully!
             </h2>
-            <p className="text-sm text-[#DFF4E4]/85 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#DFF4E4]/85 leading-relaxed">
               Your order has been received and sent to the farmer.
             </p>
           </div>

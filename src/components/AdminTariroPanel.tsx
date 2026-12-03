@@ -388,24 +388,24 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* TARIRO Overview Header & Metrics */}
-      <LiquidGlassCard variant="mint" className="p-5 sm:p-6 space-y-4">
+      <LiquidGlassCard variant="mint" className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#062B1F] border border-[#A8E635]/50 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#062B1F] border border-[#A8E635]/50 flex items-center justify-center shrink-0">
               <Bot className="w-5 h-5 text-[#A8E635]" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h2 className="text-lg font-extrabold text-[#062B1F]">
+                <h2 className="text-base sm:text-lg font-extrabold text-[#062B1F]">
                   TARIRO Agricultural Knowledge Assistant
                 </h2>
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold border bg-[#DFF4E4] text-[#145A38] border-[#145A38]/25">
                   Free Knowledge Engine · Active (No API Key)
                 </span>
               </div>
-              <p className="text-xs text-[#0B3D2B]/75">
+              <p className="text-xs text-[#0B3D2B]/75 mt-0.5">
                 Add or edit Q&amp;A guides, upload PDF/Word manuals, organise topics, and resolve farmer knowledge gaps.
               </p>
             </div>
@@ -423,10 +423,10 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
           </LiquidGlassButton>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
-          <div className="p-3.5 rounded-2xl bg-white/80 border border-white">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 tabular-nums">
+          <div className="p-3 sm:p-3.5 rounded-2xl bg-white/80 border border-white">
             <div className="text-[11px] font-semibold text-[#0B3D2B]/65">Total Queries</div>
-            <div className="text-2xl font-black text-[#062B1F] mt-0.5">
+            <div className="text-xl sm:text-2xl font-black text-[#062B1F] mt-0.5">
               {analytics?.totalQueries ?? 0}
             </div>
             <div className="text-[10px] text-[#145A38] font-semibold">
@@ -434,9 +434,9 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-white/80 border border-white">
+          <div className="p-3 sm:p-3.5 rounded-2xl bg-white/80 border border-white">
             <div className="text-[11px] font-semibold text-[#0B3D2B]/65">Knowledge Entries</div>
-            <div className="text-2xl font-black text-[#145A38] mt-0.5">
+            <div className="text-xl sm:text-2xl font-black text-[#145A38] mt-0.5">
               {docs.filter(d => d.active).length}
             </div>
             <div className="text-[10px] text-[#0B3D2B]/65">
@@ -444,18 +444,18 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-white/80 border border-white">
+          <div className="p-3 sm:p-3.5 rounded-2xl bg-white/80 border border-white">
             <div className="text-[11px] font-semibold text-[#0B3D2B]/65">User Feedback</div>
-            <div className="text-2xl font-black text-[#062B1F] mt-0.5 flex items-center gap-2">
+            <div className="text-xl sm:text-2xl font-black text-[#062B1F] mt-0.5 flex items-center gap-2">
               <span className="text-[#145A38]">{analytics?.helpfulCount ?? 0} 👍</span>
               <span className="text-sm text-rose-600">{analytics?.notHelpfulCount ?? 0} 👎</span>
             </div>
             <div className="text-[10px] text-[#0B3D2B]/65">Rated interactions</div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-white/80 border border-white">
+          <div className="p-3 sm:p-3.5 rounded-2xl bg-white/80 border border-white">
             <div className="text-[11px] font-semibold text-[#0B3D2B]/65">Open Unanswered</div>
-            <div className="text-2xl font-black text-amber-700 mt-0.5">
+            <div className="text-xl sm:text-2xl font-black text-amber-700 mt-0.5">
               {openUnanswered.length}
             </div>
             <div className="text-[10px] text-[#0B3D2B]/65">
@@ -466,9 +466,9 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
       </LiquidGlassCard>
 
       {/* Add / Edit / Upload & Indexed Documents Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
         {/* Add / Edit Form */}
-        <LiquidGlassCard variant="light" className="p-5 sm:p-6 space-y-4">
+        <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <h3 className="font-extrabold text-[#062B1F] text-base flex items-center gap-2">
               {editingDocId ? (
@@ -556,7 +556,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                 value={docTitle}
                 onChange={e => setDocTitle(e.target.value)}
                 placeholder="e.g. Maize Planting & Pfumvudza Spacing in Zimbabwe"
-                className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
               />
             </div>
 
@@ -570,7 +570,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                 value={docQuestion}
                 onChange={e => setDocQuestion(e.target.value)}
                 placeholder="e.g. How do I plant maize under Pfumvudza and how much Compound D should I apply?"
-                className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
               />
             </div>
 
@@ -580,7 +580,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                 <select
                   value={docCategory}
                   onChange={e => setDocCategory(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
                 >
                   {availableCategories.map(c => (
                     <option key={c} value={c}>{c}</option>
@@ -592,7 +592,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                 <select
                   value={docLanguage}
                   onChange={e => setDocLanguage(e.target.value as any)}
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
                 >
                   <option value="en">English</option>
                   <option value="sn">Shona</option>
@@ -609,7 +609,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                 value={docTags}
                 onChange={e => setDocTags(e.target.value)}
                 placeholder="maize, chibage, pfumvudza, basal fertiliser, Region II"
-                className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
               />
             </div>
 
@@ -651,7 +651,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                     value={docAltQuestions}
                     onChange={e => setDocAltQuestions(e.target.value)}
                     placeholder={"What spacing and basal rate does maize need?\nHow do I plant chibage with Pfumvudza basins?"}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
                   />
                 </div>
                 <div>
@@ -664,7 +664,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                     value={docContent}
                     onChange={e => setDocContent(e.target.value)}
                     placeholder="Use clear headings (## Overview, ### Step-by-Step Management), numbered steps, Key Terms Explained, and Zimbabwe practical examples..."
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
                   />
                 </div>
                 <div>
@@ -677,7 +677,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                     value={docFollowUps}
                     onChange={e => setDocFollowUps(e.target.value)}
                     placeholder={"How do I apply Compound D and top-dressing?\nHow do I test soil pH and apply lime?"}
-                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                    className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -688,7 +688,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                       value={docSourceOrg}
                       onChange={e => setDocSourceOrg(e.target.value)}
                       placeholder="e.g. AGRITEX Zimbabwe / DR&SS"
-                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
                     />
                   </div>
                   <div>
@@ -698,7 +698,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                       value={docSourceRef}
                       onChange={e => setDocSourceRef(e.target.value)}
                       placeholder="e.g. Good Agronomic Practices Handbook"
-                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
                     />
                   </div>
                 </div>
@@ -708,7 +708,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                     <select
                       value={docReviewStatus}
                       onChange={e => setDocReviewStatus(e.target.value as any)}
-                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
                     >
                       <option value="verified">Verified</option>
                       <option value="needs_review">Needs Review</option>
@@ -721,7 +721,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                       type="date"
                       value={docReviewedAt}
                       onChange={e => setDocReviewedAt(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
                     />
                   </div>
                 </div>
@@ -751,7 +751,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
         </LiquidGlassCard>
 
         {/* Indexed Agricultural Sources List */}
-        <LiquidGlassCard variant="light" className="p-5 sm:p-6 space-y-4">
+        <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
           <div className="flex items-center justify-between gap-2 flex-wrap">
             <h3 className="font-extrabold text-[#062B1F] text-base flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-[#145A38]" />
@@ -770,13 +770,13 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                 value={searchFilter}
                 onChange={e => setSearchFilter(e.target.value)}
                 placeholder="Search topics, keywords, questions..."
-                className="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F]"
+                className="w-full pl-8 pr-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
               />
             </div>
             <select
               value={filterCategory}
               onChange={e => setFilterCategory(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-[#062B1F] font-semibold"
+              className="w-full px-3 py-2 rounded-xl bg-white border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] font-semibold"
             >
               <option value="All">All Agricultural Topics ({docs.length})</option>
               {availableCategories.map(cat => {
@@ -791,7 +791,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
           </div>
 
           {filteredDocs.length === 0 ? (
-            <div className="text-center py-10 border border-dashed border-[#062B1F]/15 rounded-2xl p-6 space-y-2">
+            <div className="text-center py-10 border border-dashed border-[#062B1F]/15 rounded-2xl p-5 sm:p-6 space-y-2">
               <FileText className="w-9 h-9 text-[#145A38]/40 mx-auto" />
               <div className="text-sm font-bold text-[#062B1F]">
                 {docs.length === 0 ? 'Knowledge Library is empty' : 'No entries match your filter'}
@@ -803,7 +803,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
               </p>
             </div>
           ) : (
-            <div className="space-y-3 max-h-[500px] overflow-y-auto pr-1">
+            <div className="space-y-3 lg:max-h-[500px] lg:overflow-y-auto lg:pr-1">
               {filteredDocs.map((d) => (
                 <div
                   key={d.id}
@@ -918,9 +918,9 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
       </div>
 
       {/* Unanswered Questions + User Feedback Monitoring */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 items-start">
         {/* Unanswered Questions Monitor */}
-        <LiquidGlassCard variant="light" className="p-5 sm:p-6 space-y-4">
+        <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-extrabold text-[#062B1F] text-base flex items-center gap-2">
               <HelpCircle className="w-4 h-4 text-amber-600" />
@@ -933,7 +933,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
               Questions lacking Knowledge Library coverage or marked needing improvement appear here.
             </p>
           ) : (
-            <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+            <div className="space-y-2.5 lg:max-h-80 lg:overflow-y-auto lg:pr-1">
               {(analytics?.unansweredQuestions || []).map((q) => (
                 <div
                   key={q.id}
@@ -953,18 +953,18 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
                   </div>
                   <div className="text-[11px] text-[#0B3D2B]/70">{q.reason}</div>
                   {q.status === 'open' && (
-                    <div className="flex items-center gap-2 pt-1">
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
                       <button
                         type="button"
                         onClick={() => handleResolveUnanswered(q, true)}
-                        className="px-2.5 py-1 rounded-lg bg-[#062B1F] text-[#A8E635] text-[10px] font-bold cursor-pointer"
+                        className="px-2.5 py-1.5 sm:py-1 rounded-lg bg-[#062B1F] text-[#A8E635] text-[10px] font-bold cursor-pointer"
                       >
                         Add Knowledge Guide
                       </button>
                       <button
                         type="button"
                         onClick={() => handleResolveUnanswered(q, false)}
-                        className="px-2.5 py-1 rounded-lg bg-[#DFF4E4] text-[#145A38] text-[10px] font-bold cursor-pointer"
+                        className="px-2.5 py-1.5 sm:py-1 rounded-lg bg-[#DFF4E4] text-[#145A38] text-[10px] font-bold cursor-pointer"
                       >
                         Mark Resolved
                       </button>
@@ -977,7 +977,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
         </LiquidGlassCard>
 
         {/* Feedback & Top Topics */}
-        <LiquidGlassCard variant="light" className="p-5 sm:p-6 space-y-4">
+        <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
           <h3 className="font-extrabold text-[#062B1F] text-base flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-[#145A38]" />
             <span>User Feedback &amp; Popular Topics</span>
@@ -1001,7 +1001,7 @@ export const AdminTariroPanel: React.FC<AdminTariroPanelProps> = ({ adminId, onN
               Farmer &amp; buyer feedback ratings from TARIRO chat replies appear here.
             </p>
           ) : (
-            <div className="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+            <div className="space-y-2.5 lg:max-h-64 lg:overflow-y-auto lg:pr-1">
               {analytics!.recentFeedback.map(fb => (
                 <div
                   key={fb.id}

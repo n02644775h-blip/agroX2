@@ -16,6 +16,7 @@ import { db } from '../firebase/config';
 import { handleFirestoreError, OperationType } from '../firebase/errorHandler';
 import { sanitizeForFirestore } from '../context/AuthContext';
 import { AdRequest, AdRequestStatus } from '../types';
+import { demoStore } from '../demo/demoStore';
 
 export function parseFirestoreAdRequest(docId: string, data: any): AdRequest {
   let createdAtStr = new Date().toISOString();
@@ -103,6 +104,17 @@ export function subscribeToFirebaseAdRequests(
   onUpdate?: (ads: AdRequest[]) => void,
   onError?: (err: any) => void
 ): () => void {
+  if (demoStore.isActive()) {
+    const emit = () => {
+      if (!demoStore.isActive()) return;
+      let ads = demoStore.getAdRequests();
+      if (filter?.farmerId) ads = ads.filter((a) => a.farmerId === filter.farmerId);
+      if (filter?.status && filter.status !== 'all') ads = ads.filter((a) => a.status === filter.status);
+      onUpdate?.(ads);
+    };
+    emit();
+    return demoStore.subscribe(emit);
+  }
   try {
     const colRef = collection(db, 'adRequests');
     let q = query(colRef);

@@ -11,6 +11,7 @@ import {
 import { db } from '../firebase/config';
 import { sanitizeForFirestore } from '../context/AuthContext';
 import { BuyerRequest, BuyerRequestStatus } from '../types';
+import { demoStore } from '../demo/demoStore';
 
 const toIsoString = (val: any, fallback: string): string => {
   if (!val) return fallback;
@@ -62,6 +63,15 @@ export function subscribeToFirebaseBuyerRequests(
   onUpdate: (requests: BuyerRequest[]) => void,
   onError?: (err: any) => void
 ): () => void {
+  if (demoStore.isActive()) {
+    const emit = () => {
+      if (!demoStore.isActive()) return;
+      const all = demoStore.getBuyerRequests();
+      onUpdate(filter?.buyerId ? all.filter((r) => r.buyerId === filter.buyerId) : all);
+    };
+    emit();
+    return demoStore.subscribe(emit);
+  }
   try {
     const colRef = collection(db, 'buyerRequests');
     const q = filter?.buyerId
@@ -91,6 +101,9 @@ export function subscribeToFirebaseBuyerRequests(
 }
 
 export async function saveFirebaseBuyerRequest(req: BuyerRequest): Promise<void> {
+  if (demoStore.isActive()) {
+    return;
+  }
   try {
     await setDoc(
       doc(db, 'buyerRequests', req.id),
@@ -110,6 +123,10 @@ export async function updateFirebaseBuyerRequestStatus(
   status: BuyerRequestStatus,
   existingReq?: BuyerRequest
 ): Promise<void> {
+  if (demoStore.isActive()) {
+    demoStore.updateBuyerRequestStatus(id, status);
+    return;
+  }
   try {
     const now = new Date().toISOString();
     await setDoc(
@@ -134,6 +151,7 @@ export async function markFirebaseRequestResponded(
   existingReq?: BuyerRequest
 ): Promise<void> {
   if (!farmerId) return;
+  if (demoStore.isActive()) return;
   try {
     const existingResponders = Array.isArray(existingReq?.respondedFarmerIds)
       ? existingReq.respondedFarmerIds
@@ -165,6 +183,10 @@ export async function markFirebaseRequestResponded(
 }
 
 export async function deleteFirebaseBuyerRequest(id: string): Promise<void> {
+  if (demoStore.isActive()) {
+    demoStore.deleteBuyerRequest(id);
+    return;
+  }
   try {
     await deleteDoc(doc(db, 'buyerRequests', id));
   } catch (err) {

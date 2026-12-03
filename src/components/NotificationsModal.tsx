@@ -14,7 +14,8 @@ import {
   Clock,
   Megaphone,
   Sparkles,
-  BellRing
+  BellRing,
+  Trash2
 } from 'lucide-react';
 
 interface NotificationsModalProps {
@@ -26,7 +27,14 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
   onClose,
   onSelectNotification
 }) => {
-  const { user, notifications, markNotificationAsRead, markAllNotificationsAsRead } = useAuth();
+  const {
+    user,
+    notifications,
+    markNotificationAsRead,
+    markAllNotificationsAsRead,
+    deleteNotification,
+    clearAllNotifications
+  } = useAuth();
   const [pushPerm, setPushPerm] = useState<NotificationPermission | 'unsupported'>(() =>
     pushNotificationService.getPermissionStatus()
   );
@@ -93,6 +101,17 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                 <span>Mark all read</span>
               </button>
             )}
+            {notifications.length > 0 && (
+              <button
+                type="button"
+                id="notifications-clear-all-btn"
+                onClick={clearAllNotifications}
+                className="text-xs font-bold text-rose-200 hover:text-white hover:underline flex items-center gap-1 cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Clear all</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={onClose}
@@ -130,36 +149,49 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
             </div>
           ) : (
             notifications.map(notif => (
-              <button
+              <div
                 key={notif.id}
-                type="button"
-                onClick={() => {
-                  markNotificationAsRead(notif.id);
-                  onSelectNotification(notif);
-                }}
-                className={`w-full text-left p-3.5 rounded-2xl flex items-start gap-3 cursor-pointer transition-all border ${
+                className={`w-full rounded-2xl flex items-start gap-2 transition-all border ${
                   notif.read
                     ? 'bg-white/60 hover:bg-white border-transparent'
                     : 'bg-[#DFF4E4]/75 hover:bg-[#DFF4E4] border-[#145A38]/20 shadow-xs'
                 }`}
               >
-                <div className="p-2 rounded-xl bg-white border border-[#062B1F]/10 shadow-2xs shrink-0 mt-0.5">
-                  {getIcon(notif.type)}
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <h4 className={`text-xs truncate ${notif.read ? 'font-semibold text-[#062B1F]' : 'font-extrabold text-[#062B1F]'}`}>
-                      {notif.title}
-                    </h4>
-                    <span className="text-[10px] text-[#0B3D2B]/55 flex items-center gap-1 shrink-0 tabular-nums">
-                      <Clock className="w-2.5 h-2.5" />
-                      {new Date(notif.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                    </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    markNotificationAsRead(notif.id);
+                    onSelectNotification(notif);
+                  }}
+                  className="flex-1 min-w-0 text-left p-3.5 flex items-start gap-3 cursor-pointer"
+                >
+                  <div className="p-2 rounded-xl bg-white border border-[#062B1F]/10 shadow-2xs shrink-0 mt-0.5">
+                    {getIcon(notif.type)}
                   </div>
-                  <p className="text-xs text-[#0B3D2B]/75 mt-0.5 leading-relaxed">{notif.message}</p>
-                </div>
-              </button>
+
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className={`text-xs truncate ${notif.read ? 'font-semibold text-[#062B1F]' : 'font-extrabold text-[#062B1F]'}`}>
+                        {notif.title}
+                      </h4>
+                      <span className="text-[10px] text-[#0B3D2B]/55 flex items-center gap-1 shrink-0 tabular-nums">
+                        <Clock className="w-2.5 h-2.5" />
+                        {new Date(notif.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      </span>
+                    </div>
+                    <p className="text-xs text-[#0B3D2B]/75 mt-0.5 leading-relaxed">{notif.message}</p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => deleteNotification(notif.id)}
+                  aria-label={`Delete notification ${notif.title}`}
+                  title="Remove notification"
+                  className="p-2 mt-2 mr-2 rounded-xl text-[#0B3D2B]/45 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0 cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
             ))
           )}
         </div>

@@ -2,32 +2,55 @@ import React, { useState, useEffect } from 'react';
 import { Announcement } from '../types';
 import { subscribeToFirebaseAnnouncements } from '../services/firebaseAnnouncements';
 import { useAuth } from '../context/AuthContext';
+import { DEMO_DISMISSED_ANNOUNCEMENTS_KEY } from '../demo/demoConfig';
+import { demoStore } from '../demo/demoStore';
 import { Bell, X, ShieldAlert } from 'lucide-react';
 
+const readDismissedAnnouncements = (demoActive: boolean): string[] => {
+  try {
+    const raw = demoActive
+      ? sessionStorage.getItem(DEMO_DISMISSED_ANNOUNCEMENTS_KEY)
+      : localStorage.getItem('dismissed_announcements');
+    return JSON.parse(raw || '[]');
+  } catch {
+    return [];
+  }
+};
+
 export const AnnouncementsBanner: React.FC = () => {
-  const { user } = useAuth();
+  const { user, isDemoMode } = useAuth();
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
-  const [dismissedIds, setDismissedIds] = useState<string[]>(() => {
-    try {
-      return JSON.parse(localStorage.getItem('dismissed_announcements') || '[]');
-    } catch {
-      return [];
-    }
-  });
+  const [dismissedIds, setDismissedIds] = useState<string[]>(() =>
+    readDismissedAnnouncements(demoStore.isActive())
+  );
+
+  useEffect(() => {
+    setDismissedIds(readDismissedAnnouncements(isDemoMode || demoStore.isActive()));
+  }, [isDemoMode]);
 
   useEffect(() => {
     const unsubscribe = subscribeToFirebaseAnnouncements(user?.role, (data) => {
       setAnnouncements(data);
     });
+    const unsubDemo = isDemoMode
+      ? demoStore.subscribe(() => {
+          setDismissedIds(readDismissedAnnouncements(true));
+        })
+      : () => {};
     return () => {
       unsubscribe();
+      unsubDemo();
     };
-  }, [user?.role]);
+  }, [user?.role, isDemoMode]);
 
   const handleDismiss = (id: string) => {
     const updated = [...dismissedIds, id];
     setDismissedIds(updated);
-    localStorage.setItem('dismissed_announcements', JSON.stringify(updated));
+    if (isDemoMode || demoStore.isActive()) {
+      sessionStorage.setItem(DEMO_DISMISSED_ANNOUNCEMENTS_KEY, JSON.stringify(updated));
+    } else {
+      localStorage.setItem('dismissed_announcements', JSON.stringify(updated));
+    }
   };
 
   const activeAnnouncements = announcements.filter(a => !dismissedIds.includes(a.id));
@@ -39,31 +62,31 @@ export const AnnouncementsBanner: React.FC = () => {
   return (
     <div
       id="announcement-banner"
-      className={`px-4 py-2.5 transition-colors border-b backdrop-blur-xl ${
+      className={`px-3 py-1.5 sm:px-4 sm:py-2.5 transition-colors border-b backdrop-blur-xl ${
         isUrgent
           ? 'bg-[#F4D35E]/25 border-[#F4D35E]/45 text-[#062B1F]'
           : 'bg-[#0B3D2B] border-white/12 text-white'
       }`}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 text-sm">
-        <div className="flex items-center gap-2.5 flex-1 overflow-hidden">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3 text-xs sm:text-sm">
+        <div className="flex items-center gap-2 flex-1 min-w-0">
           {isUrgent ? (
-            <ShieldAlert className="w-5 h-5 text-[#062B1F] shrink-0" />
+            <ShieldAlert className="w-4 h-4 sm:w-5 sm:h-5 text-[#062B1F] shrink-0" />
           ) : (
-            <Bell className="w-4 h-4 text-[#A8E635] shrink-0" />
+            <Bell className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A8E635] shrink-0" />
           )}
-          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 truncate">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 truncate">
             <span
-              className={`font-bold text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full inline-block w-fit ${
+              className={`font-bold text-[10px] sm:text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0 ${
                 isUrgent
                   ? 'bg-[#062B1F] text-[#F4D35E]'
                   : 'bg-[#A8E635]/20 text-[#A8E635] border border-[#A8E635]/30'
               }`}
             >
-              {current.priority === 'urgent' ? 'Important Notice' : 'Update'}
+              {current.priority === 'urgent' ? 'Important' : 'Update'}
             </span>
             <span className="font-bold truncate">{current.title}:</span>
-            <span className="truncate text-xs sm:text-sm opacity-90">{current.content}</span>
+            <span className="hidden sm:inline truncate text-xs sm:text-sm opacity-90">{current.content}</span>
           </div>
         </div>
         <button
@@ -72,7 +95,7 @@ export const AnnouncementsBanner: React.FC = () => {
           className="p-1.5 rounded-full hover:bg-black/15 transition-colors shrink-0 cursor-pointer"
           aria-label="Dismiss announcement"
         >
-          <X className="w-4 h-4" />
+          <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </button>
       </div>
     </div>

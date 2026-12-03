@@ -31,9 +31,9 @@ export const LiquidGlassInput: React.FC<FrostedFieldProps> = ({
       )}
       <input
         {...rest}
-        className={`w-full ${leftIcon ? 'pl-10' : 'pl-4'} ${
-          rightSlot ? 'pr-10' : 'pr-4'
-        } py-2.5 rounded-2xl border backdrop-blur-md text-xs sm:text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#A8E635]/40 ${toneClass} ${className}`}
+        className={`w-full ${leftIcon ? 'pl-10' : 'pl-3.5 sm:pl-4'} ${
+          rightSlot ? 'pr-10' : 'pr-3.5 sm:pr-4'
+        } py-2 sm:py-2.5 rounded-xl sm:rounded-2xl border backdrop-blur-md text-base sm:text-sm transition-all focus:outline-none focus:ring-2 focus:ring-[#A8E635]/40 ${toneClass} ${className}`}
       />
       {rightSlot && (
         <span className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center">

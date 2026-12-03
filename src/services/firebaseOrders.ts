@@ -11,6 +11,7 @@ import {
 import { db } from '../firebase/config';
 import { sanitizeForFirestore } from '../context/AuthContext';
 import { Order, OrderStatus, PaymentStatus } from '../types';
+import { demoStore } from '../demo/demoStore';
 
 const toIsoString = (val: any, fallback: string): string => {
   if (!val) return fallback;
@@ -72,6 +73,15 @@ export function subscribeToFirebaseOrders(
   onUpdate: (orders: Order[]) => void,
   onError?: (err: any) => void
 ): () => void {
+  if (demoStore.isActive()) {
+    const emit = () => {
+      if (!demoStore.isActive()) return;
+      const targetUser = filter.buyerId || filter.farmerId || filter.userId;
+      onUpdate(demoStore.getOrders(targetUser));
+    };
+    emit();
+    return demoStore.subscribe(emit);
+  }
   try {
     const colRef = collection(db, 'orders');
     let q = query(colRef);
@@ -109,6 +119,9 @@ export function subscribeToFirebaseOrders(
 }
 
 export async function saveFirebaseOrder(order: Order): Promise<void> {
+  if (demoStore.isActive()) {
+    return;
+  }
   try {
     const docRef = doc(db, 'orders', order.id);
     await setDoc(docRef, sanitizeForFirestore({
@@ -128,6 +141,10 @@ export async function updateFirebaseOrderStatus(
   pickupTimeWindow?: string,
   pickupInstructions?: string
 ): Promise<void> {
+  if (demoStore.isActive()) {
+    demoStore.updateOrderStatus(orderId, status, note);
+    return;
+  }
   try {
     const docRef = doc(db, 'orders', orderId);
     const now = new Date().toISOString();
@@ -178,6 +195,16 @@ export async function updateFirebaseOrderPayment(
   },
   existingOrder?: Order
 ): Promise<void> {
+  if (demoStore.isActive()) {
+    demoStore.submitOrderPayment(orderId, {
+      paymentMethod: existingOrder?.paymentMethod || 'ecocash',
+      paymentStatus: updates.paymentStatus,
+      proofOfPaymentUrl: updates.proofOfPaymentUrl,
+      proofOfPaymentFileName: updates.proofOfPaymentFileName,
+      paymentReference: updates.paymentReference
+    });
+    return;
+  }
   try {
     const docRef = doc(db, 'orders', orderId);
     const payload = sanitizeForFirestore({

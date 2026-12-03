@@ -56,10 +56,10 @@ export const CartDrawer: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="px-5 py-4 border-b border-white/15 flex items-center justify-between bg-white/5">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-linear-to-br from-[#A8E635] to-[#145A38] text-[#062B1F] flex items-center justify-center shadow-md border border-white/40 shrink-0">
-                  <ShoppingBag className="w-5 h-5" />
+            <div className="px-4 py-3 sm:px-5 sm:py-4 border-b border-white/15 flex items-center justify-between bg-white/5">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-linear-to-br from-[#A8E635] to-[#145A38] text-[#062B1F] flex items-center justify-center shadow-md border border-white/40 shrink-0">
+                  <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
                   <h2 className="font-extrabold text-white text-base leading-tight truncate tabular-nums">
@@ -115,17 +115,17 @@ export const CartDrawer: React.FC = () => {
             )}
 
             {/* Cart Items List */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3">
+            <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
               {items.length === 0 ? (
-                <div className="h-full flex flex-col items-center justify-center text-center py-12 px-4">
-                  <div className="w-16 h-16 rounded-3xl bg-white/10 border border-white/20 flex items-center justify-center mb-4">
-                    <ShoppingBag className="w-8 h-8 text-[#A8E635]" />
+                <div className="h-full flex flex-col items-center justify-center text-center py-10 px-4">
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl bg-white/10 border border-white/20 flex items-center justify-center mb-3 sm:mb-4">
+                    <ShoppingBag className="w-7 h-7 sm:w-8 sm:h-8 text-[#A8E635]" />
                   </div>
                   <h3 className="text-base font-extrabold text-white">Your cart is empty</h3>
                   <p className="text-xs text-[#DFF4E4]/75 mt-1.5 max-w-xs leading-relaxed">
                     Explore fresh farm produce and fodder from local growers. Your selected items stay saved as you browse.
                   </p>
-                  <LiquidGlassButton variant="lime" size="sm" onClick={closeCart} className="mt-5">
+                  <LiquidGlassButton variant="lime" size="sm" onClick={closeCart} className="mt-4 sm:mt-5">
                     Browse Marketplace
                   </LiquidGlassButton>
                 </div>
@@ -135,7 +135,7 @@ export const CartDrawer: React.FC = () => {
                   return (
                     <div
                       key={item.product.id}
-                      className="p-3.5 rounded-2xl border border-white/16 bg-white/8 backdrop-blur-md flex gap-3.5 items-start hover:bg-white/12 transition-colors"
+                      className="p-2.5 sm:p-3.5 rounded-2xl border border-white/16 bg-white/8 backdrop-blur-md flex gap-2.5 sm:gap-3.5 items-start hover:bg-white/12 transition-colors"
                     >
                       <img
                         src={
@@ -144,7 +144,7 @@ export const CartDrawer: React.FC = () => {
                         }
                         alt={item.product.name}
                         referrerPolicy="no-referrer"
-                        className="w-16 h-16 rounded-xl object-cover bg-[#0B3D2B] border border-white/15 shrink-0"
+                        className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl object-cover bg-[#0B3D2B] border border-white/15 shrink-0"
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2">
@@ -201,7 +201,7 @@ export const CartDrawer: React.FC = () => {
 
             {/* Footer Totals & Checkout CTA */}
             {items.length > 0 && (
-              <div className="p-5 border-t border-white/15 bg-white/6 backdrop-blur-xl space-y-3 pb-safe">
+              <div className="p-3.5 sm:p-5 pb-[calc(0.875rem+env(safe-area-inset-bottom,0px))] sm:pb-5 border-t border-white/15 bg-white/6 backdrop-blur-xl space-y-2.5 sm:space-y-3">
                 <div className="space-y-1.5 text-xs">
                   <div className="flex items-center justify-between text-[#DFF4E4]/80">
                     <span>Products Subtotal ({totalItems} items)</span>

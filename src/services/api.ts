@@ -29,6 +29,8 @@ import {
   TariroAnalyticsSummary,
   TariroUnansweredQuestion
 } from '../types';
+import { demoStore } from '../demo/demoStore';
+import { isDemoToken } from '../demo/demoConfig';
 
 const API_BASE = '/api';
 
@@ -37,6 +39,9 @@ class ApiService {
 
   setToken(token: string | null) {
     this.token = token;
+    if (isDemoToken(token) || demoStore.isActive()) {
+      return;
+    }
     if (token) {
       localStorage.setItem('agriconnect_token', token);
     } else {
@@ -130,10 +135,16 @@ class ApiService {
   }
 
   async getMe(): Promise<{ user: User | null; suspended?: boolean }> {
+    if (demoStore.isActive()) {
+      return { user: demoStore.getCurrentBuyer(), suspended: false };
+    }
     return this.request<{ user: User | null; suspended?: boolean }>('/auth/me');
   }
 
   async checkUserStatus(params: { uid?: string | null; email?: string | null }): Promise<{ suspended: boolean; deleted?: boolean; status: string }> {
+    if (demoStore.isActive()) {
+      return { suspended: false, deleted: false, status: 'active' };
+    }
     const query = new URLSearchParams();
     if (params.uid) query.append('uid', params.uid);
     if (params.email) query.append('email', params.email);
@@ -189,10 +200,16 @@ class ApiService {
 
   // --- Categories ---
   async getCategories(): Promise<ProductCategory[]> {
+    if (demoStore.isActive()) {
+      return demoStore.getCategories();
+    }
     return this.request<ProductCategory[]>('/categories');
   }
 
   async createCategory(category: Partial<ProductCategory>): Promise<ProductCategory> {
+    if (demoStore.isActive()) {
+      throw new Error('Category creation is disabled in Demo Mode.');
+    }
     return this.request<ProductCategory>('/categories', {
       method: 'POST',
       body: JSON.stringify(category)
@@ -201,6 +218,18 @@ class ApiService {
 
   // --- Products ---
   async getProducts(filters?: Partial<FilterState>): Promise<Product[]> {
+    if (demoStore.isActive()) {
+      return demoStore.getProducts({
+        search: filters?.searchQuery,
+        category: filters?.category,
+        province: filters?.province,
+        city: filters?.city,
+        availability: filters?.availability,
+        organic: filters?.isOrganic,
+        farmerId: filters?.farmerId,
+        sortBy: filters?.sortBy
+      });
+    }
     const params = new URLSearchParams();
     if (filters) {
       if (filters.searchQuery) params.append('search', filters.searchQuery);
@@ -219,6 +248,11 @@ class ApiService {
   }
 
   async getProduct(id: string): Promise<Product> {
+    if (demoStore.isActive()) {
+      const prod = demoStore.getProductById(id);
+      if (!prod) throw new Error('Demo product not found.');
+      return prod;
+    }
     return this.request<Product>(`/products/${id}`);
   }
 
@@ -323,6 +357,13 @@ class ApiService {
 
   // --- Orders ---
   async getOrders(params?: { userId?: string; role?: string; farmerId?: string; status?: string }): Promise<Order[]> {
+    if (demoStore.isActive()) {
+      let list = demoStore.getOrders(params?.userId || params?.farmerId);
+      if (params?.status && params.status !== 'all') {
+        list = list.filter((o) => o.status === params.status);
+      }
+      return list;
+    }
     const searchParams = new URLSearchParams();
     if (params?.userId) searchParams.append('userId', params.userId);
     if (params?.role) searchParams.append('role', params.role);
@@ -333,6 +374,11 @@ class ApiService {
   }
 
   async getOrder(id: string): Promise<Order> {
+    if (demoStore.isActive()) {
+      const ord = demoStore.getOrders().find((o) => o.id === id);
+      if (!ord) throw new Error('Demo order not found.');
+      return ord;
+    }
     return this.request<Order>(`/orders/${id}`);
   }
 
@@ -364,6 +410,12 @@ class ApiService {
     farmerPaymentDetails?: any;
     buyerNotes?: string;
   }): Promise<Order> {
+    if (demoStore.isActive()) {
+      return demoStore.createOrder({
+        ...orderData,
+        paymentMethod: (orderData.paymentMethod as any) || 'cash_on_delivery'
+      });
+    }
     return this.request<Order>('/orders', {
       method: 'POST',
       body: JSON.stringify(orderData)
@@ -377,6 +429,11 @@ class ApiService {
     pickupTimeWindow?: string,
     pickupInstructions?: string
   ): Promise<Order> {
+    if (demoStore.isActive()) {
+      const updated = demoStore.updateOrderStatus(id, status, note);
+      if (!updated) throw new Error('Demo order not found.');
+      return updated;
+    }
     return this.request<Order>(`/orders/${id}/status`, {
       method: 'PUT',
       body: JSON.stringify({ status, note, pickupTimeWindow, pickupInstructions })
@@ -388,6 +445,15 @@ class ApiService {
     paymentStatus: 'awaiting_payment' | 'pending_verification' | 'paid' | 'rejected',
     reason?: string
   ): Promise<Order> {
+    if (demoStore.isActive()) {
+      const existing = demoStore.getOrders().find((o) => o.id === id);
+      const updated = demoStore.submitOrderPayment(id, {
+        paymentMethod: existing?.paymentMethod || 'ecocash',
+        paymentStatus
+      });
+      if (!updated) throw new Error('Demo order not found.');
+      return updated;
+    }
     return this.request<Order>(`/orders/${id}/payment`, {
       method: 'PUT',
       body: JSON.stringify({ paymentStatus, reason })
@@ -398,6 +464,18 @@ class ApiService {
     id: string,
     payload: { proofOfPaymentUrl: string; proofOfPaymentFileName?: string; paymentReference?: string }
   ): Promise<Order> {
+    if (demoStore.isActive()) {
+      const existing = demoStore.getOrders().find((o) => o.id === id);
+      const updated = demoStore.submitOrderPayment(id, {
+        paymentMethod: existing?.paymentMethod || 'ecocash',
+        paymentStatus: 'pending_verification',
+        proofOfPaymentUrl: payload.proofOfPaymentUrl,
+        proofOfPaymentFileName: payload.proofOfPaymentFileName,
+        paymentReference: payload.paymentReference
+      });
+      if (!updated) throw new Error('Demo order not found.');
+      return updated;
+    }
     return this.request<Order>(`/orders/${id}/pop`, {
       method: 'PUT',
       body: JSON.stringify(payload)
@@ -419,6 +497,17 @@ class ApiService {
     orderNumber?: string;
     orderStatus?: string;
   }): Promise<Review> {
+    if (demoStore.isActive()) {
+      return demoStore.submitReview({
+        orderId,
+        orderNumber: reviewData.orderNumber,
+        productId: reviewData.productId,
+        productName: reviewData.productName,
+        farmerId: reviewData.farmerId,
+        rating: reviewData.rating,
+        comment: reviewData.comment
+      });
+    }
     return this.request<Review>(`/orders/${orderId}/review`, {
       method: 'POST',
       body: JSON.stringify(reviewData)
@@ -446,6 +535,11 @@ class ApiService {
 
   // --- Reviews ---
   async getReviews(farmerId?: string, productId?: string, buyerId?: string): Promise<Review[]> {
+    if (demoStore.isActive()) {
+      let list = demoStore.getReviews(farmerId, productId);
+      if (buyerId) list = list.filter((r) => r.buyerId === buyerId);
+      return list;
+    }
     const params = new URLSearchParams();
     if (farmerId) params.append('farmerId', farmerId);
     if (productId) params.append('productId', productId);
@@ -456,10 +550,16 @@ class ApiService {
 
   // --- Conversations & Messages ---
   async getConversations(userId: string): Promise<Conversation[]> {
+    if (demoStore.isActive()) {
+      return demoStore.getConversations(userId);
+    }
     return this.request<Conversation[]>(`/conversations?userId=${userId}`);
   }
 
   async getMessages(conversationId: string): Promise<Message[]> {
+    if (demoStore.isActive()) {
+      return demoStore.getMessages(conversationId);
+    }
     return this.request<Message[]>(`/conversations/${conversationId}/messages`);
   }
 
@@ -483,6 +583,20 @@ class ApiService {
     recipientRole?: string;
     recipientFarmName?: string;
   }): Promise<{ message: Message; conversation: Conversation }> {
+    if (demoStore.isActive()) {
+      const res = demoStore.sendMessage({
+        senderId: payload.senderId,
+        receiverId: payload.recipientId,
+        content: payload.text,
+        productId: payload.productId,
+        productSnippet: payload.productSnippet,
+        postReference: payload.postReference,
+        requestReference: payload.requestReference,
+        conversationId: payload.conversationId
+      });
+      const conv = demoStore.getConversations(payload.senderId).find((c) => c.id === res.conversationId)!;
+      return { message: res.message, conversation: conv };
+    }
     return this.request<{ message: Message; conversation: Conversation }>('/messages', {
       method: 'POST',
       body: JSON.stringify(payload)
@@ -490,6 +604,10 @@ class ApiService {
   }
 
   async markConversationRead(conversationId: string, userId: string): Promise<void> {
+    if (demoStore.isActive()) {
+      demoStore.markConversationRead(conversationId, userId);
+      return;
+    }
     await this.request(`/conversations/${conversationId}/read`, {
       method: 'PUT',
       body: JSON.stringify({ userId })
@@ -498,16 +616,27 @@ class ApiService {
 
   // --- Notifications ---
   async getNotifications(userId: string): Promise<Notification[]> {
+    if (demoStore.isActive()) {
+      return demoStore.getNotifications(userId);
+    }
     return this.request<Notification[]>(`/notifications?userId=${userId}`);
   }
 
   async markNotificationRead(id: string): Promise<void> {
+    if (demoStore.isActive()) {
+      demoStore.markNotificationRead(id);
+      return;
+    }
     await this.request(`/notifications/${id}/read`, {
       method: 'PUT'
     });
   }
 
   async markAllNotificationsRead(userId: string): Promise<void> {
+    if (demoStore.isActive()) {
+      demoStore.markAllNotificationsRead(userId);
+      return;
+    }
     await this.request('/notifications/read-all', {
       method: 'PUT',
       body: JSON.stringify({ userId })
@@ -516,10 +645,18 @@ class ApiService {
 
   // --- Favorites ---
   async getFavorites(userId: string): Promise<Product[]> {
+    if (demoStore.isActive()) {
+      const favIds = demoStore.getFavorites();
+      return demoStore.getProducts().filter((p) => favIds.includes(p.id));
+    }
     return this.request<Product[]>(`/favorites?userId=${userId}`);
   }
 
   async toggleFavorite(userId: string, productId: string): Promise<{ isFavorite: boolean; favoriteIds: string[] }> {
+    if (demoStore.isActive()) {
+      const favoriteIds = demoStore.toggleFavorite(productId);
+      return { isFavorite: favoriteIds.includes(productId), favoriteIds };
+    }
     return this.request<{ isFavorite: boolean; favoriteIds: string[] }>('/favorites/toggle', {
       method: 'POST',
       body: JSON.stringify({ userId, productId })
@@ -528,6 +665,9 @@ class ApiService {
 
   // --- Announcements ---
   async getAnnouncements(role?: string): Promise<Announcement[]> {
+    if (demoStore.isActive()) {
+      return demoStore.getAnnouncements(role);
+    }
     const query = role ? `?role=${role}` : '';
     const filterLegacy = (list: Announcement[]) =>
       list.filter(a => !['ann-1', 'ann-2', 'ann-3', 'ann-4', 'ann-5'].includes(a.id));
@@ -553,6 +693,9 @@ class ApiService {
   }
 
   async createAnnouncement(announcement: Partial<Announcement>): Promise<Announcement> {
+    if (demoStore.isActive()) {
+      throw new Error('Publishing official announcements is disabled in Demo Mode.');
+    }
     const payload = {
       title: (announcement.title || '').trim(),
       content: (announcement.content || '').trim(),
@@ -598,6 +741,12 @@ class ApiService {
   }
 
   async reactToAnnouncement(id: string, reaction: string): Promise<Announcement> {
+    if (demoStore.isActive()) {
+      demoStore.reactToAnnouncement(id, reaction);
+      const updated = demoStore.getAnnouncements().find((a) => a.id === id);
+      if (!updated) throw new Error('Announcement not found.');
+      return updated;
+    }
     return this.request<Announcement>(`/announcements/${id}/react`, {
       method: 'POST',
       body: JSON.stringify({ reaction })
@@ -605,6 +754,9 @@ class ApiService {
   }
 
   async deleteAnnouncement(id: string): Promise<void> {
+    if (demoStore.isActive()) {
+      throw new Error('Announcement deletion is disabled in Demo Mode.');
+    }
     try {
       const cached = localStorage.getItem('agrox_cached_announcements');
       if (cached) {
@@ -619,10 +771,14 @@ class ApiService {
 
   // --- Reports ---
   async getReports(): Promise<Report[]> {
+    if (demoStore.isActive()) return [];
     return this.request<Report[]>('/reports');
   }
 
   async createReport(report: Partial<Report>): Promise<Report> {
+    if (demoStore.isActive()) {
+      return demoStore.createReport(report);
+    }
     return this.request<Report>('/reports', {
       method: 'POST',
       body: JSON.stringify(report)
@@ -630,6 +786,9 @@ class ApiService {
   }
 
   async resolveReport(id: string, status: 'resolved' | 'dismissed', adminNotes?: string): Promise<Report> {
+    if (demoStore.isActive()) {
+      throw new Error('Admin moderation is disabled in Demo Mode.');
+    }
     return this.request<Report>(`/reports/${id}/resolve`, {
       method: 'PUT',
       body: JSON.stringify({ status, adminNotes })
@@ -638,10 +797,18 @@ class ApiService {
 
   // --- Users & Profiles ---
   async getUsers(): Promise<User[]> {
+    if (demoStore.isActive()) {
+      return demoStore.getUsers();
+    }
     return this.request<User[]>('/users');
   }
 
   async getUserById(id: string): Promise<User> {
+    if (demoStore.isActive()) {
+      const u = demoStore.getUserById(id);
+      if (!u) throw new Error('Demo user not found.');
+      return u;
+    }
     const users = await this.getUsers();
     const user = users.find(u => u.id === id);
     if (!user) {
@@ -652,6 +819,9 @@ class ApiService {
   }
 
   async updateUser(id: string, updates: Partial<User> & { actingUserId?: string }): Promise<User> {
+    if (demoStore.isActive()) {
+      return demoStore.updateBuyerProfile(updates);
+    }
     return this.request<User>(`/users/${id}`, {
       method: 'PUT',
       body: JSON.stringify({ ...updates, actingUserId: updates.actingUserId || id })
@@ -722,6 +892,9 @@ class ApiService {
   }
 
   async deleteOwnAccount(userId: string): Promise<{ success: boolean; message: string }> {
+    if (demoStore.isActive()) {
+      throw new Error('Account deletion is disabled in Demo Mode. Use Reset Demo or Exit Demo instead.');
+    }
     return this.request<{ success: boolean; message: string }>('/account/delete', {
       method: 'POST',
       body: JSON.stringify({ userId, actingUserId: userId })
@@ -732,6 +905,9 @@ class ApiService {
     userId: string,
     payload: { actingAdminId: string; email?: string; force?: boolean; reason?: string }
   ): Promise<{ success: boolean; deletedUserId: string; message: string }> {
+    if (demoStore.isActive()) {
+      throw new Error('Administrative actions are disabled in Demo Mode.');
+    }
     return this.request<{ success: boolean; deletedUserId: string; message: string }>(
       `/admin/users/${encodeURIComponent(userId)}/delete`,
       {
@@ -742,11 +918,24 @@ class ApiService {
   }
 
   async getFarmerProfile(id: string): Promise<{ farmer: User; products: Product[]; reviews: Review[] }> {
+    if (demoStore.isActive()) {
+      const farmer = demoStore.getUserById(id);
+      if (!farmer) throw new Error('Demo farm profile not found.');
+      const products = demoStore.getProducts({ farmerId: id });
+      const reviews = demoStore.getReviews(id);
+      return { farmer, products, reviews };
+    }
     return this.request<{ farmer: User; products: Product[]; reviews: Review[] }>(`/farmers/${id}`);
   }
 
   // --- Ads, Advertisers & Hot Deals ---
   async getAdRequests(params?: { farmerId?: string; status?: string }): Promise<AdRequest[]> {
+    if (demoStore.isActive()) {
+      let list = demoStore.getAdRequests();
+      if (params?.farmerId) list = list.filter((a) => a.farmerId === params.farmerId);
+      if (params?.status) list = list.filter((a) => a.status === params.status);
+      return list;
+    }
     const query = new URLSearchParams();
     if (params?.farmerId) query.append('farmerId', params.farmerId);
     if (params?.status) query.append('status', params.status);
@@ -755,14 +944,23 @@ class ApiService {
   }
 
   async getHotDeals(): Promise<AdRequest[]> {
+    if (demoStore.isActive()) {
+      return demoStore.getAdRequests();
+    }
     return this.request<AdRequest[]>('/ads/hot-deals');
   }
 
   async getAdRequestById(id: string): Promise<AdRequest> {
+    if (demoStore.isActive()) {
+      const ad = demoStore.getAdRequests().find((a) => a.id === id);
+      if (!ad) throw new Error('Demo ad not found.');
+      return ad;
+    }
     return this.request<AdRequest>(`/ads/${id}`);
   }
 
   async createAdRequest(ad: Partial<AdRequest>): Promise<AdRequest> {
+    if (demoStore.isActive()) throw new Error('Ad creation is disabled in Buyer Demo Mode.');
     return this.request<AdRequest>('/ads', {
       method: 'POST',
       body: JSON.stringify(ad)
@@ -775,6 +973,7 @@ class ApiService {
     adminFeedback?: string,
     reviewedBy?: string
   ): Promise<AdRequest> {
+    if (demoStore.isActive()) throw new Error('Admin moderation is disabled in Demo Mode.');
     return this.request<AdRequest>(`/ads/${id}/status`, {
       method: 'PUT',
       body: JSON.stringify({ status, adminFeedback, reviewedBy })
@@ -782,6 +981,7 @@ class ApiService {
   }
 
   async deleteAdRequest(id: string): Promise<void> {
+    if (demoStore.isActive()) throw new Error('Admin moderation is disabled in Demo Mode.');
     await this.request(`/ads/${id}`, {
       method: 'DELETE'
     });
@@ -789,10 +989,16 @@ class ApiService {
 
   // --- Analytics ---
   async getFarmerStats(farmerId: string): Promise<any> {
+    if (demoStore.isActive()) {
+      const orders = demoStore.getOrders(farmerId);
+      const products = demoStore.getProducts({ farmerId });
+      return { totalOrders: orders.length, totalProducts: products.length, revenue: 0 };
+    }
     return this.request<any>(`/stats/farmer/${farmerId}`);
   }
 
   async getAdminStats(): Promise<any> {
+    if (demoStore.isActive()) throw new Error('Admin analytics are disabled in Demo Mode.');
     return this.request<any>('/stats/admin');
   }
 
@@ -959,11 +1165,16 @@ class ApiService {
 
   // --- FarmBridge Community Media Posts ---
   async getMediaPosts(farmerId?: string): Promise<MediaPost[]> {
+    if (demoStore.isActive()) {
+      const all = demoStore.getPosts();
+      return farmerId ? all.filter((p) => p.farmerId === farmerId) : all;
+    }
     const query = farmerId ? `?farmerId=${encodeURIComponent(farmerId)}` : '';
     return this.request<MediaPost[]>(`/posts${query}`);
   }
 
   async createMediaPost(post: Partial<MediaPost>): Promise<MediaPost> {
+    if (demoStore.isActive()) throw new Error('Creating farmer showcase posts is disabled in Buyer Demo Mode.');
     return this.request<MediaPost>('/posts', {
       method: 'POST',
       body: JSON.stringify(post)
@@ -971,6 +1182,7 @@ class ApiService {
   }
 
   async updateMediaPost(id: string, updates: Partial<MediaPost> & { farmerId?: string }): Promise<MediaPost> {
+    if (demoStore.isActive()) throw new Error('Editing farmer showcase posts is disabled in Buyer Demo Mode.');
     return this.request<MediaPost>(`/posts/${id}`, {
       method: 'PUT',
       body: JSON.stringify(updates)
@@ -978,11 +1190,18 @@ class ApiService {
   }
 
   async deleteMediaPost(id: string, farmerId?: string): Promise<void> {
+    if (demoStore.isActive()) throw new Error('Deleting farmer showcase posts is disabled in Buyer Demo Mode.');
     const query = farmerId ? `?farmerId=${encodeURIComponent(farmerId)}` : '';
     await this.request(`/posts/${id}${query}`, { method: 'DELETE' });
   }
 
   async toggleMediaPostLike(id: string, userId: string): Promise<MediaPost> {
+    if (demoStore.isActive()) {
+      demoStore.togglePostLike(id, userId);
+      const updated = demoStore.getPosts().find((p) => p.id === id);
+      if (!updated) throw new Error('Demo post not found.');
+      return updated;
+    }
     return this.request<MediaPost>(`/posts/${id}/like`, {
       method: 'POST',
       body: JSON.stringify({ userId })
@@ -990,6 +1209,12 @@ class ApiService {
   }
 
   async recordMediaPostQuote(id: string, buyerId: string, buyerName: string): Promise<MediaPost> {
+    if (demoStore.isActive()) {
+      demoStore.incrementPostQuote(id);
+      const updated = demoStore.getPosts().find((p) => p.id === id);
+      if (!updated) throw new Error('Demo post not found.');
+      return updated;
+    }
     return this.request<MediaPost>(`/posts/${id}/quote`, {
       method: 'POST',
       body: JSON.stringify({ buyerId, buyerName })
@@ -1003,6 +1228,17 @@ class ApiService {
     location?: string;
     status?: string;
   }): Promise<BuyerRequest[]> {
+    if (demoStore.isActive()) {
+      let list = demoStore.getBuyerRequests();
+      if (filters?.buyerId) list = list.filter((r) => r.buyerId === filters.buyerId);
+      if (filters?.category && filters.category !== 'all') list = list.filter((r) => r.category === filters.category);
+      if (filters?.status && filters.status !== 'all') list = list.filter((r) => r.status === filters.status);
+      if (filters?.location && filters.location.trim()) {
+        const lq = filters.location.trim().toLowerCase();
+        list = list.filter((r) => r.location.toLowerCase().includes(lq));
+      }
+      return list;
+    }
     const params = new URLSearchParams();
     if (filters?.buyerId) params.append('buyerId', filters.buyerId);
     if (filters?.category && filters.category !== 'all') params.append('category', filters.category);
@@ -1013,6 +1249,9 @@ class ApiService {
   }
 
   async createBuyerRequest(reqData: Partial<BuyerRequest>): Promise<BuyerRequest> {
+    if (demoStore.isActive()) {
+      return demoStore.createBuyerRequest(reqData);
+    }
     return this.request<BuyerRequest>('/buyer-requests', {
       method: 'POST',
       body: JSON.stringify(reqData)
@@ -1023,6 +1262,12 @@ class ApiService {
     id: string,
     updates: Partial<BuyerRequest> & { buyerId?: string }
   ): Promise<BuyerRequest> {
+    if (demoStore.isActive()) {
+      if (updates.status) demoStore.updateBuyerRequestStatus(id, updates.status);
+      const found = demoStore.getBuyerRequests().find((r) => r.id === id);
+      if (!found) throw new Error('Demo buyer request not found.');
+      return found;
+    }
     return this.request<BuyerRequest>(`/buyer-requests/${id}`, {
       method: 'PUT',
       body: JSON.stringify(updates)
@@ -1034,6 +1279,12 @@ class ApiService {
     status: BuyerRequestStatus,
     buyerId?: string
   ): Promise<BuyerRequest> {
+    if (demoStore.isActive()) {
+      demoStore.updateBuyerRequestStatus(id, status);
+      const found = demoStore.getBuyerRequests().find((r) => r.id === id);
+      if (!found) throw new Error('Demo buyer request not found.');
+      return found;
+    }
     return this.request<BuyerRequest>(`/buyer-requests/${id}/status`, {
       method: 'PUT',
       body: JSON.stringify({ status, buyerId })
@@ -1045,6 +1296,11 @@ class ApiService {
     farmerId: string,
     farmerName?: string
   ): Promise<BuyerRequest> {
+    if (demoStore.isActive()) {
+      const found = demoStore.getBuyerRequests().find((r) => r.id === id);
+      if (!found) throw new Error('Demo buyer request not found.');
+      return found;
+    }
     return this.request<BuyerRequest>(`/buyer-requests/${id}/respond`, {
       method: 'POST',
       body: JSON.stringify({ farmerId, farmerName })
@@ -1052,6 +1308,10 @@ class ApiService {
   }
 
   async deleteBuyerRequest(id: string, buyerId?: string): Promise<void> {
+    if (demoStore.isActive()) {
+      demoStore.deleteBuyerRequest(id);
+      return;
+    }
     const query = buyerId ? `?buyerId=${encodeURIComponent(buyerId)}` : '';
     await this.request(`/buyer-requests/${id}${query}`, { method: 'DELETE' });
   }
@@ -1079,10 +1339,44 @@ class ApiService {
     unansweredLogged: boolean;
     knowledgeDocsSearched: number;
   }> {
-    return this.request('/tariro/chat', {
+    const res = await this.request<{
+      interactionId: string;
+      reply: string;
+      language: 'en' | 'sn' | 'nd';
+      topic: string;
+      citations: TariroCitation[];
+      matchedProducts: TariroMatchedProduct[];
+      followUpQuestions: string[];
+      confidenceScore?: number;
+      confidenceBand?: 'high' | 'moderate' | 'low';
+      needsClarification?: boolean;
+      correctedTerms?: string[];
+      lowConfidence: boolean;
+      unansweredLogged: boolean;
+      knowledgeDocsSearched: number;
+    }>('/tariro/chat', {
       method: 'POST',
       body: JSON.stringify(payload)
     });
+
+    if (demoStore.isActive()) {
+      const demoMatches = demoStore.searchProductsForTariro(payload.message, 3);
+      res.matchedProducts = demoMatches;
+      if (
+        demoMatches.length > 0 &&
+        (res.topic === 'FarmBridge Marketplace' || res.lowConfidence)
+      ) {
+        const lines = demoMatches.map(
+          (prod) =>
+            `• **${prod.name}** — $${prod.price.toFixed(2)}/${prod.unit} (${prod.quantityAvailable} ${prod.unit} available) from ${prod.farmName} in ${prod.city}, ${prod.province}.`
+        );
+        res.reply = `Here are matching produce listings from the FarmBridge Demo Marketplace:\n\n${lines.join('\n')}\n\nTap any listing card below to view full details or add it to your cart.`;
+        res.lowConfidence = false;
+        res.confidenceBand = 'high';
+        res.confidenceScore = Math.max(res.confidenceScore || 0, 0.88);
+      }
+    }
+    return res;
   }
 
   async getKnowledgeDocuments(): Promise<KnowledgeDocument[]> {
@@ -1208,6 +1502,20 @@ class ApiService {
     comment?: string;
     language?: string;
   }): Promise<TariroFeedbackEntry> {
+    if (demoStore.isActive()) {
+      return {
+        id: `demo-fb-${Date.now()}`,
+        interactionId: payload.interactionId,
+        userId: payload.userId,
+        userRole: payload.userRole,
+        question: payload.question,
+        answerSnippet: payload.answerSnippet,
+        rating: payload.rating,
+        comment: payload.comment,
+        language: payload.language,
+        createdAt: new Date().toISOString()
+      };
+    }
     return this.request<TariroFeedbackEntry>('/tariro/feedback', {
       method: 'POST',
       body: JSON.stringify(payload)

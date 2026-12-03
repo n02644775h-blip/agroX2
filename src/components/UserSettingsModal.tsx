@@ -19,7 +19,10 @@ import {
   ChevronUp,
   Headphones,
   Bell,
-  BellOff
+  BellOff,
+  RotateCcw,
+  LogOut,
+  Sparkles
 } from 'lucide-react';
 
 interface UserSettingsModalProps {
@@ -46,7 +49,7 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
   onClose,
   onAccountDeleted
 }) => {
-  const { user, updateUserProfile } = useAuth();
+  const { user, isDemoMode, resetDemoData, logout, updateUserProfile } = useAuth();
   const [name, setName] = useState(user?.name || '');
   const [phone, setPhone] = useState(user?.phone || '');
   const [province, setProvince] = useState(user?.location?.province || 'Harare');
@@ -194,9 +197,16 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
                 <Mail className="w-3 h-3 shrink-0" />
                 <span className="truncate">{user.email}</span>
               </div>
-              <div className="inline-flex items-center gap-1 text-[10px] font-bold text-[#145A38] mt-0.5 capitalize">
-                <ShieldCheck className="w-3 h-3" />
-                <span>{user.role.replace('_', ' ')} Account</span>
+              <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#145A38] mt-0.5 capitalize flex-wrap">
+                <span className="inline-flex items-center gap-1">
+                  <ShieldCheck className="w-3 h-3" />
+                  <span>{isDemoMode ? 'Demo Account' : `${user.role.replace('_', ' ')} Account`}</span>
+                </span>
+                {isDemoMode && (
+                  <span className="px-2 py-0.5 rounded-full bg-[#062B1F] text-[#A8E635] text-[9px] font-extrabold uppercase tracking-wide">
+                    Interactive Sandbox
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -257,7 +267,7 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
               </div>
             </div>
 
-            {!isAdmin && (
+            {!isAdmin && !isDemoMode && (
               <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-t border-[#062B1F]/8">
                 <p className="text-[11px] text-[#0B3D2B]/75 leading-snug">
                   Full name and phone number can only be changed through FarmBridge Support.
@@ -420,8 +430,49 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
             </button>
           </div>
 
-          {/* Account Management / Danger Zone (Buyers & Farmers/Suppliers) */}
-          {!isAdmin && (
+          {/* Account Management / Demo Sandbox Controls */}
+          {isDemoMode ? (
+            <div className="pt-4 border-t border-[#062B1F]/10 space-y-3">
+              <div className="flex items-start gap-2">
+                <Sparkles className="w-4 h-4 text-[#145A38] shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#062B1F]">
+                    Interactive Demo Sandbox
+                  </div>
+                  <p className="text-[11px] text-[#0B3D2B]/75 mt-0.5">
+                    Reset all sample orders, messages, reviews, favorites, and cart items back to the initial Bulawayo demonstration state, or exit demo mode.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  id="settings-reset-demo-btn"
+                  onClick={() => {
+                    resetDemoData();
+                    setSavedMsg('Demo sandbox reset to initial Bulawayo buyer state!');
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#062B1F] text-[#A8E635] font-bold text-xs hover:bg-[#0B3D2B] transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset Demo Data</span>
+                </button>
+                <button
+                  type="button"
+                  id="settings-exit-demo-btn"
+                  onClick={async () => {
+                    await logout();
+                    onClose();
+                    if (onAccountDeleted) onAccountDeleted();
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs hover:bg-rose-100 transition-colors cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Exit Demo Mode</span>
+                </button>
+              </div>
+            </div>
+          ) : !isAdmin ? (
             <div className="pt-4 border-t border-[#062B1F]/10 flex items-center justify-between gap-4">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-[#0B3D2B]/55">
@@ -440,7 +491,7 @@ export const UserSettingsModal: React.FC<UserSettingsModalProps> = ({
                 Delete Account
               </button>
             </div>
-          )}
+          ) : null}
         </div>
       </LiquidGlassModal>
 

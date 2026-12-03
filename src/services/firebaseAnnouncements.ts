@@ -14,6 +14,7 @@ import { db } from '../firebase/config';
 import { handleFirestoreError, OperationType } from '../firebase/errorHandler';
 import { sanitizeForFirestore } from '../context/AuthContext';
 import { Announcement } from '../types';
+import { demoStore } from '../demo/demoStore';
 
 export const BANNED_UNAUTHORIZED_AUTHORS = [
   'Tatenda Mutasa',
@@ -86,6 +87,14 @@ export function subscribeToFirebaseAnnouncements(
   role: string | undefined,
   callback: (announcements: Announcement[]) => void
 ): () => void {
+  if (demoStore.isActive()) {
+    const emit = () => {
+      if (!demoStore.isActive()) return;
+      callback(demoStore.getAnnouncements(role));
+    };
+    emit();
+    return demoStore.subscribe(emit);
+  }
   try {
     const annRef = collection(db, 'announcements');
     const q = query(annRef);
@@ -181,6 +190,10 @@ export async function createFirebaseAnnouncement(data: Partial<Announcement>): P
 }
 
 export async function reactToFirebaseAnnouncement(annId: string, emoji: string): Promise<void> {
+  if (demoStore.isActive()) {
+    demoStore.reactToAnnouncement(annId, emoji);
+    return;
+  }
   try {
     const annRef = doc(db, 'announcements', annId);
     const snap = await getDocs(query(collection(db, 'announcements')));

@@ -31,10 +31,10 @@ const VARIANT_CLASSES: Record<LiquidGlassButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<LiquidGlassButtonSize, string> = {
-  xs: 'px-3 py-1.5 text-xs rounded-xl gap-1.5',
-  sm: 'px-4 py-2 text-xs rounded-xl gap-2',
-  md: 'px-5 py-2.5 text-sm rounded-2xl gap-2',
-  lg: 'px-6 py-3.5 text-sm rounded-2xl gap-2.5'
+  xs: 'min-h-[36px] px-2.5 sm:px-3 py-1.5 text-xs rounded-xl gap-1.5',
+  sm: 'min-h-[40px] px-3.5 sm:px-4 py-2 text-xs rounded-xl gap-1.5 sm:gap-2',
+  md: 'min-h-[42px] px-4 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm rounded-xl sm:rounded-2xl gap-2',
+  lg: 'min-h-[44px] px-5 sm:px-6 py-2.5 sm:py-3.5 text-sm rounded-xl sm:rounded-2xl gap-2'
 };
 
 export const LiquidGlassButton: React.FC<LiquidGlassButtonProps> = ({

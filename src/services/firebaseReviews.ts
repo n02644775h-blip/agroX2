@@ -15,6 +15,7 @@ import { db } from '../firebase/config';
 import { sanitizeForFirestore } from '../context/AuthContext';
 import { FarmerRatingStats, Order, Review } from '../types';
 import { normalizeOrderStatus } from '../utils/orderUtils';
+import { demoStore } from '../demo/demoStore';
 
 export const RATING_LABELS: Record<number, string> = {
   1: '1 Star – Very Poor',
@@ -107,6 +108,17 @@ export function subscribeToFirebaseReviews(
   onUpdate: (reviews: Review[]) => void,
   onError?: (err: any) => void
 ): () => void {
+  if (demoStore.isActive()) {
+    const emit = () => {
+      if (!demoStore.isActive()) return;
+      let list = demoStore.getReviews(filter.farmerId);
+      if (filter.orderId) list = list.filter((r) => r.orderId === filter.orderId);
+      if (filter.buyerId) list = list.filter((r) => r.buyerId === filter.buyerId);
+      onUpdate(list);
+    };
+    emit();
+    return demoStore.subscribe(emit);
+  }
   try {
     const colRef = collection(db, 'reviews');
     let q = query(colRef);
@@ -142,6 +154,9 @@ export function subscribeToFirebaseReviews(
 }
 
 export async function fetchFirebaseReviewsByFarmer(farmerId: string): Promise<Review[]> {
+  if (demoStore.isActive()) {
+    return demoStore.getReviews(farmerId);
+  }
   try {
     const q = query(collection(db, 'reviews'), where('farmerId', '==', farmerId));
     const snap = await getDocs(q);
@@ -170,6 +185,19 @@ export async function submitFirebaseReview(params: {
   const canonical = normalizeOrderStatus(order.status, order.deliveryMethod);
   if (canonical !== 'done') {
     throw new Error('Ratings are available only after the order reaches Done status.');
+  }
+
+  if (demoStore.isActive()) {
+    const firstItem = order.items?.[0];
+    return demoStore.submitReview({
+      orderId: order.id,
+      orderNumber: order.orderNumber,
+      productId: firstItem?.productId || '',
+      productName: firstItem?.productName || 'Farm Order',
+      farmerId: order.farmerId,
+      rating,
+      comment
+    });
   }
 
   const cleanRating = Math.min(5, Math.max(1, Math.round(Number(rating))));

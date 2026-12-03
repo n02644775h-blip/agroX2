@@ -8,6 +8,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { auth, db, storage } from '../firebase/config';
 import { api } from './api';
 import { compressImageToBlob } from '../utils/imageCompressor';
+import { DEMO_SESSION_ACTIVE_KEY, isDemoUserId } from '../demo/demoConfig';
 
 // Prevent Firebase SDK from retrying stalled uploads silently for 10 minutes
 try {
@@ -477,6 +478,62 @@ export async function uploadMediaAsset(
         ok: false,
         errorCode: 'media/corrupt-image',
         errorMessage: compErr?.message || `Could not read image "${rawFileName}".`
+      };
+    }
+  }
+
+  const isDemoUpload =
+    isDemoUserId(userId) ||
+    (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(DEMO_SESSION_ACTIVE_KEY) === 'true');
+
+  if (isDemoUpload) {
+    try {
+      onProgress?.(45);
+      if (optimizedDataUrl) {
+        onProgress?.(100);
+        return {
+          ok: true,
+          url: optimizedDataUrl,
+          type: validation.kind,
+          mimeType: uploadMime,
+          fileName: uploadName,
+          size: uploadFileObj.size
+        };
+      }
+      if (validation.kind === 'image') {
+        const compressed = await compressImageToBlob(uploadFileObj, 960, 960, 0.78).catch(() => null);
+        if (compressed) {
+          onProgress?.(100);
+          return {
+            ok: true,
+            url: compressed.dataUrl,
+            type: 'image',
+            mimeType: 'image/jpeg',
+            fileName: uploadName,
+            size: compressed.blob.size
+          };
+        }
+      }
+      const readerUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Failed to read local demo upload file.'));
+        reader.readAsDataURL(uploadFileObj);
+      });
+      onProgress?.(100);
+      return {
+        ok: true,
+        url: readerUrl,
+        type: validation.kind,
+        mimeType: uploadMime,
+        fileName: uploadName,
+        size: uploadFileObj.size
+      };
+    } catch (demoErr: any) {
+      return {
+        ok: false,
+        errorCode: 'media/demo-read-failed',
+        errorMessage: demoErr?.message || 'Could not process local demo upload file.'
       };
     }
   }

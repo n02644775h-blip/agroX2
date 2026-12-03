@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import { fetchAllFirebaseUsers } from '../services/firebaseUsers';
+import { demoStore } from '../demo/demoStore';
 import {
   get1on1ConversationId,
   fetchUserFromFirestore,
@@ -113,7 +114,7 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
   initialBuyerRequest,
   defaultChannel = 'direct'
 }) => {
-  const { user } = useAuth();
+  const { user, isDemoMode } = useAuth();
   const [activeTab, setActiveTab] = useState<'direct' | 'announcements'>(
     initialRecipientId ? 'direct' : defaultChannel
   );
@@ -210,9 +211,9 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
     );
 
     Promise.all([
-      api.getConversations(user.id).catch(() => []),
+      isDemoMode || demoStore.isActive() ? Promise.resolve([]) : api.getConversations(user.id).catch(() => []),
       api.getUsers().catch(() => []),
-      fetchAllFirebaseUsers().catch(() => []),
+      isDemoMode || demoStore.isActive() ? Promise.resolve([]) : fetchAllFirebaseUsers().catch(() => []),
       api.getAnnouncements(user.role).catch(() => [])
     ]).then(([apiConvs, apiUsers, fbUsers, anns]) => {
       if (!isMounted) return;
@@ -226,7 +227,7 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
       isMounted = false;
       unsubConvs();
     };
-  }, [user?.id, user?.role]);
+  }, [user?.id, user?.role, isDemoMode]);
 
   // Resolve recipient & conversation whenever initialRecipientId or conversations update
   useEffect(() => {
@@ -272,16 +273,21 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
               : undefined
           } as User);
 
-          const fetched =
-            (await fetchUserFromFirestore(initialRecipientId).catch(() => null)) ||
-            (await api.getUserById(initialRecipientId).catch(() => null));
+          const fetched = isDemoMode || demoStore.isActive()
+            ? await api.getUserById(initialRecipientId).catch(() => null)
+            : (await fetchUserFromFirestore(initialRecipientId).catch(() => null)) ||
+              (await api.getUserById(initialRecipientId).catch(() => null));
           if (!cancelled && fetched) {
             setActiveRecipient(fetched);
           }
         }
 
-        markFirebaseConversationRead(targetConvId, user.id);
-        api.markConversationRead(targetConvId, user.id).catch(() => {});
+        if (isDemoMode || demoStore.isActive()) {
+          api.markConversationRead(targetConvId, user.id).catch(() => {});
+        } else {
+          markFirebaseConversationRead(targetConvId, user.id);
+          api.markConversationRead(targetConvId, user.id).catch(() => {});
+        }
       } else if (!activeRecipient && conversations.length > 0 && !activeConvId) {
         const firstConv = conversations[0];
         setActiveConvId(firstConv.id);
@@ -333,15 +339,17 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
       () => {}
     );
 
-    api.getMessages(activeConvId).then(msgs => {
-      if (isMounted) setApiMessages(msgs);
-    }).catch(() => {});
+    if (!isDemoMode && !demoStore.isActive()) {
+      api.getMessages(activeConvId).then(msgs => {
+        if (isMounted) setApiMessages(msgs);
+      }).catch(() => {});
+    }
 
     return () => {
       isMounted = false;
       unsubMsgs();
     };
-  }, [activeConvId, user?.id]);
+  }, [activeConvId, user?.id, isDemoMode]);
 
   useEffect(() => {
     const container = messagesContainerRef.current;
@@ -365,8 +373,12 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
     setActiveRecipient(targetUser);
     setActiveConvId(convId);
 
-    markFirebaseConversationRead(convId, user.id);
-    api.markConversationRead(convId, user.id).catch(() => {});
+    if (isDemoMode || demoStore.isActive()) {
+      api.markConversationRead(convId, user.id).catch(() => {});
+    } else {
+      markFirebaseConversationRead(convId, user.id);
+      api.markConversationRead(convId, user.id).catch(() => {});
+    }
   };
 
   const selectConversation = async (conv: Conversation) => {
@@ -392,8 +404,12 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
     }
 
     if (user) {
-      markFirebaseConversationRead(conv.id, user.id);
-      api.markConversationRead(conv.id, user.id).catch(() => {});
+      if (isDemoMode || demoStore.isActive()) {
+        api.markConversationRead(conv.id, user.id).catch(() => {});
+      } else {
+        markFirebaseConversationRead(conv.id, user.id);
+        api.markConversationRead(conv.id, user.id).catch(() => {});
+      }
     }
   };
 
@@ -453,17 +469,8 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
       let fbSavedMsg: Message | null = null;
       let apiSavedMsg: Message | null = null;
 
-      const [fbResult, apiResult] = await Promise.allSettled([
-        sendFirebaseMessage(convId, {
-          sender: user,
-          recipient: activeRecipient,
-          text: cleanText,
-          productId: attachedProduct?.id,
-          productSnippet,
-          postReference,
-          requestReference
-        }),
-        api.sendMessage({
+      if (isDemoMode || demoStore.isActive()) {
+        const res = await api.sendMessage({
           conversationId: convId,
           senderId: user.id,
           recipientId: activeRecipient.id,
@@ -481,30 +488,65 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
           recipientAvatar: activeRecipient.avatar,
           recipientRole: activeRecipient.role,
           recipientFarmName: activeRecipient.farmerProfile?.farmName || ''
-        })
-      ]);
-
-      if (fbResult.status === 'fulfilled') {
-        fbSavedMsg = fbResult.value;
-      }
-      if (apiResult.status === 'fulfilled') {
-        apiSavedMsg = apiResult.value.message;
-        if (apiResult.value.conversation) {
-          setApiConversations(prev => {
-            const others = prev.filter(c => c.id !== apiResult.value.conversation.id);
-            return [apiResult.value.conversation, ...others];
-          });
+        });
+        apiSavedMsg = res.message;
+        if (res.conversation && !activeConvId) {
+          setActiveConvId(res.conversation.id);
         }
-      }
+      } else {
+        const [fbResult, apiResult] = await Promise.allSettled([
+          sendFirebaseMessage(convId, {
+            sender: user,
+            recipient: activeRecipient,
+            text: cleanText,
+            productId: attachedProduct?.id,
+            productSnippet,
+            postReference,
+            requestReference
+          }),
+          api.sendMessage({
+            conversationId: convId,
+            senderId: user.id,
+            recipientId: activeRecipient.id,
+            text: cleanText,
+            productId: attachedProduct?.id,
+            productSnippet,
+            postReference,
+            requestReference,
+            postId: attachedPost?.id,
+            requestId: attachedRequest?.id,
+            senderName: user.name,
+            senderAvatar: user.avatar,
+            senderRole: user.role,
+            recipientName: activeRecipient.name,
+            recipientAvatar: activeRecipient.avatar,
+            recipientRole: activeRecipient.role,
+            recipientFarmName: activeRecipient.farmerProfile?.farmName || ''
+          })
+        ]);
 
-      if (!fbSavedMsg && !apiSavedMsg) {
-        throw new Error('Could not send message. Please check your connection and try again.');
-      }
+        if (fbResult.status === 'fulfilled') {
+          fbSavedMsg = fbResult.value;
+        }
+        if (apiResult.status === 'fulfilled') {
+          apiSavedMsg = apiResult.value.message;
+          if (apiResult.value.conversation) {
+            setApiConversations(prev => {
+              const others = prev.filter(c => c.id !== apiResult.value.conversation.id);
+              return [apiResult.value.conversation, ...others];
+            });
+          }
+        }
 
-      if (apiSavedMsg) {
-        setApiMessages(prev => mergeMessagesLists(prev, [apiSavedMsg!]));
-      } else if (fbSavedMsg) {
-        setFbMessages(prev => mergeMessagesLists(prev, [fbSavedMsg!]));
+        if (!fbSavedMsg && !apiSavedMsg) {
+          throw new Error('Could not send message. Please check your connection and try again.');
+        }
+
+        if (apiSavedMsg) {
+          setApiMessages(prev => mergeMessagesLists(prev, [apiSavedMsg!]));
+        } else if (fbSavedMsg) {
+          setFbMessages(prev => mergeMessagesLists(prev, [fbSavedMsg!]));
+        }
       }
 
       setNewMessageText('');
@@ -612,8 +654,17 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
           </div>
 
           <div className="text-[11px] text-[#0B3D2B]/75 hidden md:flex items-center gap-2 px-3">
-            <ShieldCheck className="w-4 h-4 text-[#145A38]" />
-            <span>Real-Time Buyer, Farmer &amp; Fodder Supplier Messaging</span>
+            {isDemoMode ? (
+              <>
+                <Sparkles className="w-4 h-4 text-[#145A38]" />
+                <span>Interactive Demo Chat · Farmers send contextual [Simulated Farmer Reply] responses automatically</span>
+              </>
+            ) : (
+              <>
+                <ShieldCheck className="w-4 h-4 text-[#145A38]" />
+                <span>Real-Time Buyer, Farmer &amp; Fodder Supplier Messaging</span>
+              </>
+            )}
           </div>
         </div>
       </LiquidGlassCard>
@@ -624,14 +675,14 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
       ) : (
         /* Direct Messages Interface */
         <LiquidGlassCard variant="light" className="overflow-hidden p-0">
-          <div className="min-h-[460px] md:min-h-[600px] flex flex-col md:flex-row">
+          <div className="h-[calc(100dvh-14.5rem)] min-h-[440px] max-h-[680px] sm:h-[640px] flex flex-col md:flex-row">
             {/* Left Sidebar: Conversations */}
             <div
-              className={`w-full md:w-80 border-r border-[#062B1F]/10 flex-col bg-white/45 ${
-                activeRecipient ? 'hidden md:flex' : 'flex'
+              className={`w-full md:w-80 min-h-0 border-r border-[#062B1F]/10 flex-col bg-white/45 ${
+                activeRecipient ? 'hidden md:flex' : 'flex flex-1 md:flex-none'
               }`}
             >
-              <div className="p-4 border-b border-[#062B1F]/10 space-y-3">
+              <div className="p-3 sm:p-4 border-b border-[#062B1F]/10 space-y-2.5 sm:space-y-3 shrink-0">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-extrabold text-[#062B1F] text-base">Direct Messages</h2>
                   <LiquidGlassButton
@@ -671,7 +722,7 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
                     value={searchFilter}
                     onChange={e => setSearchFilter(e.target.value)}
                     placeholder="Search conversations..."
-                    className="w-full pl-9 pr-3 py-2 bg-white/85 rounded-xl border border-[#062B1F]/12 text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                    className="w-full pl-9 pr-3 py-2 bg-white/85 rounded-xl border border-[#062B1F]/12 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
                   />
                 </div>
               </div>
@@ -756,19 +807,19 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
             </div>
 
             {/* Right: Active Chat Area */}
-            <div className={`flex-1 flex-col bg-white/30 ${activeRecipient ? 'flex' : 'hidden md:flex'}`}>
+            <div className={`flex-1 min-w-0 min-h-0 flex-col bg-white/30 ${activeRecipient ? 'flex' : 'hidden md:flex'}`}>
               {activeRecipient ? (
                 <>
                   {/* Chat Top Header */}
-                  <div className="p-4 border-b border-[#062B1F]/10 flex items-center justify-between bg-white/75 backdrop-blur-md z-10">
-                    <div className="flex items-center gap-3">
+                  <div className="p-3 sm:p-4 border-b border-[#062B1F]/10 flex items-center justify-between bg-white/75 backdrop-blur-md z-10 shrink-0">
+                    <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                       <button
                         type="button"
                         onClick={() => {
                           setActiveRecipient(null);
                           setActiveConvId(null);
                         }}
-                        className="md:hidden p-1.5 rounded-xl bg-white border border-[#062B1F]/12 text-[#062B1F] cursor-pointer"
+                        className="md:hidden p-1.5 rounded-xl bg-white border border-[#062B1F]/12 text-[#062B1F] shrink-0 cursor-pointer"
                         aria-label="Back to conversations"
                       >
                         <ChevronLeft className="w-4 h-4" />
@@ -780,11 +831,11 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
                         }
                         alt={activeRecipient.name}
                         referrerPolicy="no-referrer"
-                        className="w-10 h-10 rounded-2xl object-cover border border-white shadow-xs"
+                        className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl object-cover border border-white shadow-xs shrink-0"
                       />
-                      <div>
-                        <div className="flex items-center gap-1.5 font-extrabold text-[#062B1F] text-sm">
-                          <span>{activeRecipient.name}</span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5 font-extrabold text-[#062B1F] text-sm min-w-0">
+                          <span className="truncate">{activeRecipient.name}</span>
                           {isSellerRole(activeRecipient.role) && (
                             <span
                               title={
@@ -792,26 +843,26 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
                                   ? 'Verified Fodder Supplier'
                                   : 'Verified Producer'
                               }
-                              className="inline-flex items-center"
+                              className="inline-flex items-center shrink-0"
                             >
                               <ShieldCheck className="w-3.5 h-3.5 text-[#145A38]" />
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-[#0B3D2B]/70 flex items-center gap-1.5">
-                          <span className="font-semibold text-[#145A38]">
+                        <div className="text-[11px] text-[#0B3D2B]/70 flex items-center gap-1.5 min-w-0 truncate">
+                          <span className="font-semibold text-[#145A38] shrink-0">
                             {getRoleBadgeLabel(activeRecipient.role)}
                           </span>
                           {activeRecipient.farmerProfile?.farmName && (
                             <>
                               <span aria-hidden="true">·</span>
-                              <span className="truncate max-w-[160px]">
+                              <span className="truncate">
                                 {activeRecipient.farmerProfile.farmName}
                               </span>
                             </>
                           )}
                           <span aria-hidden="true">·</span>
-                          <span className="flex items-center gap-0.5">
+                          <span className="flex items-center gap-0.5 shrink-0">
                             <MapPin className="w-3 h-3 text-[#145A38]" />
                             {activeRecipient.location?.city || 'Local Hub'}
                           </span>
@@ -823,7 +874,7 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
                   {/* Messages Thread Container */}
                   <div
                     ref={messagesContainerRef}
-                    className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4 bg-[#F8FAF7]/55 max-h-[460px]"
+                    className="flex-1 min-h-0 p-3 sm:p-6 overflow-y-auto space-y-3 sm:space-y-4 bg-[#F8FAF7]/55"
                   >
                     {attachedProduct && (
                       <div className="max-w-md mx-auto p-3 rounded-2xl bg-[#DFF4E4]/90 border border-[#145A38]/25 flex items-center justify-between gap-3 shadow-xs">
@@ -1055,13 +1106,13 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
                   )}
 
                   {/* Quick Inquiry Templates */}
-                  <div className="px-4 py-2 bg-white/60 border-t border-[#062B1F]/8 flex gap-2 overflow-x-auto">
+                  <div className="px-3 py-1.5 sm:px-4 sm:py-2 bg-white/60 border-t border-[#062B1F]/8 flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar shrink-0">
                     {quickTemplates.map((tmpl, idx) => (
                       <button
                         key={idx}
                         type="button"
                         onClick={() => setNewMessageText(tmpl)}
-                        className="px-3 py-1 bg-white/90 hover:bg-[#DFF4E4] border border-[#062B1F]/12 hover:border-[#145A38]/30 rounded-full text-[11px] text-[#062B1F] whitespace-nowrap transition-colors cursor-pointer shrink-0"
+                        className="px-2.5 sm:px-3 py-1 bg-white/90 hover:bg-[#DFF4E4] border border-[#062B1F]/12 hover:border-[#145A38]/30 rounded-full text-[11px] text-[#062B1F] whitespace-nowrap transition-colors cursor-pointer shrink-0"
                       >
                         {tmpl}
                       </button>
@@ -1071,7 +1122,7 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
                   {/* Message Input Box */}
                   <form
                     onSubmit={handleSendMessage}
-                    className="p-3 sm:p-4 border-t border-[#062B1F]/10 bg-white/80 backdrop-blur-md flex items-center gap-2"
+                    className="p-2.5 sm:p-4 border-t border-[#062B1F]/10 bg-white/80 backdrop-blur-md flex items-center gap-2 shrink-0"
                   >
                     <input
                       id="message-text-input"
@@ -1079,7 +1130,7 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
                       value={newMessageText}
                       onChange={e => setNewMessageText(e.target.value)}
                       placeholder={`Message ${activeRecipient.name}...`}
-                      className="flex-1 px-4 py-2.5 bg-white/90 rounded-2xl border border-[#062B1F]/15 text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                      className="flex-1 min-w-0 px-3.5 sm:px-4 py-2 sm:py-2.5 bg-white/90 rounded-2xl border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
                     />
                     <LiquidGlassButton
                       id="send-direct-message-btn"
@@ -1097,8 +1148,8 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
                   </form>
                 </>
               ) : (
-                <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-[#0B3D2B]/65 space-y-3">
-                  <MessageSquare className="w-12 h-12 text-[#145A38]/35" />
+                <div className="flex-1 flex flex-col items-center justify-center p-6 sm:p-8 text-center text-[#0B3D2B]/65 space-y-3">
+                  <MessageSquare className="w-10 h-10 sm:w-12 sm:h-12 text-[#145A38]/35" />
                   <h3 className="font-extrabold text-[#062B1F] text-sm">Select or Start a 1-on-1 Chat</h3>
                   <p className="text-xs max-w-xs">
                     Choose an existing conversation or click below to message any farmer, fodder supplier, or buyer directly.
@@ -1128,15 +1179,15 @@ export const MessagingHub: React.FC<MessagingHubProps> = ({
         icon={<UserPlus className="w-5 h-5 text-[#A8E635]" />}
         maxWidthClass="max-w-md"
       >
-        <div className="p-5 space-y-4 flex flex-col max-h-[75vh]">
-          <div className="relative">
+        <div className="p-4 sm:p-5 space-y-3.5 sm:space-y-4 flex flex-col max-h-[75dvh]">
+          <div className="relative shrink-0">
             <Search className="w-4 h-4 text-[#0B3D2B]/45 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={directorySearch}
               onChange={e => setDirectorySearch(e.target.value)}
               placeholder="Search by name, farm, fodder, or city..."
-              className="w-full pl-9 pr-3 py-2 bg-white/85 rounded-xl border border-[#062B1F]/15 text-xs text-[#062B1F] focus:outline-hidden focus:ring-2 focus:ring-[#145A38]/25"
+              className="w-full pl-9 pr-3 py-2 bg-white/85 rounded-xl border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-hidden focus:ring-2 focus:ring-[#145A38]/25"
             />
           </div>
 

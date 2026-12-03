@@ -75,10 +75,10 @@ export const CookieAccessBanner: React.FC = () => {
 
   if (accessGranted) {
     return (
-      <div className="bg-[#145A38] text-white px-4 py-2 text-xs font-semibold flex items-center justify-between border-b border-white/15">
+      <div className="bg-[#145A38] text-white px-3 py-1.5 sm:px-4 sm:py-2 text-[11px] sm:text-xs font-semibold flex items-center justify-between border-b border-white/15">
         <div className="flex items-center gap-2 max-w-7xl mx-auto w-full">
-          <CheckCircle2 className="w-4 h-4 text-[#A8E635] shrink-0" />
-          <span>Browser cookie & storage access enabled! Your session will persist across page refreshes.</span>
+          <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A8E635] shrink-0" />
+          <span className="truncate">Cookie &amp; storage access enabled for session persistence.</span>
         </div>
       </div>
     );
@@ -91,34 +91,35 @@ export const CookieAccessBanner: React.FC = () => {
   return (
     <div
       id="cookie-access-request-banner"
-      className="bg-linear-to-r from-[#062B1F] via-[#0B3D2B] to-[#145A38] text-white px-4 py-2.5 shadow-md sticky top-0 z-50 border-b border-[#A8E635]/30 backdrop-blur-xl"
+      className="bg-linear-to-r from-[#062B1F] via-[#0B3D2B] to-[#145A38] text-white px-3 py-2 sm:px-4 sm:py-2.5 shadow-md md:sticky md:top-0 z-45 border-b border-[#A8E635]/30 backdrop-blur-xl"
     >
-      <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-        <div className="flex items-center gap-2.5 text-left w-full sm:w-auto">
-          <div className="p-1.5 bg-white/15 border border-white/20 rounded-xl shrink-0">
-            <Cookie className="w-4 h-4 text-[#A8E635]" />
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3 text-xs">
+        <div className="flex items-center gap-2 text-left min-w-0 flex-1">
+          <div className="p-1 sm:p-1.5 bg-white/15 border border-white/20 rounded-lg sm:rounded-xl shrink-0">
+            <Cookie className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A8E635]" />
           </div>
-          <div>
-            <span className="font-bold">Keep Signed In Across Refreshes:</span>{' '}
+          <div className="min-w-0 truncate sm:whitespace-normal">
+            <span className="font-bold">Keep Signed In:</span>{' '}
             <span className="text-[#DFF4E4]/85">
-              Grant browser cookie & storage permissions so your login and farm profile remain saved.
+              Allow cookies so your login stays saved.
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto justify-end">
+        <div className="flex items-center gap-1.5 shrink-0 justify-end">
           <button
             id="allow-cookie-access-btn"
             onClick={handleGrantAccess}
             disabled={isRequesting}
-            className="px-3.5 py-1.5 lg-cta-lime text-[#062B1F] rounded-full font-bold shadow-xs transition-all flex items-center gap-1.5 text-xs cursor-pointer disabled:opacity-50"
+            className="px-2.5 sm:px-3.5 py-1.5 lg-cta-lime text-[#062B1F] rounded-full font-bold shadow-xs transition-all flex items-center gap-1 text-[11px] sm:text-xs cursor-pointer disabled:opacity-50"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            {isRequesting ? 'Requesting...' : 'Allow Cookie Access'}
+            <span className="hidden sm:inline">{isRequesting ? 'Requesting...' : 'Allow Cookie Access'}</span>
+            <span className="sm:hidden">{isRequesting ? '...' : 'Allow'}</span>
           </button>
           <button
             onClick={handleDismiss}
-            className="p-1.5 text-[#DFF4E4]/75 hover:text-white rounded-full hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1 text-[#DFF4E4]/75 hover:text-white rounded-full hover:bg-white/10 transition-colors cursor-pointer"
             title="Dismiss notification"
             aria-label="Dismiss notification"
           >

@@ -189,7 +189,7 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
       icon={<ShieldCheck className="w-5 h-5 text-[#A8E635]" />}
       maxWidthClass="max-w-2xl"
     >
-      <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 text-xs">
+      <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-3.5 sm:space-y-4 text-xs">
         <div className="p-3 rounded-xl bg-[#DFF4E4]/70 border border-[#145A38]/20 text-[#062B1F] font-medium">
           Changes saved here immediately synchronize to Firestore, Marketplace listings, and the farmer's active profile. All edits are logged in the Admin Audit Trail. Login credentials cannot be modified here.
         </div>
@@ -211,7 +211,7 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-[#062B1F] font-semibold focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] font-semibold focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
               required
             />
           </div>
@@ -226,7 +226,7 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+263 77 ..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-[#062B1F] font-semibold focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] font-semibold focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
             />
           </div>
 
@@ -239,7 +239,7 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
               type="text"
               value={farmName}
               onChange={(e) => setFarmName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-[#062B1F] font-semibold focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] font-semibold focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
               required
             />
           </div>
@@ -251,7 +251,7 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
               value={farmSize}
               onChange={(e) => setFarmSize(e.target.value)}
               placeholder="e.g. 15 Hectares"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
             />
           </div>
 
@@ -263,7 +263,7 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
             <select
               value={province}
               onChange={(e) => setProvince(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
             >
               {PROVINCES.map((prov) => (
                 <option key={prov} value={prov}>
@@ -279,7 +279,7 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
               type="text"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
               required
             />
           </div>
@@ -291,7 +291,7 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               placeholder="Plot number, road, district"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
             />
           </div>
 
@@ -301,7 +301,7 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
               rows={2}
               value={bio}
               onChange={(e) => setBio(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
             />
           </div>
         </div>
@@ -336,7 +336,7 @@ export const AdminEditFarmerModal: React.FC<AdminEditFarmerModalProps> = ({
             value={adminNote}
             onChange={(e) => setAdminNote(e.target.value)}
             placeholder="e.g. Approved support ticket sup-... phone correction"
-            className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-[#062B1F]/15 text-[#062B1F]"
+            className="w-full px-3.5 py-2 rounded-xl bg-white/90 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F]"
           />
         </div>
 

@@ -93,15 +93,16 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       hideHeader
     >
       {/* Top Frosted Forest Header Bar */}
-      <div className="sticky top-0 bg-[#062B1F]/92 backdrop-blur-2xl px-5 sm:px-6 py-3.5 border-b border-white/15 flex items-center justify-between z-20 text-white">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[11px] font-bold text-[#062B1F] bg-[#A8E635] px-3 py-1 rounded-full uppercase tracking-wider">
+      <div className="sticky top-0 bg-[#062B1F]/92 backdrop-blur-2xl px-3.5 sm:px-6 py-2.5 sm:py-3.5 border-b border-white/15 flex items-center justify-between z-20 text-white gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap min-w-0">
+          <span className="text-[10px] sm:text-[11px] font-bold text-[#062B1F] bg-[#A8E635] px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full uppercase tracking-wider truncate">
             {product.categoryName}
           </span>
           {product.isOrganic && (
-            <span className="text-[11px] font-bold text-[#DFF4E4] bg-white/12 border border-white/25 px-3 py-1 rounded-full flex items-center gap-1">
+            <span className="text-[10px] sm:text-[11px] font-bold text-[#DFF4E4] bg-white/12 border border-white/25 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full flex items-center gap-1">
               <Leaf className="w-3 h-3 text-[#A8E635]" />
-              Organic Certified
+              <span className="hidden sm:inline">Organic Certified</span>
+              <span className="sm:hidden">Organic</span>
             </span>
           )}
         </div>
@@ -154,11 +155,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
       </div>
 
       {/* Scrollable Body */}
-      <div className="p-4 sm:p-7 space-y-6 sm:space-y-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
+      <div className="p-3.5 sm:p-7 space-y-5 sm:space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-7">
           {/* Gallery Column */}
-          <div className="space-y-3">
-            <div className="aspect-4/3 rounded-3xl overflow-hidden bg-[#0B3D2B]/10 border border-white/80 shadow-lg">
+          <div className="space-y-2.5 sm:space-y-3">
+            <div className="aspect-[16/11] sm:aspect-4/3 rounded-2xl sm:rounded-3xl overflow-hidden bg-[#0B3D2B]/10 border border-white/80 shadow-lg">
               <img
                 src={selectedImage || product.images[0]}
                 alt={product.name}
@@ -216,19 +217,19 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           </div>
 
           {/* Product Meta Column */}
-          <div className="flex flex-col justify-between space-y-6">
+          <div className="flex flex-col justify-between space-y-4 sm:space-y-6">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#062B1F] tracking-tight leading-tight">
+              <h1 className="text-xl sm:text-3xl font-extrabold text-[#062B1F] tracking-tight leading-tight">
                 {product.name}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-2.5 mt-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2 mt-1.5 sm:mt-2 text-xs">
                 <div className="flex items-center gap-1 text-[#B48A18]">
                   <Star className="w-4 h-4 fill-[#F4D35E] text-[#F4D35E]" />
                   <span className="font-extrabold text-[#062B1F] tabular-nums">{product.rating.toFixed(1)}</span>
                 </div>
                 <span className="text-[#2B4338]/40">•</span>
-                <span className="text-[#2B4338] tabular-nums">{product.reviewsCount} customer reviews</span>
+                <span className="text-[#2B4338] tabular-nums">{product.reviewsCount} reviews</span>
                 <span className="text-[#2B4338]/40">•</span>
                 <span className="text-[#145A38] font-bold">
                   {product.location.city}, {product.location.province}
@@ -236,9 +237,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
 
               {/* Price Glass Strip */}
-              <div className="mt-4 p-3.5 sm:p-4 rounded-2xl bg-[#062B1F] text-white flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shadow-md">
+              <div className="mt-3 sm:mt-4 p-3 sm:p-4 rounded-2xl bg-[#062B1F] text-white flex flex-wrap items-center justify-between gap-2 sm:gap-3 shadow-md">
                 <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold tabular-nums">
+                  <div className="text-xl sm:text-3xl font-extrabold tabular-nums">
                     ${product.price.toFixed(2)}
                     <span className="text-xs sm:text-sm font-medium text-[#DFF4E4]/75 ml-1">/ {product.unit}</span>
                   </div>
@@ -391,12 +392,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         </div>
 
         {/* Farmer Profile Card */}
-        <div className="p-5 rounded-3xl bg-[#062B1F] text-white border border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+        <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-[#062B1F] text-white border border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             <img
               src={product.farmerAvatar}
               alt={product.farmerName}
-              className="w-14 h-14 rounded-2xl object-cover border-2 border-[#A8E635]/60 shrink-0"
+              className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl object-cover border-2 border-[#A8E635]/60 shrink-0"
             />
             <div>
               <div className="flex items-center gap-1.5 font-extrabold text-white text-base">

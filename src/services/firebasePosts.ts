@@ -13,6 +13,7 @@ import { db } from '../firebase/config';
 import { handleFirestoreError, OperationType } from '../firebase/errorHandler';
 import { sanitizeForFirestore } from '../context/AuthContext';
 import { MediaPost, MediaPostItem } from '../types';
+import { demoStore } from '../demo/demoStore';
 
 const toIsoString = (val: any, fallback: string): string => {
   if (!val) return fallback;
@@ -62,6 +63,15 @@ export function subscribeToFirebasePosts(
   onUpdate: (posts: MediaPost[]) => void,
   onError?: (err: any) => void
 ): () => void {
+  if (demoStore.isActive()) {
+    const emit = () => {
+      if (!demoStore.isActive()) return;
+      const all = demoStore.getPosts();
+      onUpdate(farmerId ? all.filter((p) => p.farmerId === farmerId) : all);
+    };
+    emit();
+    return demoStore.subscribe(emit);
+  }
   try {
     const colRef = collection(db, 'mediaPosts');
     const q = farmerId ? query(colRef, where('farmerId', '==', farmerId)) : query(colRef);
@@ -89,6 +99,7 @@ export function subscribeToFirebasePosts(
 }
 
 export async function saveFirebasePost(post: MediaPost): Promise<void> {
+  if (demoStore.isActive()) return;
   if (!post?.id || !post?.farmerId) {
     throw new Error('Cannot save post without a valid post ID and farmer ID.');
   }
@@ -114,6 +125,7 @@ export async function saveFirebasePost(post: MediaPost): Promise<void> {
 }
 
 export async function deleteFirebasePost(postId: string): Promise<void> {
+  if (demoStore.isActive()) return;
   try {
     await deleteDoc(doc(db, 'mediaPosts', postId));
   } catch (err) {
@@ -127,6 +139,10 @@ export async function toggleFirebasePostLike(
   currentLikedBy: string[]
 ): Promise<void> {
   if (!userId) return;
+  if (demoStore.isActive()) {
+    demoStore.togglePostLike(postId, userId);
+    return;
+  }
   try {
     const exists = currentLikedBy.includes(userId);
     const nextLikedBy = exists
@@ -148,6 +164,10 @@ export async function toggleFirebasePostLike(
 }
 
 export async function incrementFirebasePostQuote(postId: string): Promise<void> {
+  if (demoStore.isActive()) {
+    demoStore.incrementPostQuote(postId);
+    return;
+  }
   try {
     await setDoc(
       doc(db, 'mediaPosts', postId),

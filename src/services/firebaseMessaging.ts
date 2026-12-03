@@ -17,6 +17,7 @@ import { sanitizeForFirestore } from '../context/AuthContext';
 import { parseFirestoreUser } from './firebaseUsers';
 import { createFirebaseNotification } from './firebaseNotifications';
 import { Conversation, Message, User } from '../types';
+import { demoStore } from '../demo/demoStore';
 
 export function get1on1ConversationId(userAId: string, userBId: string): string {
   const sorted = [userAId, userBId].sort();
@@ -95,6 +96,9 @@ export function parseFirestoreConversation(docId: string, data: any): Conversati
  * Fetch a user profile from Firestore users collection
  */
 export async function fetchUserFromFirestore(userId: string): Promise<User | null> {
+  if (demoStore.isActive()) {
+    return demoStore.getUserById(userId);
+  }
   try {
     const userSnap = await getDoc(doc(db, 'users', userId));
     if (userSnap.exists()) {
@@ -115,6 +119,14 @@ export function subscribeToFirebaseConversations(
   onUpdate: (convs: Conversation[]) => void,
   onError?: (err: any) => void
 ): () => void {
+  if (demoStore.isActive()) {
+    const emit = () => {
+      if (!demoStore.isActive()) return;
+      onUpdate(demoStore.getConversations(userId));
+    };
+    emit();
+    return demoStore.subscribe(emit);
+  }
   try {
     const colRef = collection(db, 'conversations');
     // Listen for conversations where participantIds contains userId
@@ -153,6 +165,14 @@ export function subscribeToFirebaseMessages(
   onUpdate: (msgs: Message[]) => void,
   onError?: (err: any) => void
 ): () => void {
+  if (demoStore.isActive()) {
+    const emit = () => {
+      if (!demoStore.isActive()) return;
+      onUpdate(demoStore.getMessages(conversationId));
+    };
+    emit();
+    return demoStore.subscribe(emit);
+  }
   try {
     const msgsColRef = collection(db, 'conversations', conversationId, 'messages');
 
@@ -182,6 +202,10 @@ export function subscribeToFirebaseMessages(
 }
 
 export async function markFirebaseConversationRead(conversationId: string, userId: string): Promise<void> {
+  if (demoStore.isActive()) {
+    demoStore.markConversationRead(conversationId, userId);
+    return;
+  }
   try {
     const convDocRef = doc(db, 'conversations', conversationId);
     await setDoc(
@@ -218,6 +242,19 @@ export async function sendFirebaseMessage(
     requestReference?: Message['requestReference'];
   }
 ): Promise<Message> {
+  if (demoStore.isActive()) {
+    const { message } = demoStore.sendMessage({
+      senderId: messageData.sender.id,
+      receiverId: messageData.recipient.id,
+      content: messageData.text.trim(),
+      productId: messageData.productId,
+      productSnippet: messageData.productSnippet,
+      postReference: messageData.postReference,
+      requestReference: messageData.requestReference,
+      conversationId
+    });
+    return message;
+  }
   const msgId = `msg-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
   const msgDocRef = doc(db, 'conversations', conversationId, 'messages', msgId);
   const convDocRef = doc(db, 'conversations', conversationId);

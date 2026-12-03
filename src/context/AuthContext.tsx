@@ -37,11 +37,15 @@ import { checkFirestoreUserSuspended, checkFirestoreUserDeleted } from '../servi
 import {
   subscribeToFirebaseNotifications,
   markFirebaseNotificationRead,
-  markAllFirebaseNotificationsRead
+  markAllFirebaseNotificationsRead,
+  deleteFirebaseNotification,
+  clearAllFirebaseNotifications
 } from '../services/firebaseNotifications';
 import { pushNotificationService } from '../services/pushNotificationService';
 import { User, UserRole, Notification, isSellerRole } from '../types';
 import { api } from '../services/api';
+import { DEMO_BUYER_USER_ID, isDemoCredentials, isDemoUserId } from '../demo/demoConfig';
+import { demoStore } from '../demo/demoStore';
 
 const SUSPENDED_ACCOUNT_MESSAGE =
   'Your account has been suspended by the FarmBridge administration. Please contact support at farmbridge2026@gmail.com for assistance.';
@@ -140,6 +144,7 @@ interface AuthContextType {
   user: User | null; // Unified application user representation
   userProfile: UserProfileData | null;
   loading: boolean;
+  isDemoMode: boolean;
   isEmailVerified: boolean;
   requiresEmailVerification: boolean;
   lastVerificationError: string | null;
@@ -153,6 +158,9 @@ interface AuthContextType {
   favorites: string[];
   signup: (fullName: string, email: string, password: string, additionalData?: Partial<UserProfileData>) => Promise<User>;
   login: (email: string, password?: string) => Promise<User>;
+  loginDemo: (username: string, password: string) => Promise<User>;
+  loginDemoOneClick: () => Promise<User>;
+  resetDemoData: () => void;
   loginAdmin: (username: string, password: string) => Promise<User>;
   logout: () => Promise<void>;
   deleteAccount: (options?: { password?: string }) => Promise<void>;
@@ -166,6 +174,8 @@ interface AuthContextType {
   toggleFavorite: (productId: string) => Promise<boolean>;
   markNotificationAsRead: (id: string) => Promise<void>;
   markAllNotificationsAsRead: () => Promise<void>;
+  deleteNotification: (id: string) => Promise<void>;
+  clearAllNotifications: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -232,9 +242,37 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const applyDemoBuyerState = (demoBuyer: User): User => {
+    const token = demoStore.getToken();
+    api.setToken(token);
+    persistUserSession(demoBuyer, token);
+    setCurrentUser(null);
+    setUser(demoBuyer);
+    setUserProfile({
+      uid: demoBuyer.id,
+      fullName: demoBuyer.name,
+      email: demoBuyer.email,
+      role: 'buyer',
+      phone: demoBuyer.phone,
+      avatar: demoBuyer.avatar,
+      emailVerified: true,
+      location: demoBuyer.location,
+      buyerProfile: demoBuyer.buyerProfile
+    });
+    setNotifications(demoStore.getNotifications(demoBuyer.id));
+    setFavorites(demoStore.getFavorites());
+    const convs = demoStore.getConversations(demoBuyer.id);
+    setUnreadMessagesCount(convs.reduce((acc, c) => acc + (c.unreadCountFor?.[demoBuyer.id] || 0), 0));
+    return demoBuyer;
+  };
+
   // Helper to fetch or synchronize Firestore user profile document with app user state
   const syncUserProfile = async (fbUser: FirebaseUser | null, customUid?: string): Promise<User | null> => {
     const uid = fbUser?.uid || customUid;
+    if (isDemoUserId(uid) || demoStore.isActive()) {
+      const demoBuyer = demoStore.activate();
+      return applyDemoBuyerState(demoBuyer);
+    }
     if (!uid) {
       // Only clear if explicitly empty
       if (!initialPersistedUser && !user) {
@@ -477,13 +515,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Listen to Firebase Authentication state changes across refresh & tab reload
   useEffect(() => {
-    // If we have an initial persisted user, configure API token immediately
     const existingUser = getPersistedUserSession();
-    if (existingUser) {
+    if (demoStore.isActive() || isDemoUserId(existingUser?.id)) {
+      const demoBuyer = demoStore.activate();
+      applyDemoBuyerState(demoBuyer);
+      setLoading(false);
+    } else if (existingUser) {
       api.setToken(localStorage.getItem('agriconnect_token') || `token_${existingUser.id}`);
     }
 
     const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+      if (demoStore.isActive()) {
+        const demoBuyer = demoStore.activate();
+        applyDemoBuyerState(demoBuyer);
+        setLoading(false);
+        return;
+      }
+
       setCurrentUser(fbUser);
       if (fbUser) {
         try {
@@ -554,8 +602,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     // Listen for storage access granted events from CookieAccessBanner
     const handleStorageAccessGranted = () => {
+      if (demoStore.isActive()) return;
       const refreshedUser = getPersistedUserSession();
-      if (refreshedUser) {
+      if (refreshedUser && !isDemoUserId(refreshedUser.id)) {
         persistUserSession(refreshedUser);
         syncUserProfile(null, refreshedUser.id).catch(() => {});
       }
@@ -570,7 +619,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Real-time synchronization of active user's account status (kicks out suspended users immediately)
   useEffect(() => {
-    if (!user?.id) return;
+    if (!user?.id || isDemoUserId(user.id)) return;
 
     const handleRealtimeSuspension = () => {
       console.warn('Real-time notice: Account has been suspended by administration.');
@@ -685,6 +734,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Real-time synchronization of user notifications (order updates, POP reviews, broadcasts) & push alerts
   useEffect(() => {
     if (!user?.id) return;
+
+    if (isDemoUserId(user.id)) {
+      const syncDemoMeta = () => {
+        if (!demoStore.isActive()) return;
+        setNotifications(demoStore.getNotifications(user.id));
+        setFavorites(demoStore.getFavorites());
+        const convs = demoStore.getConversations(user.id);
+        setUnreadMessagesCount(convs.reduce((acc, c) => acc + (c.unreadCountFor?.[user.id] || 0), 0));
+      };
+      syncDemoMeta();
+      const unsubDemo = demoStore.subscribe(syncDemoMeta);
+      return () => {
+        unsubDemo();
+      };
+    }
 
     pushNotificationService.initializeForUser(user.id, false).catch(() => {});
 
@@ -1135,7 +1199,42 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   // 2. User Login
+  const loginDemo = async (username: string, password: string): Promise<User> => {
+    if (!isDemoCredentials(username, password)) {
+      throw new Error('Invalid demonstration credentials. Use username ALSON and password DUBE.');
+    }
+    setLoading(true);
+    setSuspensionNotice(null);
+    try {
+      const demoBuyer = demoStore.activate();
+      return applyDemoBuyerState(demoBuyer);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loginDemoOneClick = async (): Promise<User> => {
+    setLoading(true);
+    setSuspensionNotice(null);
+    try {
+      const demoBuyer = demoStore.activate();
+      return applyDemoBuyerState(demoBuyer);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const resetDemoData = () => {
+    if (!isDemoUserId(user?.id) && !demoStore.isActive()) return;
+    const freshBuyer = demoStore.reset();
+    applyDemoBuyerState(freshBuyer);
+  };
+
   const login = async (email: string, password?: string): Promise<User> => {
+    if (password && isDemoCredentials(email, password)) {
+      return loginDemo(email, password);
+    }
+
     setLoading(true);
     setSuspensionNotice(null);
     const cleanEmail = email.trim();
@@ -1259,6 +1358,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // 5. Logout
   const logout = async (): Promise<void> => {
+    if (isDemoUserId(user?.id) || demoStore.isActive()) {
+      demoStore.deactivate();
+      clearUserSession(DEMO_BUYER_USER_ID);
+      api.setToken(null);
+      setCurrentUser(null);
+      setUserProfile(null);
+      setUser(null);
+      setNotifications([]);
+      setFavorites([]);
+      setUnreadMessagesCount(0);
+      return;
+    }
+
     clearUserSession();
     try {
       await signOut(auth);
@@ -1278,6 +1390,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const deleteAccount = async (options?: { password?: string }): Promise<void> => {
     if (!user) {
       throw new Error('You must be signed in to delete your account.');
+    }
+    if (isDemoUserId(user.id) || demoStore.isActive()) {
+      throw new Error('Account deletion is disabled inside the interactive demonstration sandbox.');
     }
 
     const targetUid = user.id;
@@ -1485,6 +1600,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       throw new Error('You must be signed in to update your profile.');
     }
 
+    if (isDemoUserId(user.id) || demoStore.isActive()) {
+      const nextBuyer = demoStore.updateBuyerProfile({
+        avatar: updates.avatar || user.avatar,
+        location: updates.location
+          ? { ...user.location, ...updates.location }
+          : user.location,
+        buyerProfile: updates.buyerProfile
+          ? { ...(user.buyerProfile || {}), ...updates.buyerProfile }
+          : user.buyerProfile
+      });
+      applyDemoBuyerState(nextBuyer);
+      return;
+    }
+
     const isAdminUser = user.role === 'admin';
     if (!isAdminUser) {
       const incomingName = updates.name !== undefined ? updates.name.trim() : undefined;
@@ -1610,6 +1739,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const markNotificationAsRead = async (id: string) => {
     setNotifications(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
+    if (isDemoUserId(user?.id) || demoStore.isActive()) {
+      demoStore.markNotificationRead(id);
+      return;
+    }
     await Promise.all([
       api.markNotificationRead(id).catch(() => {}),
       markFirebaseNotificationRead(id).catch(() => {})
@@ -1619,14 +1752,38 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const markAllNotificationsAsRead = async () => {
     if (!user) return;
     setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+    if (isDemoUserId(user.id) || demoStore.isActive()) {
+      demoStore.markAllNotificationsRead(user.id);
+      return;
+    }
     await Promise.all([
       api.markAllNotificationsRead(user.id).catch(() => {}),
       markAllFirebaseNotificationsRead(user.id).catch(() => {})
     ]);
   };
 
+  const deleteNotification = async (id: string) => {
+    setNotifications(prev => prev.filter(n => n.id !== id));
+    if (isDemoUserId(user?.id) || demoStore.isActive()) {
+      demoStore.deleteNotification(id);
+      return;
+    }
+    await deleteFirebaseNotification(id).catch(() => {});
+  };
+
+  const clearAllNotifications = async () => {
+    if (!user) return;
+    setNotifications([]);
+    if (isDemoUserId(user.id) || demoStore.isActive()) {
+      demoStore.clearAllNotifications(user.id);
+      return;
+    }
+    await clearAllFirebaseNotifications(user.id).catch(() => {});
+  };
+
   const unreadNotifsCount = notifications.filter(n => !n.read).length;
 
+  const isDemoMode = Boolean(user && isDemoUserId(user.id));
   const isEmailVerified = Boolean(user);
   const requiresEmailVerification = false;
 
@@ -1637,6 +1794,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         user,
         userProfile,
         loading,
+        isDemoMode,
         isEmailVerified,
         requiresEmailVerification,
         lastVerificationError,
@@ -1650,6 +1808,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         favorites,
         signup,
         login,
+        loginDemo,
+        loginDemoOneClick,
+        resetDemoData,
         loginAdmin,
         logout,
         deleteAccount,
@@ -1660,11 +1821,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         register,
         updateUserProfile,
         refreshUserData: async () => {
+          if (isDemoMode) {
+            applyDemoBuyerState(demoStore.getCurrentBuyer());
+            return;
+          }
           await syncUserProfile(currentUser);
         },
         toggleFavorite,
         markNotificationAsRead,
-        markAllNotificationsAsRead
+        markAllNotificationsAsRead,
+        deleteNotification,
+        clearAllNotifications
       }}
     >
       {children}

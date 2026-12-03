@@ -13,6 +13,7 @@ import {
   getRatingLabel
 } from '../services/firebaseReviews';
 import { uploadMediaAsset } from '../services/firebaseStorage';
+import { createSampleDemoPopDataUrl, demoStore } from '../demo/demoStore';
 import {
   normalizeOrderStatus,
   getOrderStages,
@@ -36,7 +37,8 @@ import {
   Receipt,
   Check,
   Navigation,
-  AlertCircle
+  AlertCircle,
+  Sparkles
 } from 'lucide-react';
 
 interface OrderManagementProps {
@@ -77,7 +79,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
   onOpenReviewModal,
   onOpenAuth
 }) => {
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, isDemoMode } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
   const [reviewsByOrderId, setReviewsByOrderId] = useState<Record<string, Review>>({});
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(initialSelectedOrder?.id || null);
@@ -126,6 +128,13 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
       const scoped = incoming.filter(
         o => user.role === 'admin' || o.buyerId === user.id || o.farmerId === user.id
       );
+      if (isDemoMode || demoStore.isActive()) {
+        const sorted = [...scoped].sort(
+          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
+        setOrders(sorted);
+        return;
+      }
       setOrders(prev => {
         const map = new Map<string, Order>();
         prev.forEach(o => map.set(o.id, o));
@@ -389,39 +398,41 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
         })
         .catch(() => null);
 
-      await updateFirebaseOrderPayment(
-        order.id,
-        {
-          paymentStatus: 'pending_verification',
-          proofOfPaymentUrl: uploadedUrl,
-          proofOfPaymentFileName: uploadedName,
-          paymentReference: refCode,
-          paymentSubmittedAt: now,
-          paymentRejectionReason: ''
-        },
-        order
-      );
+      if (!isDemoMode && !demoStore.isActive()) {
+        await updateFirebaseOrderPayment(
+          order.id,
+          {
+            paymentStatus: 'pending_verification',
+            proofOfPaymentUrl: uploadedUrl,
+            proofOfPaymentFileName: uploadedName,
+            paymentReference: refCode,
+            paymentSubmittedAt: now,
+            paymentRejectionReason: ''
+          },
+          order
+        );
 
-      const popAlertTitle = `Proof of Payment Uploaded — ${order.orderNumber}`;
-      const popAlertMsg = `${order.buyerName} uploaded a POP (${uploadedName}) for review.`;
-      await createFirebaseNotification({
-        userId: order.farmerId,
-        title: popAlertTitle,
-        message: popAlertMsg,
-        type: 'order',
-        link: 'orders',
-        metadata: { orderId: order.id, paymentStatus: 'pending_verification' }
-      });
-      pushNotificationService
-        .triggerRemotePushDispatch({
+        const popAlertTitle = `Proof of Payment Uploaded — ${order.orderNumber}`;
+        const popAlertMsg = `${order.buyerName} uploaded a POP (${uploadedName}) for review.`;
+        await createFirebaseNotification({
           userId: order.farmerId,
           title: popAlertTitle,
-          body: popAlertMsg,
+          message: popAlertMsg,
           type: 'order',
-          link: '/#orders',
-          data: { orderId: order.id, orderNumber: order.orderNumber, paymentStatus: 'pending_verification' }
-        })
-        .catch(() => {});
+          link: 'orders',
+          metadata: { orderId: order.id, paymentStatus: 'pending_verification' }
+        });
+        pushNotificationService
+          .triggerRemotePushDispatch({
+            userId: order.farmerId,
+            title: popAlertTitle,
+            body: popAlertMsg,
+            type: 'order',
+            link: '/#orders',
+            data: { orderId: order.id, orderNumber: order.orderNumber, paymentStatus: 'pending_verification' }
+          })
+          .catch(() => {});
+      }
 
       setOrders(prev =>
         prev.map(o =>
@@ -453,7 +464,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
   const isSeller = isSellerRole(user?.role);
 
   return (
-    <div className="space-y-6 pb-16">
+    <div className="space-y-4 sm:space-y-6 pb-8 sm:pb-16">
       {actionToast && (
         <div className="fixed bottom-24 right-4 left-4 sm:left-auto sm:right-6 md:bottom-6 z-50 lg-glass-dark text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-[#A8E635]/40 flex items-center gap-2">
           <CheckCircle className="w-4 h-4 text-[#A8E635] shrink-0" />
@@ -462,13 +473,13 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
       )}
 
       {/* Header Bar */}
-      <LiquidGlassCard variant="mint" className="p-5 sm:p-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <LiquidGlassCard variant="mint" className="p-3.5 sm:p-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
           <div>
-            <h1 className="text-2xl font-extrabold text-[#062B1F] tracking-tight">
+            <h1 className="text-lg sm:text-2xl font-extrabold text-[#062B1F] tracking-tight">
               {isSeller ? 'Farmer Orders & Fulfillment' : 'My Orders & Tracking'}
             </h1>
-            <p className="text-xs text-[#0B3D2B]/75 mt-1">
+            <p className="text-xs text-[#0B3D2B]/75 mt-0.5 sm:mt-1">
               {isSeller
                 ? 'Verify payments, review delivery/pickup details, and update order tracking stages.'
                 : 'Track your order progress from Received to Done and manage your payment records.'}
@@ -476,7 +487,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto bg-white/65 backdrop-blur-md p-1.5 rounded-2xl border border-white/80 shadow-xs">
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar bg-white/65 backdrop-blur-md p-1 sm:p-1.5 rounded-2xl border border-white/80 shadow-xs">
             {[
               { id: 'all', label: 'All Orders' },
               { id: 'received', label: 'Received' },
@@ -536,13 +547,13 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
           </p>
         </LiquidGlassCard>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6 items-start">
           {/* Order List Sidebar */}
-          <LiquidGlassCard variant="light" className="p-4 sm:p-5 space-y-3">
+          <LiquidGlassCard variant="light" className="p-3 sm:p-5 space-y-2.5 sm:space-y-3">
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0B3D2B]/65 px-1">
               Orders ({filteredOrders.length})
             </h2>
-            <div className="space-y-2.5 max-h-[75vh] overflow-y-auto pr-1">
+            <div className="space-y-2 sm:space-y-2.5 lg:max-h-[75vh] lg:overflow-y-auto lg:pr-1">
               {filteredOrders.map(order => {
                 const isSelected = selectedOrder?.id === order.id;
                 const sMeta = getOrderStatusMeta(order.status, order.deliveryMethod);
@@ -553,7 +564,7 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                     key={order.id}
                     type="button"
                     onClick={() => setSelectedOrderId(order.id)}
-                    className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer space-y-2 ${
+                    className={`w-full text-left p-3 sm:p-4 rounded-2xl border transition-all cursor-pointer space-y-1.5 sm:space-y-2 ${
                       isSelected
                         ? 'bg-[#DFF4E4]/90 border-[#145A38] shadow-md ring-1 ring-[#145A38]/40'
                         : 'bg-white/75 border-white/80 hover:bg-white'
@@ -598,12 +609,12 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
               selectedOrder.deliveryLocation?.lng !== undefined;
 
             return (
-              <LiquidGlassCard variant="light" className="lg:col-span-2 p-4 sm:p-8 space-y-5 sm:space-y-6">
+              <LiquidGlassCard variant="light" className="lg:col-span-2 p-3.5 sm:p-8 space-y-4 sm:space-y-6">
                 {/* Order Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#062B1F]/10 pb-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#062B1F]/10 pb-3.5 sm:pb-4">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h2 className="text-xl font-extrabold text-[#062B1F]">{selectedOrder.orderNumber}</h2>
+                      <h2 className="text-lg sm:text-xl font-extrabold text-[#062B1F]">{selectedOrder.orderNumber}</h2>
                       <span className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${statusMeta.badgeClass}`}>
                         {statusMeta.label}
                       </span>
@@ -897,6 +908,30 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
                               Cancel
                             </LiquidGlassButton>
                           )}
+                          {isDemoMode && (
+                            <LiquidGlassButton
+                              type="button"
+                              variant="lime"
+                              size="xs"
+                              onClick={async () => {
+                                const refCode = popRefInput.trim() || `DEMO-POP-${Date.now().toString().slice(-5)}`;
+                                const simUrl = createSampleDemoPopDataUrl(refCode, selectedOrder.paymentMethod);
+                                const simOrder = demoStore.submitOrderPayment(selectedOrder.id, {
+                                  paymentMethod: selectedOrder.paymentMethod,
+                                  proofOfPaymentUrl: simUrl,
+                                  proofOfPaymentFileName: 'simulated-demo-pop.svg',
+                                  paymentReference: refCode
+                                });
+                                if (simOrder) {
+                                  setOrders(prev => prev.map(o => (o.id === simOrder.id ? simOrder : o)));
+                                  showToast('Simulated Demo POP attached — automatic verification & delivery progression started!');
+                                }
+                              }}
+                            >
+                              <Sparkles className="w-3.5 h-3.5" />
+                              <span>Attach Sample Demo POP (Simulated)</span>
+                            </LiquidGlassButton>
+                          )}
                         </div>
                       )}
 
@@ -1142,19 +1177,19 @@ export const OrderManagement: React.FC<OrderManagementProps> = ({
         maxWidthClass="max-w-xl"
       >
         {viewingPopOrder && (
-          <div className="p-6 space-y-4">
-            <div className="max-h-96 overflow-auto rounded-2xl border border-[#062B1F]/15 bg-[#062B1F] flex items-center justify-center p-2">
+          <div className="p-4 sm:p-6 space-y-4">
+            <div className="max-h-72 sm:max-h-96 overflow-auto rounded-2xl border border-[#062B1F]/15 bg-[#062B1F] flex items-center justify-center p-2">
               {viewingPopOrder.proofOfPaymentUrl?.startsWith('data:application/pdf') ? (
                 <iframe
                   src={viewingPopOrder.proofOfPaymentUrl}
                   title="Proof of Payment PDF"
-                  className="w-full h-80 rounded-xl bg-white"
+                  className="w-full h-64 sm:h-80 rounded-xl bg-white"
                 />
               ) : (
                 <img
                   src={viewingPopOrder.proofOfPaymentUrl}
                   alt="Proof of Payment"
-                  className="max-h-80 w-auto rounded-xl object-contain"
+                  className="max-h-64 sm:max-h-80 w-auto rounded-xl object-contain"
                 />
               )}
             </div>

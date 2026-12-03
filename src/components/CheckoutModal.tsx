@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useCart, DELIVERY_FLAT_FEE } from '../context/CartContext';
 import { api } from '../services/api';
 import { uploadMediaAsset } from '../services/firebaseStorage';
+import { createSampleDemoPopDataUrl, demoStore } from '../demo/demoStore';
 import { LiquidGlassModal, LiquidGlassButton } from './glass';
 import {
   Order,
@@ -30,7 +31,8 @@ import {
   Store,
   ShieldCheck,
   Clock,
-  Lock
+  Lock,
+  Sparkles
 } from 'lucide-react';
 
 interface CheckoutModalProps {
@@ -44,7 +46,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onOrderSuccess,
   onRequireAuth
 }) => {
-  const { user } = useAuth();
+  const { user, isDemoMode } = useAuth();
   const {
     items,
     subtotal,
@@ -110,6 +112,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
     const loadSeller = async () => {
       try {
+        if (isDemoMode || demoStore.isActive()) {
+          const demoFarmer = demoStore.getUserById(farmerIdInCart);
+          if (!cancelled && demoFarmer) {
+            setSellerUser(demoFarmer);
+          }
+          return;
+        }
+
         const apiRes = await api.getFarmerProfile(farmerIdInCart).catch(() => null);
         if (!cancelled && apiRes?.farmer) {
           setSellerUser(apiRes.farmer);
@@ -414,7 +424,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     : '';
 
   const lightInputClass =
-    'w-full px-3.5 py-2.5 rounded-xl border border-[#0B3D2B]/18 bg-white/90 text-[#062B1F] placeholder-[#2B4338]/50 focus:outline-none focus:ring-2 focus:ring-[#145A38]/25 focus:border-[#145A38] transition-all';
+    'w-full px-3.5 py-2 sm:py-2.5 rounded-xl border border-[#0B3D2B]/18 bg-white/90 text-[#062B1F] text-base sm:text-xs placeholder-[#2B4338]/50 focus:outline-none focus:ring-2 focus:ring-[#145A38]/25 focus:border-[#145A38] transition-all';
 
   return (
     <LiquidGlassModal
@@ -426,7 +436,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       subtitle={`Ordering directly from ${farmNameInCart}`}
       icon={<ShoppingBag className="w-5 h-5 text-[#A8E635]" />}
     >
-      <form onSubmit={handlePlaceOrder} className="p-5 sm:p-6 space-y-6">
+      <form onSubmit={handlePlaceOrder} className="p-3.5 sm:p-6 space-y-4 sm:space-y-6">
         {!user && (
           <div className="p-4 rounded-2xl bg-[#F4D35E]/20 border border-[#F4D35E]/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start gap-2.5 text-xs text-[#062B1F]">
@@ -514,12 +524,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-[#145A38]">
             Fulfillment Method
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
             <button
               type="button"
               id="fulfillment-delivery-btn"
               onClick={() => setDeliveryMethod('delivery')}
-              className={`p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-3 cursor-pointer ${
+              className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-2.5 sm:gap-3 cursor-pointer ${
                 deliveryMethod === 'delivery'
                   ? 'border-[#145A38] bg-[#DFF4E4]/65 shadow-sm'
                   : 'border-[#0B3D2B]/14 bg-white/75 hover:border-[#145A38]/40'
@@ -542,7 +552,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               type="button"
               id="fulfillment-pickup-btn"
               onClick={() => setDeliveryMethod('pickup')}
-              className={`p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-3 cursor-pointer ${
+              className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-2.5 sm:gap-3 cursor-pointer ${
                 deliveryMethod === 'pickup'
                   ? 'border-[#145A38] bg-[#DFF4E4]/65 shadow-sm'
                   : 'border-[#0B3D2B]/14 bg-white/75 hover:border-[#145A38]/40'
@@ -807,12 +817,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             Payment Option
           </h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
             <button
               type="button"
               id="payment-option-cod"
               onClick={() => setPaymentCategory('cash_on_delivery')}
-              className={`p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-3 cursor-pointer ${
+              className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-2.5 sm:gap-3 cursor-pointer ${
                 paymentCategory === 'cash_on_delivery'
                   ? 'border-[#145A38] bg-[#DFF4E4]/65 shadow-sm'
                   : 'border-[#0B3D2B]/14 bg-white/75 hover:border-[#145A38]/40'
@@ -835,7 +845,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               type="button"
               id="payment-option-electronic"
               onClick={() => setPaymentCategory('electronic')}
-              className={`p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-3 cursor-pointer ${
+              className={`p-3 sm:p-4 rounded-2xl border-2 text-left transition-all flex items-start gap-2.5 sm:gap-3 cursor-pointer ${
                 paymentCategory === 'electronic'
                   ? 'border-[#145A38] bg-[#DFF4E4]/65 shadow-sm'
                   : 'border-[#0B3D2B]/14 bg-white/75 hover:border-[#145A38]/40'
@@ -856,7 +866,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </div>
 
           {paymentCategory === 'cash_on_delivery' ? (
-            <div className="p-3.5 rounded-2xl bg-white/80 border border-[#0B3D2B]/12 text-xs text-[#2B4338] flex items-center gap-2.5">
+            <div className="p-3 sm:p-3.5 rounded-2xl bg-white/80 border border-[#0B3D2B]/12 text-xs text-[#2B4338] flex items-center gap-2.5">
               <Clock className="w-4 h-4 text-[#B48A18] shrink-0" />
               <span>
                 Payment status will remain{' '}
@@ -865,8 +875,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </span>
             </div>
           ) : (
-            <div className="p-4 rounded-2xl border border-[#0B3D2B]/14 bg-white/75 backdrop-blur-md space-y-4">
-              <div className="grid grid-cols-3 gap-2">
+            <div className="p-3 sm:p-4 rounded-2xl border border-[#0B3D2B]/14 bg-white/75 backdrop-blur-md space-y-3 sm:space-y-4">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                 {[
                   { id: 'ecocash', label: 'EcoCash', icon: Smartphone },
                   { id: 'onemoney', label: 'OneMoney', icon: Smartphone },
@@ -879,7 +889,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       key={m.id}
                       type="button"
                       onClick={() => setElectronicMethod(m.id as any)}
-                      className={`p-2 sm:p-2.5 rounded-xl border text-[11px] sm:text-xs font-bold flex flex-col items-center gap-1 text-center leading-tight transition-all cursor-pointer ${
+                      className={`p-2 sm:p-2.5 rounded-xl border text-[10px] sm:text-xs font-bold flex flex-col items-center gap-1 text-center leading-tight transition-all cursor-pointer ${
                         active
                           ? 'border-[#062B1F] bg-[#062B1F] text-[#A8E635] shadow-md'
                           : 'border-[#0B3D2B]/14 bg-white text-[#2B4338] hover:bg-[#DFF4E4]/50'
@@ -919,6 +929,41 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   Reference to use: <span className="font-bold text-[#062B1F]">{user?.name || 'Your Name'}</span>
                 </p>
               </div>
+
+              {isDemoMode && (
+                <div className="p-3 rounded-xl bg-[#062B1F] text-white border border-[#A8E635]/40 space-y-2 text-xs">
+                  <div className="flex items-start gap-2">
+                    <Sparkles className="w-4 h-4 text-[#A8E635] shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-bold text-[#A8E635]">Simulated Demo Payment</p>
+                      <p className="text-[11px] text-[#DFF4E4]/85 mt-0.5">
+                        No real money or PIN is needed. Attach a simulated demo Proof of Payment receipt in one click.
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    id="checkout-attach-demo-pop-btn"
+                    onClick={() => {
+                      const ref = paymentReference.trim() || `DEMO-POP-${Date.now().toString().slice(-5)}`;
+                      const methodLabel =
+                        electronicMethod === 'ecocash'
+                          ? 'EcoCash'
+                          : electronicMethod === 'onemoney'
+                          ? 'OneMoney'
+                          : 'Bank Transfer';
+                      setPaymentReference(ref);
+                      setPopUrl(createSampleDemoPopDataUrl(ref, methodLabel));
+                      setPopFileName('simulated-demo-pop.svg');
+                      setPopUploadNotice('Simulated demo POP attached — no real transfer required!');
+                      setErrorMessage('');
+                    }}
+                    className="w-full py-2 px-3 rounded-lg bg-[#A8E635] text-[#062B1F] font-extrabold text-[11px] hover:bg-[#b8f04e] transition-colors cursor-pointer"
+                  >
+                    Attach Sample Demo POP (Simulated)
+                  </button>
+                </div>
+              )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>

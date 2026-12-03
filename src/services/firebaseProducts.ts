@@ -16,6 +16,7 @@ import { db } from '../firebase/config';
 import { handleFirestoreError, OperationType } from '../firebase/errorHandler';
 import { sanitizeForFirestore } from '../context/AuthContext';
 import { Product } from '../types';
+import { demoStore } from '../demo/demoStore';
 
 export function parseFirestoreProduct(docId: string, data: any): Product {
   let harvestDate = data?.harvestDate;
@@ -81,6 +82,19 @@ export function subscribeToFirebaseProducts(
   options: { farmerId?: string; category?: string } | undefined,
   callback: (products: Product[]) => void
 ): () => void {
+  if (demoStore.isActive()) {
+    const emit = () => {
+      if (!demoStore.isActive()) return;
+      callback(
+        demoStore.getProducts({
+          farmerId: options?.farmerId,
+          category: options?.category
+        })
+      );
+    };
+    emit();
+    return demoStore.subscribe(emit);
+  }
   try {
     const productsRef = collection(db, 'products');
     let q = query(productsRef);

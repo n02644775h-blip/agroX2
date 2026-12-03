@@ -131,9 +131,9 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
     ordersTab === 'active' ? activeOrders : ordersTab === 'history' ? historyOrders : orders;
 
   return (
-    <div className="space-y-8 pb-16">
+    <div className="space-y-5 sm:space-y-8 pb-8 sm:pb-16">
       {/* Liquid Glass Buyer Hub Welcome Panorama */}
-      <section className="relative rounded-3xl overflow-hidden shadow-[0_24px_60px_-20px_rgba(6,43,31,0.45)] border border-white/25">
+      <section className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_24px_60px_-20px_rgba(6,43,31,0.45)] border border-white/25">
         <img
           src={heroFarmlandImg}
           alt="Fresh Farm Harvest"
@@ -141,16 +141,16 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
         />
         <div className="absolute inset-0 bg-linear-to-r from-[#062B1F]/92 via-[#0B3D2B]/80 to-[#062B1F]/55" />
 
-        <div className="relative z-10 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-white">
-          <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#A8E635] text-xs font-bold backdrop-blur-md">
+        <div className="relative z-10 p-4 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 text-white">
+          <div className="space-y-1.5 sm:space-y-2 max-w-xl">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/15 border border-white/25 text-[#A8E635] text-[11px] sm:text-xs font-bold backdrop-blur-md">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Buyer Hub</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight">
               Welcome back, <span className="text-[#A8E635]">{user?.name}!</span>
             </h1>
-            <p className="text-[#DFF4E4]/90 text-xs sm:text-sm">
+            <p className="text-[#DFF4E4]/90 text-xs sm:text-sm leading-relaxed">
               Track your orders in real time, review payment confirmations, post sourcing requests,
               and message local growers directly.
             </p>
@@ -258,7 +258,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
             </p>
           </LiquidGlassCard>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             {displayedOrders.map((order) => {
               const statusMeta = getOrderStatusMeta(order.status, order.deliveryMethod);
               const stages = getOrderStages(order.deliveryMethod);
@@ -266,7 +266,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
               const payMeta = getPaymentStatusMeta(order.paymentStatus, order.paymentMethod);
 
               return (
-                <LiquidGlassCard key={order.id} variant="light" interactive className="p-5 space-y-4">
+                <LiquidGlassCard key={order.id} variant="light" interactive className="p-3.5 sm:p-5 space-y-3 sm:space-y-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
@@ -472,7 +472,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-6">
             {favoriteProducts.slice(0, 4).map((product) => (
               <ProductCard
                 key={product.id}
@@ -485,9 +485,9 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
       )}
 
       {/* Recommendations */}
-      <div className="space-y-4">
+      <div className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-extrabold text-[#062B1F]">Recommended Farm Harvests</h2>
+          <h2 className="text-base sm:text-lg font-extrabold text-[#062B1F]">Recommended Farm Harvests</h2>
           <button
             type="button"
             onClick={() => onNavigate('marketplace')}
@@ -498,7 +498,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-6">
           {recommended.map((product) => (
             <ProductCard
               key={product.id}
@@ -518,7 +518,7 @@ export const BuyerDashboard: React.FC<BuyerDashboardProps> = ({
         maxWidthClass="max-w-lg"
       >
         {viewingPopOrder && (
-          <div className="p-6">
+          <div className="p-4 sm:p-6">
             <div className="max-h-96 overflow-auto rounded-2xl border border-[#0B3D2B]/15 bg-[#062B1F] flex items-center justify-center p-2">
               {viewingPopOrder.proofOfPaymentUrl?.startsWith('data:application/pdf') ? (
                 <iframe

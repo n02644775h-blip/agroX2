@@ -12,6 +12,8 @@ import { api } from '../services/api';
 import { saveFirebaseOrder } from '../services/firebaseOrders';
 import { createFirebaseNotification } from '../services/firebaseNotifications';
 import { pushNotificationService } from '../services/pushNotificationService';
+import { useAuth } from './AuthContext';
+import { demoStore } from '../demo/demoStore';
 import confetti from 'canvas-confetti';
 
 export const DELIVERY_FLAT_FEE = 3.0;
@@ -77,31 +79,61 @@ interface CartContextType {
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    const saved = localStorage.getItem('agriconnect_cart');
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved);
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
+const readStoredCart = (demoActive: boolean): CartItem[] => {
+  try {
+    const raw = demoActive
+      ? sessionStorage.getItem(demoStore.getCartStorageKey())
+      : localStorage.getItem('agriconnect_cart');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
     }
-    return [];
-  });
+  } catch {
+    // ignore storage errors
+  }
+  return [];
+};
+
+export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { isDemoMode } = useAuth();
+  const [cart, setCart] = useState<CartItem[]>(() => readStoredCart(demoStore.isActive()));
   const [isOpen, setIsOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [pendingFarmSwitch, setPendingFarmSwitch] = useState<PendingFarmSwitch | null>(null);
   const checkoutLockRef = useRef(false);
 
+  // Switch between isolated sessionStorage demo cart and production localStorage cart seamlessly
+  useEffect(() => {
+    setCart(readStoredCart(isDemoMode || demoStore.isActive()));
+    setPendingFarmSwitch(null);
+  }, [isDemoMode]);
+
+  // Listen for demo resets clearing sessionStorage cart
+  useEffect(() => {
+    if (!isDemoMode) return;
+    return demoStore.subscribe(() => {
+      try {
+        const raw = sessionStorage.getItem(demoStore.getCartStorageKey());
+        if (!raw) {
+          setCart(prev => (prev.length > 0 ? [] : prev));
+        }
+      } catch {
+        // ignore
+      }
+    });
+  }, [isDemoMode]);
+
   useEffect(() => {
     try {
-      localStorage.setItem('agriconnect_cart', JSON.stringify(cart));
+      if (isDemoMode || demoStore.isActive()) {
+        sessionStorage.setItem(demoStore.getCartStorageKey(), JSON.stringify(cart));
+      } else {
+        localStorage.setItem('agriconnect_cart', JSON.stringify(cart));
+      }
     } catch {
       // ignore storage quota errors
     }
-  }, [cart]);
+  }, [cart, isDemoMode]);
 
   const openCart = () => setIsOpen(true);
   const closeCart = () => setIsOpen(false);
@@ -307,46 +339,48 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           };
         }
 
-        // Persist in Firestore so buyer & farmer stay synchronized in real time across devices & reloads
-        await saveFirebaseOrder(createdOrder);
+        if (!isDemoMode && !demoStore.isActive()) {
+          // Persist in Firestore so buyer & farmer stay synchronized in real time across devices & reloads
+          await saveFirebaseOrder(createdOrder);
 
-        const farmerOrderTitle = `New Order Received (${createdOrder.orderNumber})`;
-        const farmerOrderMsg = `${createdOrder.buyerName} placed a ${createdOrder.deliveryMethod === 'pickup' ? 'Farm Pickup' : 'Delivery'} order for $${createdOrder.totalAmount.toFixed(2)}.`;
+          const farmerOrderTitle = `New Order Received (${createdOrder.orderNumber})`;
+          const farmerOrderMsg = `${createdOrder.buyerName} placed a ${createdOrder.deliveryMethod === 'pickup' ? 'Farm Pickup' : 'Delivery'} order for $${createdOrder.totalAmount.toFixed(2)}.`;
 
-        await Promise.all([
-          createFirebaseNotification({
-            userId: createdOrder.farmerId,
-            title: farmerOrderTitle,
-            message: farmerOrderMsg,
-            type: 'order',
-            link: `/orders/${createdOrder.id}`,
-            metadata: { orderId: createdOrder.id }
-          }),
-          createFirebaseNotification({
-            userId: createdOrder.buyerId,
-            title: `Order Received (${createdOrder.orderNumber})`,
-            message: `Your order with ${createdOrder.farmName} has been received.`,
-            type: 'order',
-            link: `/orders/${createdOrder.id}`,
-            metadata: { orderId: createdOrder.id }
-          })
-        ]);
+          await Promise.all([
+            createFirebaseNotification({
+              userId: createdOrder.farmerId,
+              title: farmerOrderTitle,
+              message: farmerOrderMsg,
+              type: 'order',
+              link: `/orders/${createdOrder.id}`,
+              metadata: { orderId: createdOrder.id }
+            }),
+            createFirebaseNotification({
+              userId: createdOrder.buyerId,
+              title: `Order Received (${createdOrder.orderNumber})`,
+              message: `Your order with ${createdOrder.farmName} has been received.`,
+              type: 'order',
+              link: `/orders/${createdOrder.id}`,
+              metadata: { orderId: createdOrder.id }
+            })
+          ]);
 
-        // Ensure remote FCM dispatch fires even if server API order creation used fallback
-        pushNotificationService
-          .triggerRemotePushDispatch({
-            userId: createdOrder.farmerId,
-            title: farmerOrderTitle,
-            body: farmerOrderMsg,
-            type: 'order',
-            link: '/#orders',
-            data: {
-              orderId: createdOrder.id,
-              orderNumber: createdOrder.orderNumber,
-              status: createdOrder.status
-            }
-          })
-          .catch(() => {});
+          // Ensure remote FCM dispatch fires even if server API order creation used fallback
+          pushNotificationService
+            .triggerRemotePushDispatch({
+              userId: createdOrder.farmerId,
+              title: farmerOrderTitle,
+              body: farmerOrderMsg,
+              type: 'order',
+              link: '/#orders',
+              data: {
+                orderId: createdOrder.id,
+                orderNumber: createdOrder.orderNumber,
+                status: createdOrder.status
+              }
+            })
+            .catch(() => {});
+        }
 
         createdOrders.push(createdOrder);
       }

@@ -3,6 +3,16 @@ import { getMessaging, getToken, onMessage, isSupported } from 'firebase/messagi
 import app, { db } from '../firebase/config';
 import type { AppNotification } from '../types';
 import { mobileService } from './mobileService';
+import { DEMO_SESSION_ACTIVE_KEY, isDemoUserId } from '../demo/demoConfig';
+
+const isDemoSession = (userId?: string): boolean => {
+  if (isDemoUserId(userId)) return true;
+  try {
+    return typeof sessionStorage !== 'undefined' && sessionStorage.getItem(DEMO_SESSION_ACTIVE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+};
 
 const SEEN_STORAGE_KEY = 'farmbridge_seen_push_ids';
 const PUSH_PREF_KEY = 'farmbridge_push_enabled';
@@ -106,6 +116,16 @@ class ClientPushNotificationService {
       };
     }
 
+    if (isDemoSession(userId)) {
+      return {
+        supported: true,
+        permission: this.getPermissionStatus(),
+        enabled: true,
+        provider: 'web_notification',
+        token: `demo-local-${userId}`
+      };
+    }
+
     const platform = mobileService.isNative() ? 'android' : 'web';
     const browserSupported = typeof window !== 'undefined' && 'Notification' in window;
     let permission: NotificationPermission | 'unsupported' = this.getPermissionStatus();
@@ -202,6 +222,7 @@ class ClientPushNotificationService {
 
   public async disableForUser(userId: string): Promise<void> {
     this.setUserPushEnabled(false);
+    if (isDemoSession(userId)) return;
     try {
       await fetch('/api/push/unregister', {
         method: 'POST',
@@ -227,6 +248,7 @@ class ClientPushNotificationService {
     data?: Record<string, string>;
   }): Promise<void> {
     if (!params.userId || !params.title || !params.body) return;
+    if (isDemoSession(params.userId)) return;
     try {
       await fetch('/api/push/dispatch', {
         method: 'POST',

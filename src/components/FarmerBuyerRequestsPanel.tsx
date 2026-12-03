@@ -188,7 +188,7 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
         key={req.id}
         variant={isClosed ? 'light' : 'mint'}
         interactive={!isClosed}
-        className={`p-5 flex flex-col justify-between space-y-4 ${isClosed ? 'opacity-80' : ''}`}
+        className={`p-3.5 sm:p-5 flex flex-col justify-between space-y-3 sm:space-y-4 ${isClosed ? 'opacity-80' : ''}`}
       >
         <div className="space-y-3">
           <div className="flex items-start justify-between gap-2">
@@ -296,8 +296,8 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
   };
 
   return (
-    <div className="space-y-6">
-      <LiquidGlassCard variant="light" className="p-5 sm:p-6 space-y-4">
+    <div className="space-y-4 sm:space-y-6">
+      <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 space-y-3.5 sm:space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#145A38] bg-[#DFF4E4] border border-[#145A38]/20 px-2.5 py-0.5 rounded-full mb-1.5">
@@ -312,14 +312,14 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
               quantities, and delivery.
             </p>
           </div>
-          <div className="px-3.5 py-2 rounded-2xl bg-[#062B1F] text-[#A8E635] text-xs font-extrabold shrink-0 tabular-nums">
+          <div className="px-3.5 py-2 rounded-2xl bg-[#062B1F] text-[#A8E635] text-xs font-extrabold shrink-0 tabular-nums self-start sm:self-auto">
             {requests.filter((r) => r.status === 'open' || r.status === 'in_discussion').length}{' '}
             Active Requests
           </div>
         </div>
 
         {/* Filter Bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs pt-3 border-t border-[#0B3D2B]/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 text-xs pt-3 border-t border-[#0B3D2B]/10">
           <div className="relative">
             <Search className="w-4 h-4 text-[#145A38]/60 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -327,14 +327,14 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
               value={locationFilter}
               onChange={(e) => setLocationFilter(e.target.value)}
               placeholder="Filter by location or produce..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
             />
           </div>
 
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-[#062B1F]"
+            className="px-3 py-2 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-base sm:text-xs text-[#062B1F]"
           >
             <option value="all">All Categories</option>
             {categories.map((c) => (
@@ -347,7 +347,7 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value as any)}
-            className="px-3 py-2 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-[#062B1F]"
+            className="px-3 py-2 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-base sm:text-xs text-[#062B1F]"
           >
             <option value="all">Any Date Posted</option>
             <option value="today">Last 24 Hours</option>
@@ -358,7 +358,7 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="px-3 py-2 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-[#062B1F] font-semibold"
+            className="px-3 py-2 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-base sm:text-xs text-[#062B1F] font-semibold"
           >
             <option value="active">Open &amp; In Discussion (Default)</option>
             <option value="open">Open Only</option>
@@ -372,13 +372,13 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
       {loading ? (
         <LiquidGlassCard
           variant="light"
-          className="p-12 text-center text-[#0B3D2B]/70 text-xs flex flex-col items-center gap-2"
+          className="p-10 text-center text-[#0B3D2B]/70 text-xs flex flex-col items-center gap-2"
         >
           <Loader2 className="w-6 h-6 animate-spin text-[#145A38]" />
           <span>Loading buyer requests...</span>
         </LiquidGlassCard>
       ) : activeRequests.length === 0 && archivedRequests.length === 0 ? (
-        <LiquidGlassCard variant="light" className="p-10 text-center space-y-2">
+        <LiquidGlassCard variant="light" className="p-8 text-center space-y-2">
           <Megaphone className="w-10 h-10 text-[#145A38]/40 mx-auto" />
           <h3 className="font-bold text-[#062B1F] text-sm">No Matching Buyer Requests</h3>
           <p className="text-xs text-[#0B3D2B]/70">
@@ -386,9 +386,9 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
           </p>
         </LiquidGlassCard>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {activeRequests.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
               {activeRequests.map(renderCard)}
             </div>
           )}
@@ -399,7 +399,7 @@ export const FarmerBuyerRequestsPanel: React.FC<FarmerBuyerRequestsPanelProps> =
                 <Archive className="w-4 h-4" />
                 <span>Handled &amp; Closed Requests ({archivedRequests.length})</span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-5">
                 {archivedRequests.map(renderCard)}
               </div>
             </div>

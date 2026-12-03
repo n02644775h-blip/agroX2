@@ -21,6 +21,7 @@ import { normalizeOrderStatus } from '../utils/orderUtils';
 import { createFirebaseAdminAuditLog } from './firebaseSupportRequests';
 import { createFirebaseNotification } from './firebaseNotifications';
 import { AdminAuditLog, User, UserRole } from '../types';
+import { demoStore } from '../demo/demoStore';
 
 export interface FirebaseSignupStats {
   totalSignups: number;
@@ -178,6 +179,15 @@ export function subscribeToFirebaseUsers(
   onUpdate: (users: User[], stats: FirebaseSignupStats) => void,
   onError?: (err: any) => void
 ): () => void {
+  if (demoStore.isActive()) {
+    const emit = () => {
+      if (!demoStore.isActive()) return;
+      const list = demoStore.getUsers();
+      onUpdate(list, calculateSignupStats(list, true));
+    };
+    emit();
+    return demoStore.subscribe(emit);
+  }
   const usersCollectionRef = collection(db, 'users');
 
   try {
@@ -219,6 +229,9 @@ export function subscribeToFirebaseUsers(
  * Direct fetch of all users from Firestore
  */
 export async function fetchAllFirebaseUsers(): Promise<User[]> {
+  if (demoStore.isActive()) {
+    return demoStore.getUsers();
+  }
   try {
     const usersCollectionRef = collection(db, 'users');
     const snapshot = await getDocs(usersCollectionRef);

@@ -3,6 +3,7 @@ import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { demoStore } from '../demo/demoStore';
 import {
   subscribeToFirebaseReviews,
   calculateFarmerRatingStats,
@@ -52,7 +53,7 @@ export const FarmProfileView: React.FC<FarmProfileViewProps> = ({
   onContactFarmer,
   onRequestQuote
 }) => {
-  const { user } = useAuth();
+  const { user, isDemoMode } = useAuth();
   const [farmer, setFarmer] = useState<User | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -109,7 +110,7 @@ export const FarmProfileView: React.FC<FarmProfileViewProps> = ({
       let resolvedUser: User | null =
         userResult.status === 'fulfilled' && userResult.value ? userResult.value : null;
 
-      if (!resolvedUser) {
+      if (!resolvedUser && !isDemoMode && !demoStore.isActive()) {
         try {
           const snap = await getDoc(doc(db, 'users', farmerId));
           if (snap.exists()) {
@@ -273,7 +274,7 @@ export const FarmProfileView: React.FC<FarmProfileViewProps> = ({
   );
 
   return (
-    <div className="space-y-6 sm:space-y-8 pb-16">
+    <div className="space-y-4 sm:space-y-8 pb-8 sm:pb-16">
       <LiquidGlassButton variant="light" size="xs" onClick={onBack}>
         <ArrowLeft className="w-4 h-4" />
         Back to Marketplace
@@ -281,7 +282,7 @@ export const FarmProfileView: React.FC<FarmProfileViewProps> = ({
 
       {/* Hero Farm Header Liquid Glass Card */}
       <LiquidGlassCard variant="light" className="overflow-hidden">
-        <div className="h-36 sm:h-64 w-full bg-[#062B1F] relative">
+        <div className="h-28 sm:h-64 w-full bg-[#062B1F] relative">
           <img
             src={profile?.bannerImage || heroPanoramaImg}
             alt=""
@@ -290,17 +291,17 @@ export const FarmProfileView: React.FC<FarmProfileViewProps> = ({
           <div className="absolute inset-0 bg-linear-to-t from-[#062B1F]/80 via-transparent to-[#062B1F]/25" />
         </div>
 
-        <div className="p-4 sm:p-8 -mt-12 sm:-mt-16 relative z-10 space-y-5 sm:space-y-6">
-          <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 sm:gap-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-end gap-3.5 sm:gap-5 min-w-0">
+        <div className="p-3.5 sm:p-8 -mt-10 sm:-mt-16 relative z-10 space-y-4 sm:space-y-6">
+          <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-3.5 sm:gap-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-end gap-3 sm:gap-5 min-w-0">
               <img
                 src={farmer.avatar}
                 alt={farmer.name}
-                className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl sm:rounded-3xl object-cover border-4 border-white shadow-xl bg-white shrink-0"
+                className="w-16 h-16 sm:w-28 sm:h-28 rounded-2xl sm:rounded-3xl object-cover border-3 sm:border-4 border-white shadow-xl bg-white shrink-0"
               />
               <div className="space-y-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="text-xl sm:text-3xl font-extrabold text-[#062B1F] tracking-tight break-words">
+                  <h1 className="text-lg sm:text-3xl font-extrabold text-[#062B1F] tracking-tight break-words">
                     {profile?.farmName || (farmer.role === 'fodder_supplier' ? `${farmer.name}'s Fodder Supply` : `${farmer.name}'s Farm`)}
                   </h1>
                   <span
@@ -555,7 +556,7 @@ export const FarmProfileView: React.FC<FarmProfileViewProps> = ({
             This farm currently has no active listings.
           </LiquidGlassCard>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-6">
             {products.map(product => (
               <ProductCard
                 key={product.id}
@@ -569,7 +570,7 @@ export const FarmProfileView: React.FC<FarmProfileViewProps> = ({
       </div>
 
       {/* Farm Customer Reviews & Rating Distribution */}
-      <LiquidGlassCard variant="light" className="p-4 sm:p-8 space-y-5">
+      <LiquidGlassCard variant="light" className="p-3.5 sm:p-8 space-y-4 sm:space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#145A38]/12 pb-4">
           <div>
             <h3 className="font-extrabold text-[#062B1F] text-base sm:text-lg">Customer Testimonials &amp; Ratings</h3>

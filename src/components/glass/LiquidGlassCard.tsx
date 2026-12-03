@@ -68,7 +68,7 @@ export const LiquidGlassCard: React.FC<LiquidGlassCardProps> = ({
           ? { y: -3, transition: { type: 'spring', stiffness: 360, damping: 28 } }
           : undefined
       }
-      className={`relative rounded-3xl ${VARIANT_CLASS[variant]} ${
+      className={`relative rounded-2xl sm:rounded-3xl ${VARIANT_CLASS[variant]} ${
         shimmer && !prefersReducedMotion ? 'lg-shimmer-beam' : ''
       } ${className}`}
       {...rest}

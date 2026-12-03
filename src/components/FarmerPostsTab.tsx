@@ -639,8 +639,8 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
 
       {/* Create / Edit Post Drawer */}
       {isFormOpen && (
-        <LiquidGlassCard variant="light" className="p-5 sm:p-6 border-2 border-[#145A38]/30">
-          <form onSubmit={handleSubmit} className="space-y-5">
+        <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 border-2 border-[#145A38]/30">
+          <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
             <div className="flex items-center justify-between border-b border-[#0B3D2B]/10 pb-3">
               <h3 className="font-extrabold text-[#062B1F] text-base">
                 {editingPost ? 'Edit Showcase Post' : 'New Farm Showcase Post'}
@@ -864,7 +864,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
             </div>
 
             {/* Post Details */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs">
               <div className="sm:col-span-2">
                 <label className="font-bold text-[#062B1F] block mb-1">Update Headline / Caption *</label>
                 <input
@@ -872,7 +872,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                   value={caption}
                   onChange={(e) => setCaption(e.target.value)}
                   placeholder="Share a farm update, new harvest alert, stock arrival, or seasonal note..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
                   required
                 />
               </div>
@@ -886,7 +886,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Share quality notes, pack sizes, harvest practices, or bulk delivery terms..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
                 />
               </div>
 
@@ -897,7 +897,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                 <select
                   value={taggedProductId}
                   onChange={(e) => handleTaggedProductChange(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
                 >
                   <option value="">-- No linked product --</option>
                   {products.map((p) => (
@@ -917,7 +917,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                   value={productName}
                   onChange={(e) => setProductName(e.target.value)}
                   placeholder="e.g. Organic Roma Tomatoes"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
                 />
               </div>
 
@@ -933,12 +933,12 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
                     placeholder="e.g. 12.00"
-                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                    className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
                   />
                   <select
                     value={unit}
                     onChange={(e) => setUnit(e.target.value)}
-                    className="w-28 px-2.5 py-2.5 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-[#062B1F]"
+                    className="w-24 sm:w-28 px-2.5 py-2.5 rounded-xl border border-[#0B3D2B]/20 bg-white/85 text-base sm:text-xs text-[#062B1F]"
                   >
                     {UNITS.map((u) => (
                       <option key={u} value={u}>
@@ -959,11 +959,11 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                   value={hashtagsInput}
                   onChange={(e) => setHashtagsInput(e.target.value)}
                   placeholder="#FreshHarvest #HarareFarms #Organic"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#0B3D2B]/20 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
                 />
               </div>
 
-              <div className="sm:col-span-2 p-3.5 rounded-2xl bg-[#DFF4E4]/50 border border-[#145A38]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="sm:col-span-2 p-3 sm:p-3.5 rounded-2xl bg-[#DFF4E4]/50 border border-[#145A38]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <label className="flex items-center gap-2 font-semibold text-[#062B1F] cursor-pointer">
                   <input
                     type="checkbox"
@@ -980,7 +980,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
                     value={customLocation}
                     onChange={(e) => setCustomLocation(e.target.value)}
                     placeholder="City, Province"
-                    className="sm:w-64 px-3 py-1.5 rounded-xl border border-[#0B3D2B]/20 bg-white text-[#062B1F]"
+                    className="sm:w-64 px-3 py-1.5 rounded-xl border border-[#0B3D2B]/20 bg-white text-base sm:text-xs text-[#062B1F]"
                   />
                 )}
               </div>
@@ -1034,7 +1034,7 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
           </LiquidGlassButton>
         </LiquidGlassCard>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
           {posts.map((post) => {
             const leadMedia = post.media?.[0];
             return (

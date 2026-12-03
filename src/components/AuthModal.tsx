@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
+import { DEMO_PASSWORD, DEMO_USERNAME, isDemoCredentials } from '../demo/demoConfig';
 import { UserRole, isSellerRole } from '../types';
 import meadowBackdropImg from '../assets/images/meadow_hills_backdrop_1794742070903.jpg';
 import basketProduceImg from '../assets/images/signup_vegetable_basket_1794742072176.jpg';
@@ -20,7 +21,8 @@ import {
   EyeOff,
   Wheat,
   Loader2,
-  Check
+  Check,
+  Sparkles
 } from 'lucide-react';
 
 export type AuthModalMode = 'login' | 'register' | 'forgot_password';
@@ -34,6 +36,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
   const prefersReducedMotion = useReducedMotion();
   const {
     login,
+    loginDemo,
+    loginDemoOneClick,
     signup,
     resetPassword,
     loginAdmin
@@ -85,8 +89,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
         setErrorMsg('Please enter your email or username.');
         return false;
       }
-      const isUllyAdmin = email.trim().toUpperCase() === 'ULLY';
-      if (!isUllyAdmin && !/\S+@\S+\.\S+/.test(email.trim())) {
+      const upperUser = email.trim().toUpperCase();
+      const isSpecialUsername = upperUser === 'ULLY' || upperUser === DEMO_USERNAME;
+      if (!isSpecialUsername && !/\S+@\S+\.\S+/.test(email.trim())) {
         setErrorMsg('Please enter a valid email address.');
         return false;
       }
@@ -149,11 +154,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
         await resetPassword(email.trim());
         setSuccessMsg('Password reset email sent. Please check your inbox.');
       } else if (mode === 'login') {
-        if (email.trim().toUpperCase() === 'ULLY') {
-          await loginAdmin(email.trim(), password);
+        const cleanIdentifier = email.trim();
+        if (cleanIdentifier.toUpperCase() === 'ULLY') {
+          await loginAdmin(cleanIdentifier, password);
+          onClose();
+        } else if (cleanIdentifier.toUpperCase() === DEMO_USERNAME || isDemoCredentials(cleanIdentifier, password)) {
+          await loginDemo(cleanIdentifier, password);
           onClose();
         } else {
-          await login(email.trim(), password);
+          await login(cleanIdentifier, password);
           onClose();
         }
       } else if (mode === 'register') {
@@ -196,11 +205,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
   };
 
   const frostedInputClass =
-    'w-full pl-10 pr-10 py-3 rounded-2xl bg-white/14 border border-white/40 text-white placeholder:text-white/70 text-xs sm:text-sm backdrop-blur-md focus:outline-none focus:bg-white/22 focus:border-[#A8E635] focus:ring-2 focus:ring-[#A8E635]/35 transition-all';
+    'w-full pl-10 pr-10 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-white/14 border border-white/40 text-white placeholder:text-white/70 text-base sm:text-sm backdrop-blur-md focus:outline-none focus:bg-white/22 focus:border-[#A8E635] focus:ring-2 focus:ring-[#A8E635]/35 transition-all';
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-[#062B1F]/80 backdrop-blur-lg flex items-center justify-center p-3 sm:p-6"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#062B1F]/80 backdrop-blur-lg flex items-end sm:items-center justify-center p-0 sm:p-6"
       onClick={onClose}
     >
       {mode === 'register' ? (
@@ -211,7 +220,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
           transition={{ type: 'spring', stiffness: 360, damping: 28 }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-4xl rounded-2xl sm:rounded-[32px] overflow-y-auto md:overflow-hidden shadow-[0_32px_90px_-16px_rgba(3,20,14,0.85)] border border-white/35 bg-[#062B1F] flex flex-col md:grid md:grid-cols-12 max-h-[92dvh]"
+          className="relative w-full max-w-4xl rounded-t-3xl sm:rounded-[32px] overflow-y-auto md:overflow-hidden shadow-[0_32px_90px_-16px_rgba(3,20,14,0.85)] border border-white/35 bg-[#062B1F] flex flex-col md:grid md:grid-cols-12 max-h-[94dvh]"
         >
           {/* Close Button */}
           <button
@@ -224,7 +233,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
           </button>
 
           {/* Left Visual Basket Showcase Pane */}
-          <div className="md:col-span-5 relative min-h-[140px] md:min-h-full overflow-hidden flex flex-col justify-between p-4 sm:p-8 text-white shrink-0">
+          <div className="md:col-span-5 relative min-h-0 md:min-h-full overflow-hidden flex flex-col justify-between p-4 sm:p-8 text-white shrink-0">
             <img
               src={basketProduceImg}
               alt="Fresh harvest produce basket"
@@ -256,11 +265,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
                 </span>
               </div>
 
-              <div className="space-y-1.5 sm:space-y-2.5 pt-1 md:pt-4">
-                <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold leading-[1.08] tracking-tight text-balance">
+              <div className="space-y-1 sm:space-y-2.5 pt-0.5 md:pt-4">
+                <h2 className="text-lg sm:text-3xl lg:text-4xl font-extrabold leading-[1.08] tracking-tight text-balance">
                   From the Farm to <span className="text-[#A8E635]">Your Table.</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#DFF4E4]/90 leading-relaxed max-w-xs">
+                <p className="hidden sm:block text-xs sm:text-sm text-[#DFF4E4]/90 leading-relaxed max-w-xs">
                   Join FarmBridge and trade directly with verified farmers, buyers, and regional fodder suppliers.
                 </p>
               </div>
@@ -268,8 +277,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
           </div>
 
           {/* Right Frosted Glass Signup Form Pane */}
-          <div className="md:col-span-7 relative p-4 sm:p-7 overflow-y-visible md:overflow-y-auto md:max-h-[94dvh] bg-linear-to-br from-[#0E3F2C]/92 via-[#082E20]/96 to-[#062B1F] text-white">
-            <div className="max-w-md mx-auto space-y-4">
+          <div className="md:col-span-7 relative p-3.5 sm:p-7 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-7 overflow-y-visible md:overflow-y-auto md:max-h-[94dvh] bg-linear-to-br from-[#0E3F2C]/92 via-[#082E20]/96 to-[#062B1F] text-white">
+            <div className="max-w-md mx-auto space-y-3.5 sm:space-y-4">
               <div className="text-center md:text-left pr-6">
                 <h3 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
                   Create Your Account
@@ -509,7 +518,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
           transition={{ type: 'spring', stiffness: 360, damping: 28 }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-md rounded-2xl sm:rounded-[34px] overflow-hidden shadow-[0_36px_96px_-18px_rgba(3,20,14,0.85)] border border-white/35 min-h-0 sm:min-h-[540px] flex items-center justify-center p-3 sm:p-7"
+          className="relative w-full max-w-md rounded-t-3xl sm:rounded-[34px] overflow-hidden shadow-[0_36px_96px_-18px_rgba(3,20,14,0.85)] border border-white/35 min-h-0 sm:min-h-[540px] flex items-center justify-center p-3 sm:p-7 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-7"
         >
           {/* Full Meadow Landscape Backdrop inside Auth Stage */}
           <img
@@ -529,7 +538,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
           </button>
 
           {/* Centered Frosted Liquid Glass Login Card */}
-          <div className="relative z-10 w-full rounded-2xl sm:rounded-[28px] lg-glass-frosted p-4 sm:p-7 text-white space-y-4 sm:space-y-5">
+          <div className="relative z-10 w-full rounded-2xl sm:rounded-[28px] lg-glass-frosted p-4 sm:p-7 text-white space-y-3.5 sm:space-y-5">
             <div className="space-y-1">
               {mode === 'forgot_password' && (
                 <button
@@ -547,7 +556,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
               )}
 
               <div className="inline-flex items-center gap-2 pb-1">
-                <div className="w-8 h-8 flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center shrink-0">
                   <img
                     src="/assets/farmbridge-logo-white.png"
                     alt="FarmBridge logo"
@@ -559,7 +568,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
                 </span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              <h2 className="text-xl sm:text-3xl font-extrabold tracking-tight text-white">
                 {mode === 'forgot_password' ? 'Reset Password' : 'Login'}
               </h2>
               <p className="text-xs text-white/85">
@@ -583,7 +592,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
+            <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-3.5 text-xs">
               <div className="relative">
                 <User className="w-4 h-4 text-white/85 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
@@ -591,7 +600,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={mode === 'login' ? 'User Email or ID' : 'Email Address'}
-                  className="w-full pl-4 pr-11 py-3 rounded-2xl bg-white/14 border border-white/45 text-white placeholder:text-white/75 text-xs sm:text-sm backdrop-blur-md focus:outline-none focus:bg-white/22 focus:border-[#A8E635] transition-all"
+                  className="w-full pl-4 pr-11 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-white/14 border border-white/45 text-white placeholder:text-white/75 text-base sm:text-sm backdrop-blur-md focus:outline-none focus:bg-white/22 focus:border-[#A8E635] transition-all"
                   required
                 />
               </div>
@@ -604,7 +613,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Password"
-                      className="w-full pl-4 pr-11 py-3 rounded-2xl bg-white/14 border border-white/45 text-white placeholder:text-white/75 text-xs sm:text-sm backdrop-blur-md focus:outline-none focus:bg-white/22 focus:border-[#A8E635] transition-all"
+                      className="w-full pl-4 pr-11 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-white/14 border border-white/45 text-white placeholder:text-white/75 text-base sm:text-sm backdrop-blur-md focus:outline-none focus:bg-white/22 focus:border-[#A8E635] transition-all"
                       required
                     />
                     <button
@@ -670,20 +679,49 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
             </form>
 
             {mode === 'login' && (
-              <p className="text-center text-xs text-white/90 pt-1">
-                Don’t have an account?{' '}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode('register');
-                    setErrorMsg('');
-                    setSuccessMsg('');
-                  }}
-                  className="font-extrabold text-[#A8E635] hover:underline cursor-pointer"
-                >
-                  Signup
-                </button>
-              </p>
+              <div className="space-y-3 pt-1">
+                <div className="rounded-2xl bg-white/12 border border-white/25 p-3 space-y-2">
+                  <button
+                    type="button"
+                    id="auth-demo-login-btn"
+                    disabled={isSubmitting}
+                    onClick={async () => {
+                      setIsSubmitting(true);
+                      setErrorMsg('');
+                      try {
+                        await loginDemoOneClick();
+                        onClose();
+                      } catch (err: any) {
+                        setErrorMsg(err?.message || 'Unable to launch demo environment.');
+                      } finally {
+                        setIsSubmitting(false);
+                      }
+                    }}
+                    className="w-full py-2.5 px-3 rounded-xl bg-white/18 hover:bg-white/28 border border-[#A8E635]/55 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-[#A8E635] shrink-0" />
+                    <span>Try Interactive Buyer Demo (Alson · Bulawayo)</span>
+                  </button>
+                  <p className="text-[11px] text-center text-[#DFF4E4]/85">
+                    Demo login: Username <span className="font-extrabold text-[#A8E635]">{DEMO_USERNAME}</span> · Password <span className="font-extrabold text-[#A8E635]">{DEMO_PASSWORD}</span>
+                  </p>
+                </div>
+
+                <p className="text-center text-xs text-white/90">
+                  Don’t have an account?{' '}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMode('register');
+                      setErrorMsg('');
+                      setSuccessMsg('');
+                    }}
+                    className="font-extrabold text-[#A8E635] hover:underline cursor-pointer"
+                  >
+                    Signup
+                  </button>
+                </p>
+              </div>
             )}
           </div>
         </motion.div>

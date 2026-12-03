@@ -223,7 +223,7 @@ export const LiquidGlassSidebar: React.FC<LiquidGlassSidebarProps> = ({
             exit={{ x: -280 }}
             transition={{ type: 'spring', stiffness: 380, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-72 max-w-[85vw] h-full bg-[#062B1F]/95 backdrop-blur-2xl border-r border-white/20 overflow-y-auto shadow-2xl"
+            className="w-[min(82vw,288px)] h-full bg-[#062B1F]/95 backdrop-blur-2xl border-r border-white/20 overflow-y-auto shadow-2xl"
           >
             {renderSidebarBody(true)}
           </motion.div>

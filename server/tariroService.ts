@@ -1158,6 +1158,8 @@ class TariroService {
     language?: TariroLanguage;
     userId?: string;
     userRole?: string;
+    skipAnalytics?: boolean;
+    skipLiveMarketplace?: boolean;
   }): Promise<TariroChatResponse> {
     const cleanMessage = (params.message || '').trim();
     if (!cleanMessage) {
@@ -1228,12 +1230,14 @@ class TariroService {
 
     const kbSearch = this.retrieveKnowledgeMatches(effectiveQuery, lang, topicGuess.topic, 4);
 
-    // 3. Live Marketplace Query (Express store + Firestore)
-    const snapshot = await this.getLiveMarketplaceSnapshot();
+    // 3. Live Marketplace Query (Express store + Firestore) - skipped for isolated demo sandbox
+    const snapshot = params.skipLiveMarketplace
+      ? { products: [], sellers: [] }
+      : await this.getLiveMarketplaceSnapshot();
     const mpResult = this.matchMarketplaceProducts(effectiveQuery, snapshot.products, slots);
-    const matchedProducts: MatchedMarketplaceProduct[] = mpResult.matched.map(p =>
-      this.mapPublicProduct(p)
-    );
+    const matchedProducts: MatchedMarketplaceProduct[] = params.skipLiveMarketplace
+      ? []
+      : mpResult.matched.map(p => this.mapPublicProduct(p));
 
     const clarifyingQuestions = detectClarifyingQuestions(cleanMessage, slots, lang);
 
@@ -1375,34 +1379,36 @@ class TariroService {
 
     const reply = replyParts.join('\n\n').replace(/\n{3,}/g, '\n\n').trim();
 
-    // Record analytics & unanswered question queue
-    this.analytics.totalQueries += 1;
-    this.analytics.languageBreakdown[lang] = (this.analytics.languageBreakdown[lang] || 0) + 1;
-    this.analytics.topicCounts[topic] = (this.analytics.topicCounts[topic] || 0) + 1;
+    if (!params.skipAnalytics) {
+      // Record analytics & unanswered question queue
+      this.analytics.totalQueries += 1;
+      this.analytics.languageBreakdown[lang] = (this.analytics.languageBreakdown[lang] || 0) + 1;
+      this.analytics.topicCounts[topic] = (this.analytics.topicCounts[topic] || 0) + 1;
 
-    if (lowConfidence) {
-      const alreadyOpen = this.analytics.unansweredQuestions.some(
-        u => u.question.toLowerCase() === cleanMessage.toLowerCase() && u.status === 'open'
-      );
-      if (!alreadyOpen) {
-        unansweredLogged = true;
-        this.analytics.unansweredQuestions.unshift({
-          id: `unans-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
-          question: cleanMessage,
-          language: lang,
-          userId: params.userId,
-          userRole: params.userRole,
-          reason: 'No matching verified entry found in Knowledge Base or live Marketplace',
-          botReplySnippet: reply.slice(0, 220),
-          status: 'open',
-          createdAt: new Date().toISOString()
-        });
-        if (this.analytics.unansweredQuestions.length > 250) {
-          this.analytics.unansweredQuestions.length = 250;
+      if (lowConfidence) {
+        const alreadyOpen = this.analytics.unansweredQuestions.some(
+          u => u.question.toLowerCase() === cleanMessage.toLowerCase() && u.status === 'open'
+        );
+        if (!alreadyOpen) {
+          unansweredLogged = true;
+          this.analytics.unansweredQuestions.unshift({
+            id: `unans-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+            question: cleanMessage,
+            language: lang,
+            userId: params.userId,
+            userRole: params.userRole,
+            reason: 'No matching verified entry found in Knowledge Base or live Marketplace',
+            botReplySnippet: reply.slice(0, 220),
+            status: 'open',
+            createdAt: new Date().toISOString()
+          });
+          if (this.analytics.unansweredQuestions.length > 250) {
+            this.analytics.unansweredQuestions.length = 250;
+          }
         }
       }
+      this.saveAnalytics();
     }
-    this.saveAnalytics();
 
     const followUpQuestions = Array.from(followUpSet)
       .filter(q => q.toLowerCase() !== cleanMessage.toLowerCase())

@@ -1,4 +1,10 @@
 import { User } from '../types';
+import {
+  DEMO_SESSION_ACTIVE_KEY,
+  DEMO_SESSION_USER_KEY,
+  isDemoToken,
+  isDemoUserId
+} from '../demo/demoConfig';
 
 /**
  * Cookie and Storage Access Service
@@ -129,6 +135,18 @@ export async function requestStorageAccessPermission(): Promise<boolean> {
 // Multi-layer session persistence
 export function persistUserSession(user: User, token?: string): void {
   if (!user || !user.id) return;
+
+  // Strictly isolate demo buyer sessions inside tab-scoped sessionStorage only
+  if (isDemoUserId(user.id) || isDemoToken(token)) {
+    try {
+      sessionStorage.setItem(DEMO_SESSION_ACTIVE_KEY, 'true');
+      sessionStorage.setItem(DEMO_SESSION_USER_KEY, JSON.stringify(user));
+    } catch {
+      // ignore
+    }
+    return;
+  }
+
   if (user.status === 'suspended') {
     clearUserSession(user.id);
     return;
@@ -175,6 +193,17 @@ export function persistUserSession(user: User, token?: string): void {
 }
 
 export function getPersistedUserSession(): User | null {
+  // Check isolated tab-scoped Demo Session first
+  try {
+    if (sessionStorage.getItem(DEMO_SESSION_ACTIVE_KEY) === 'true') {
+      const rawDemo = sessionStorage.getItem(DEMO_SESSION_USER_KEY);
+      if (rawDemo) {
+        const parsed = JSON.parse(rawDemo);
+        if (parsed && isDemoUserId(parsed.id)) return parsed;
+      }
+    }
+  } catch {}
+
   // Layer 1: LocalStorage current user
   try {
     const rawLocal = localStorage.getItem('agrox_current_user');
@@ -218,6 +247,14 @@ export function getPersistedUserSession(): User | null {
 }
 
 export function clearUserSession(uid?: string): void {
+  if (isDemoUserId(uid)) {
+    try {
+      sessionStorage.removeItem(DEMO_SESSION_ACTIVE_KEY);
+      sessionStorage.removeItem(DEMO_SESSION_USER_KEY);
+    } catch {}
+    return;
+  }
+
   try {
     const activeUid = uid || localStorage.getItem('agrox_active_uid') || getCookie('agrox_uid');
     if (activeUid) {

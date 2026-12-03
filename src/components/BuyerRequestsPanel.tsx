@@ -7,6 +7,7 @@ import {
   deleteFirebaseBuyerRequest
 } from '../services/firebaseRequests';
 import { createFirebaseNotification } from '../services/firebaseNotifications';
+import { demoStore } from '../demo/demoStore';
 import { BuyerRequest, BuyerRequestStatus, ProductCategory, User } from '../types';
 import { LiquidGlassCard, LiquidGlassButton, LiquidGlassModal } from './glass';
 import {
@@ -268,31 +269,33 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
         }
         await saveFirebaseBuyerRequest(savedReq);
 
-        // Notify active farmers in Firestore (best effort)
-        api
-          .getUsers()
-          .then(allUsers => {
-            const sellers = allUsers
-              .filter(
-                u =>
-                  (u.role === 'farmer' || u.role === 'fodder_supplier') &&
-                  u.status === 'active'
-              )
-              .slice(0, 20);
-            return Promise.all(
-              sellers.map(s =>
-                createFirebaseNotification({
-                  userId: s.id,
-                  title: `New Buyer Request: ${savedReq.productName}`,
-                  message: `${user.name} needs ${savedReq.quantityRequired} in ${savedReq.location}.`,
-                  type: 'request',
-                  link: `/farmer-dashboard?tab=requests&requestId=${savedReq.id}`,
-                  metadata: { requestId: savedReq.id }
-                })
-              )
-            );
-          })
-          .catch(() => {});
+        if (!demoStore.isActive()) {
+          // Notify active farmers in Firestore (best effort)
+          api
+            .getUsers()
+            .then(allUsers => {
+              const sellers = allUsers
+                .filter(
+                  u =>
+                    (u.role === 'farmer' || u.role === 'fodder_supplier') &&
+                    u.status === 'active'
+                )
+                .slice(0, 20);
+              return Promise.all(
+                sellers.map(s =>
+                  createFirebaseNotification({
+                    userId: s.id,
+                    title: `New Buyer Request: ${savedReq.productName}`,
+                    message: `${user.name} needs ${savedReq.quantityRequired} in ${savedReq.location}.`,
+                    type: 'request',
+                    link: `/farmer-dashboard?tab=requests&requestId=${savedReq.id}`,
+                    metadata: { requestId: savedReq.id }
+                  })
+                )
+              );
+            })
+            .catch(() => {});
+        }
 
         setStatusNotice('Your request has been posted! Farmers can now review and respond.');
       }
@@ -322,7 +325,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
       }
       await updateFirebaseBuyerRequestStatus(req.id, nextStatus, req);
 
-      if (nextStatus === 'handled' && Array.isArray(req.respondedFarmerIds)) {
+      if (!demoStore.isActive() && nextStatus === 'handled' && Array.isArray(req.respondedFarmerIds)) {
         await Promise.all(
           req.respondedFarmerIds.map(fId =>
             createFirebaseNotification({
@@ -367,10 +370,10 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
   );
 
   return (
-    <LiquidGlassCard id="buyer-my-requests-section" variant="light" className="p-5 sm:p-7">
-      <div className="space-y-5">
+    <LiquidGlassCard id="buyer-my-requests-section" variant="light" className="p-3.5 sm:p-7">
+      <div className="space-y-4 sm:space-y-5">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#062B1F]/10 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-[#062B1F]/10 pb-3.5 sm:pb-4">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#145A38] flex items-center gap-1.5 mb-1">
               <Megaphone className="w-3.5 h-3.5" />
@@ -397,7 +400,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
         </div>
 
         {statusNotice && (
-          <div className="p-3.5 rounded-2xl bg-[#DFF4E4]/80 border border-[#145A38]/20 text-[#062B1F] text-xs font-semibold flex items-center justify-between gap-2">
+          <div className="p-3 rounded-2xl bg-[#DFF4E4]/80 border border-[#145A38]/20 text-[#062B1F] text-xs font-semibold flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#145A38] shrink-0" />
               <span>{statusNotice}</span>
@@ -414,7 +417,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
         )}
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
           {(
             [
               { id: 'all', label: `All (${requests.length})` },
@@ -433,7 +436,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
               key={tab.id}
               type="button"
               onClick={() => setFilterStatus(tab.id)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
                 filterStatus === tab.id
                   ? 'bg-[#062B1F] text-[#A8E635] border-[#062B1F] shadow-sm'
                   : 'bg-white/70 text-[#0B3D2B]/75 border-[#062B1F]/12 hover:bg-white'
@@ -446,12 +449,12 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
 
         {/* Request Cards */}
         {loading ? (
-          <div className="py-12 text-center text-[#0B3D2B]/65 text-xs flex flex-col items-center gap-2">
+          <div className="py-10 text-center text-[#0B3D2B]/65 text-xs flex flex-col items-center gap-2">
             <Loader2 className="w-6 h-6 animate-spin text-[#145A38]" />
             <span>Loading your product requests...</span>
           </div>
         ) : filtered.length === 0 ? (
-          <div className="py-12 text-center bg-white/50 rounded-2xl border border-dashed border-[#062B1F]/15 space-y-3 px-4">
+          <div className="py-10 text-center bg-white/50 rounded-2xl border border-dashed border-[#062B1F]/15 space-y-3 px-4">
             <Megaphone className="w-9 h-9 text-[#145A38]/40 mx-auto" />
             <h3 className="font-bold text-[#062B1F] text-sm">No Product Requests Found</h3>
             <p className="text-xs text-[#0B3D2B]/70 max-w-md mx-auto">
@@ -465,7 +468,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
             {filtered.map(req => {
               const badge = STATUS_BADGE[req.status] || STATUS_BADGE.open;
               const isClosed = req.status === 'handled' || req.status === 'cancelled';
@@ -473,7 +476,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
               return (
                 <div
                   key={req.id}
-                  className="p-4 sm:p-5 rounded-2xl border border-white/75 bg-white/65 backdrop-blur-md flex flex-col justify-between space-y-3.5 shadow-xs hover:bg-white/80 transition-colors"
+                  className="p-3.5 sm:p-5 rounded-2xl border border-white/75 bg-white/65 backdrop-blur-md flex flex-col justify-between space-y-3 shadow-xs hover:bg-white/80 transition-colors"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
@@ -659,7 +662,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
         icon={<Megaphone className="w-5 h-5 text-[#A8E635]" />}
         maxWidthClass="max-w-2xl"
       >
-        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-3.5 sm:space-y-4 text-xs">
           {errorMsg && (
             <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-800 font-semibold flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
@@ -667,7 +670,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div>
               <label className="font-bold text-[#062B1F] block mb-1">
                 Product or Service Name *
@@ -677,7 +680,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                 value={productName}
                 onChange={e => setProductName(e.target.value)}
                 placeholder="e.g. Fresh Roma Tomatoes"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
                 required
               />
             </div>
@@ -687,7 +690,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
               <select
                 value={category}
                 onChange={e => setCategory(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
                 required
               >
                 {categories.length === 0 ? (
@@ -711,7 +714,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                 value={quantityRequired}
                 onChange={e => setQuantityRequired(e.target.value)}
                 placeholder="e.g. 500 kg / 40 crates"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
                 required
               />
             </div>
@@ -727,7 +730,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                 value={preferredPrice}
                 onChange={e => setPreferredPrice(e.target.value)}
                 placeholder="e.g. 420.00"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25 tabular-nums"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25 tabular-nums"
               />
             </div>
 
@@ -738,7 +741,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                 value={location}
                 onChange={e => setLocation(e.target.value)}
                 placeholder="e.g. Bulawayo CBD"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
                 required
               />
             </div>
@@ -751,7 +754,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
                 type="date"
                 value={requiredDate}
                 onChange={e => setRequiredDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
               />
             </div>
           </div>
@@ -765,7 +768,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
               value={description}
               onChange={e => setDescription(e.target.value)}
               placeholder="Describe quality specs, packaging preferences, delivery vs pickup options..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
               required
             />
           </div>
@@ -779,7 +782,7 @@ export const BuyerRequestsPanel: React.FC<BuyerRequestsPanelProps> = ({
               value={notes}
               onChange={e => setNotes(e.target.value)}
               placeholder="e.g. Ongoing weekly supply contract possible"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/85 border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] focus:outline-none focus:ring-2 focus:ring-[#145A38]/25"
             />
           </div>
 

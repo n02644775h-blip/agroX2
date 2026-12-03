@@ -22,7 +22,8 @@ import {
   Settings,
   Search,
   Users,
-  ClipboardList
+  ClipboardList,
+  RotateCcw
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -53,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onScrollToSection
 }) => {
   const prefersReducedMotion = useReducedMotion();
-  const { user, logout, unreadNotifsCount, unreadMessagesCount } = useAuth();
+  const { user, isDemoMode, resetDemoData, logout, unreadNotifsCount, unreadMessagesCount } = useAuth();
   const { totalItems, openCart } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
@@ -117,6 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const getRoleLabel = () => {
     if (!user) return '';
+    if (isDemoMode) return 'Demo Account';
     if (user.role === 'fodder_supplier') return 'Fodder Supplier';
     if (user.role === 'farmer') return 'Farmer';
     if (user.role === 'admin') return 'Administrator';
@@ -133,9 +135,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     ) : null;
 
   return (
-    <header className="sticky top-0 z-40 bg-[#062B1F]/86 backdrop-blur-2xl border-b border-white/15 shadow-[0_12px_32px_-14px_rgba(6,43,31,0.65)] text-white">
+    <header className="sticky top-0 z-40 bg-[#062B1F]/90 backdrop-blur-xl border-b border-white/15 shadow-[0_12px_32px_-14px_rgba(6,43,31,0.65)] text-white">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14 sm:h-16 gap-1.5 sm:gap-2 lg:gap-5">
+        <div className="flex items-center justify-between h-13 sm:h-16 gap-1.5 sm:gap-2 lg:gap-5">
           {/* Left: FarmBridge Brand Mark */}
           <div className="flex items-center gap-3 sm:gap-4 lg:gap-6 shrink-0 min-w-0">
             <button
@@ -321,6 +323,24 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Search className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
+
+            {isDemoMode && (
+              <div className="flex items-center gap-1.5 mr-0.5">
+                <span className="px-2 py-0.5 rounded-full bg-[#A8E635]/20 border border-[#A8E635]/55 text-[#A8E635] text-[10px] font-extrabold tracking-wide uppercase whitespace-nowrap">
+                  Demo Mode
+                </span>
+                <button
+                  type="button"
+                  id="navbar-reset-demo-btn"
+                  onClick={() => resetDemoData()}
+                  title="Reset interactive demo sandbox"
+                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[#DFF4E4] text-[11px] font-bold transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3 text-[#A8E635]" />
+                  <span>Reset Demo</span>
+                </button>
+              </div>
+            )}
 
             {isSellerRole(user?.role) && onOpenAddProduct && (
               <button
@@ -542,6 +562,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                         </button>
                       )}
 
+                      {isDemoMode && (
+                        <button
+                          type="button"
+                          id="dropdown-reset-demo-btn"
+                          onClick={() => {
+                            resetDemoData();
+                            setUserDropdownOpen(false);
+                          }}
+                          className="w-full text-left px-4 py-2 text-xs text-[#A8E635] hover:bg-white/10 flex items-center gap-2.5 font-bold cursor-pointer"
+                        >
+                          <RotateCcw className="w-4 h-4 text-[#A8E635]" />
+                          Reset Demo Data
+                        </button>
+                      )}
+
                     </div>
 
                     <div className="border-t border-white/12 mt-1 pt-1">
@@ -555,7 +590,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         className="w-full text-left px-4 py-2 text-xs text-rose-300 hover:bg-rose-500/20 flex items-center gap-2.5 font-bold cursor-pointer"
                       >
                         <LogOut className="w-4 h-4" />
-                        Sign Out
+                        {isDemoMode ? 'Exit Demo Mode' : 'Sign Out'}
                       </button>
                     </div>
                   </div>
@@ -598,7 +633,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {mobileSearchOpen && (
           <form
             onSubmit={handleSearchFormSubmit}
-            className="xl:hidden pb-3 pt-2 border-t border-white/12 flex items-center gap-2"
+            className="xl:hidden pb-2.5 pt-1.5 border-t border-white/12 flex items-center gap-2"
           >
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-[#DFF4E4]/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -610,12 +645,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                   if (onSearchChange) onSearchChange(e.target.value);
                 }}
                 placeholder="Search fresh produce, fodder, or farms..."
-                className="w-full pl-9 pr-3 py-2 text-xs bg-white/12 border border-white/20 rounded-full text-white placeholder:text-[#DFF4E4]/55 focus:outline-none focus:border-[#A8E635]"
+                className="w-full pl-9 pr-3 py-2 text-base sm:text-xs bg-white/12 border border-white/20 rounded-full text-white placeholder:text-[#DFF4E4]/55 focus:outline-none focus:border-[#A8E635]"
               />
             </div>
             <button
               type="submit"
-              className="px-4 py-2 lg-cta-lime text-[#062B1F] text-xs font-bold rounded-full shrink-0 cursor-pointer"
+              className="px-4 py-2 min-h-[40px] lg-cta-lime text-[#062B1F] text-xs font-bold rounded-full shrink-0 cursor-pointer"
             >
               Search
             </button>
@@ -627,9 +662,9 @@ export const Navbar: React.FC<NavbarProps> = ({
       {mobileMenuOpen && (
         <div
           id="mobile-menu-drawer"
-          className="md:hidden border-t border-white/15 bg-[#062B1F]/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-3"
+          className="md:hidden border-t border-white/15 bg-[#062B1F]/96 backdrop-blur-xl px-3 pt-2.5 pb-5 space-y-2.5 max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
         >
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
               onClick={() => handleNav('marketplace')}
@@ -744,6 +779,20 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Settings className="w-4 h-4 text-[#A8E635]" />
               <span>User Settings</span>
+            </button>
+          )}
+
+          {isDemoMode && (
+            <button
+              type="button"
+              onClick={() => {
+                resetDemoData();
+                setMobileMenuOpen(false);
+              }}
+              className="w-full flex items-center justify-center gap-2 p-2.5 min-h-[44px] rounded-2xl text-xs text-[#A8E635] bg-[#A8E635]/15 border border-[#A8E635]/35 font-bold cursor-pointer"
+            >
+              <RotateCcw className="w-4 h-4 text-[#A8E635]" />
+              <span>Reset Demo Data</span>
             </button>
           )}
         </div>

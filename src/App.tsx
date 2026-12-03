@@ -35,6 +35,8 @@ import { api } from './services/api';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from './firebase/config';
 import { parseFirestoreProduct } from './services/firebaseProducts';
+import { DEMO_VIEW_STORAGE_KEY, isDemoUserId } from './demo/demoConfig';
+import { demoStore } from './demo/demoStore';
 import { Product, Order, User, AppNotification, MediaPost, BuyerRequest, isSellerRole } from './types';
 import {
   Phone,
@@ -60,6 +62,7 @@ export function App() {
   const {
     user,
     loading: authLoading,
+    isDemoMode,
     logout,
     suspensionNotice,
     clearSuspensionNotice,
@@ -68,14 +71,22 @@ export function App() {
   } = useAuth();
   const { openCart, isCheckoutOpen, closeCheckout } = useCart();
 
-  // Navigation State with persistence across refreshes
+  // Navigation State with persistence across refreshes (demo isolated to sessionStorage)
   const [currentView, setCurrentView] = useState<string>(() => {
     try {
+      if (demoStore.isActive()) {
+        const savedDemo = sessionStorage.getItem(DEMO_VIEW_STORAGE_KEY) || 'marketplace';
+        if (savedDemo === 'admin' || savedDemo === 'farmer_dashboard') {
+          return 'marketplace';
+        }
+        return savedDemo;
+      }
       const saved = localStorage.getItem('agrox_current_view') || 'marketplace';
       if (PROTECTED_VIEWS.has(saved)) {
         const hasSession =
           Boolean(localStorage.getItem('agrox_user')) ||
-          Boolean(localStorage.getItem('fb_active_user'));
+          Boolean(localStorage.getItem('fb_active_user')) ||
+          Boolean(localStorage.getItem('agrox_current_user'));
         return hasSession ? saved : 'marketplace';
       }
       return saved;
@@ -143,17 +154,27 @@ export function App() {
     setPendingChatUser(null);
     setCurrentView('marketplace');
     try {
-      localStorage.removeItem('agrox_current_view');
-      sessionStorage.removeItem('agrox_current_view');
+      if (demoStore.isActive()) {
+        sessionStorage.removeItem(DEMO_VIEW_STORAGE_KEY);
+      } else {
+        localStorage.removeItem('agrox_current_view');
+        sessionStorage.removeItem('agrox_current_view');
+      }
     } catch {}
   };
 
-  // Enforce Sign-Out -> Login redirect + block protected views when unauthenticated
+  // Enforce Sign-Out -> Login redirect + block protected views when unauthenticated + enforce demo buyer boundaries
   useEffect(() => {
     if (authLoading) return;
 
     if (user) {
       wasSignedInRef.current = true;
+      if (isDemoUserId(user.id) && (currentView === 'admin' || currentView === 'farmer_dashboard')) {
+        setCurrentView('buyer_dashboard');
+        try {
+          sessionStorage.setItem(DEMO_VIEW_STORAGE_KEY, 'buyer_dashboard');
+        } catch {}
+      }
       if (window.location.hash === '#login' || window.location.hash === '#verified') {
         try {
           window.history.replaceState({ view: currentView }, '', `#${currentView}`);
@@ -434,7 +455,11 @@ export function App() {
       setPendingScrollSection(sectionId);
       setCurrentView('marketplace');
       try {
-        localStorage.setItem('agrox_current_view', 'marketplace');
+        if (isDemoMode || demoStore.isActive()) {
+          sessionStorage.setItem(DEMO_VIEW_STORAGE_KEY, 'marketplace');
+        } else {
+          localStorage.setItem('agrox_current_view', 'marketplace');
+        }
       } catch {}
     } else {
       const el = document.getElementById(sectionId);
@@ -451,18 +476,26 @@ export function App() {
       setIsAuthOpen(true);
       return;
     }
-    if (view === 'messages' && data?.channel) {
+    const resolvedView =
+      (isDemoMode || demoStore.isActive()) && (view === 'farmer_dashboard' || view === 'admin')
+        ? 'buyer_dashboard'
+        : view;
+    if (resolvedView === 'messages' && data?.channel) {
       setMessagesChannel(data.channel);
     }
     if (data?.scrollTo) {
       setPendingScrollSection(data.scrollTo);
     }
-    const isViewChanging = view !== currentView;
-    setCurrentView(view);
+    const isViewChanging = resolvedView !== currentView;
+    setCurrentView(resolvedView);
     try {
-      localStorage.setItem('agrox_current_view', view);
+      if (isDemoMode || demoStore.isActive()) {
+        sessionStorage.setItem(DEMO_VIEW_STORAGE_KEY, resolvedView);
+      } else {
+        localStorage.setItem('agrox_current_view', resolvedView);
+      }
       if (isViewChanging) {
-        window.history.pushState({ view }, '', `#${view}`);
+        window.history.pushState({ view: resolvedView }, '', `#${resolvedView}`);
       }
     } catch (e) {
       console.warn('Could not save current view:', e);
@@ -471,10 +504,10 @@ export function App() {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
-    if (view === 'farm_profile' && data?.farmerId) {
+    if (resolvedView === 'farm_profile' && data?.farmerId) {
       setSelectedFarmerId(data.farmerId);
     }
-    if (view === 'orders' && data?.selectedOrder) {
+    if (resolvedView === 'orders' && data?.selectedOrder) {
       setSelectedOrderForTracking(data.selectedOrder);
     }
   };
@@ -570,7 +603,7 @@ export function App() {
       isAndroidView={isAndroidView}
       setIsAndroidView={setIsAndroidView}
     >
-      <div className="min-h-screen bg-[#F8FAF7] text-[#0B261C] flex flex-col selection:bg-[#A8E635] selection:text-[#062B1F] pb-20 md:pb-0 relative overflow-x-clip">
+      <div className="min-h-screen bg-[#F8FAF7] text-[#0B261C] flex flex-col selection:bg-[#A8E635] selection:text-[#062B1F] pb-[calc(4.25rem+env(safe-area-inset-bottom,0px))] md:pb-0 relative overflow-x-clip">
         <LiquidGlassDefs />
 
         {/* Browser Cookie & Storage Access Authorization Banner */}
@@ -608,7 +641,7 @@ export function App() {
         />
 
         {/* Main Application Canvas */}
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-14">
+        <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-7 pb-8 sm:pb-14">
           {accountDeletionNotice && (
             <div
               role="status"
@@ -666,7 +699,7 @@ export function App() {
             />
           )}
 
-          {currentView === 'farmer_dashboard' && (
+          {currentView === 'farmer_dashboard' && !isDemoMode && (
             <FarmerDashboard
               initialTab={farmerInitialTab}
               onOpenAddProduct={() => {
@@ -704,7 +737,7 @@ export function App() {
             />
           )}
 
-          {currentView === 'admin' && <AdminDashboard />}
+          {currentView === 'admin' && !isDemoMode && <AdminDashboard />}
 
           {currentView === 'orders' && (
             <OrderManagement
@@ -749,15 +782,15 @@ export function App() {
         </main>
 
         {/* Liquid Glass Deep Forest Global Footer */}
-        <footer className="relative bg-linear-to-b from-[#0B3D2B] to-[#062B1F] border-t border-white/15 text-[#DFF4E4]/75 text-xs py-12 mt-auto overflow-hidden">
+        <footer className="relative bg-linear-to-b from-[#0B3D2B] to-[#062B1F] border-t border-white/15 text-[#DFF4E4]/75 text-xs py-7 sm:py-12 mt-auto overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 right-10 w-80 h-80 rounded-full bg-[#A8E635]/10 blur-3xl"
           />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 relative z-10">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 space-y-6 sm:space-y-10 relative z-10">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
               {/* Brand & Description */}
-              <div className="space-y-3 sm:col-span-2 lg:col-span-1">
+              <div className="space-y-2.5 sm:space-y-3 col-span-2 lg:col-span-1">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 flex items-center justify-center shrink-0">
                     <img
@@ -871,7 +904,7 @@ export function App() {
               </div>
 
               {/* Contact & Legal */}
-              <div className="space-y-3">
+              <div className="space-y-2.5 sm:space-y-3 col-span-2 sm:col-span-1">
                 <h5 className="font-bold text-white text-xs uppercase tracking-wider">
                   Contact & Legal
                 </h5>
@@ -922,17 +955,21 @@ export function App() {
             <div className="border-t border-white/12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[#DFF4E4]/60 text-[11px]">
               <div>© {new Date().getFullYear()} FarmBridge Agricultural Marketplace. All rights reserved.</div>
               <div className="flex items-center gap-4">
-                <span>Direct Farm Trade</span>
-                <span>·</span>
-                <button
-                  id="footer-bottom-admin-access-link"
-                  type="button"
-                  onClick={() => setIsAdminAccessOpen(true)}
-                  className="text-[#DFF4E4]/80 hover:text-[#A8E635] transition-colors inline-flex items-center gap-1.5 font-semibold cursor-pointer"
-                >
-                  <Lock className="w-3 h-3" />
-                  <span>Admin Access</span>
-                </button>
+                <span>{isDemoMode ? 'Interactive Demo Sandbox' : 'Direct Farm Trade'}</span>
+                {!isDemoMode && (
+                  <>
+                    <span>·</span>
+                    <button
+                      id="footer-bottom-admin-access-link"
+                      type="button"
+                      onClick={() => setIsAdminAccessOpen(true)}
+                      className="text-[#DFF4E4]/80 hover:text-[#A8E635] transition-colors inline-flex items-center gap-1.5 font-semibold cursor-pointer"
+                    >
+                      <Lock className="w-3 h-3" />
+                      <span>Admin Access</span>
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -953,7 +990,7 @@ export function App() {
           />
         )}
 
-        {isAdminAccessOpen && (
+        {isAdminAccessOpen && !isDemoMode && (
           <AdminAccessModal
             isOpen={isAdminAccessOpen}
             onClose={() => setIsAdminAccessOpen(false)}
@@ -1169,7 +1206,7 @@ export function App() {
         {livePushToast && (
           <div
             role="status"
-            className="fixed top-20 right-4 left-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 lg-glass-dark text-white rounded-2xl p-3.5 shadow-2xl border border-[#A8E635]/45 flex items-start gap-3 animate-in fade-in slide-in-from-top-3 duration-200"
+            className="fixed top-15 sm:top-20 right-3 left-3 sm:left-auto sm:right-6 sm:max-w-sm z-50 lg-glass-dark text-white rounded-2xl p-3 sm:p-3.5 shadow-2xl border border-[#A8E635]/45 flex items-start gap-2.5 sm:gap-3 animate-in fade-in slide-in-from-top-3 duration-200"
           >
             <div className="w-9 h-9 rounded-xl bg-[#A8E635]/20 border border-[#A8E635]/40 flex items-center justify-center shrink-0">
               <BellRing className="w-4 h-4 text-[#A8E635]" />
@@ -1201,6 +1238,11 @@ export function App() {
         {/* TARIRO AI Agricultural Assistant Floating Launcher & Chat Popup */}
         <TariroChatbot
           onSelectProductById={async (prodId) => {
+            if (isDemoMode || demoStore.isActive()) {
+              const demoProd = demoStore.getProductById(prodId);
+              if (demoProd) setSelectedProduct(demoProd);
+              return;
+            }
             try {
               const prod = await api.getProductById(prodId);
               if (prod) {

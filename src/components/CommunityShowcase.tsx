@@ -199,18 +199,18 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
   return (
     <section
       id="farmbridge-community-section"
-      className="space-y-6 pt-2 scroll-mt-20"
+      className="space-y-4 sm:space-y-6 pt-1 sm:pt-2 scroll-mt-20"
     >
       {/* Section Header & Carousel Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-1">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-[#145A38]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
+        <div className="space-y-0.5 sm:space-y-1">
+          <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#145A38]">
             Community Stories
           </p>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#062B1F] tracking-tight">
+          <h2 className="text-lg sm:text-3xl font-extrabold text-[#062B1F] tracking-tight">
             FarmBridge Community
           </h2>
-          <p className="text-sm text-[#0B261C]/65">
+          <p className="text-xs sm:text-sm text-[#0B261C]/65">
             Discover what farmers are growing, producing, and sharing across the network.
           </p>
         </div>
@@ -248,7 +248,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
       ) : (
         <div
           ref={carouselRef}
-          className="flex gap-5 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth no-scrollbar"
+          className="flex gap-3 sm:gap-5 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth no-scrollbar"
         >
           {visiblePosts.map(post => {
             const lead = post.media?.[0];
@@ -264,14 +264,14 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                 key={post.id}
                 variant="light"
                 interactive
-                className="snap-start shrink-0 w-[85vw] sm:w-[320px] md:w-[336px] overflow-hidden flex flex-col"
+                className="snap-start shrink-0 w-[78vw] max-w-[300px] sm:w-[320px] md:w-[336px] overflow-hidden flex flex-col"
               >
                 {/* Card Header */}
-                <div className="p-4 flex items-center justify-between gap-2 border-b border-[#145A38]/10">
+                <div className="p-3 sm:p-4 flex items-center justify-between gap-2 border-b border-[#145A38]/10">
                   <button
                     type="button"
                     onClick={() => onSelectFarmer(post.farmerId)}
-                    className="flex items-center gap-2.5 min-w-0 text-left group cursor-pointer"
+                    className="flex items-center gap-2 sm:gap-2.5 min-w-0 text-left group cursor-pointer"
                   >
                     {post.farmerAvatar && !avatarFailed ? (
                       <img
@@ -282,10 +282,10 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                         onError={() =>
                           setFailedImages(prev => ({ ...prev, [`avatar-${post.id}`]: true }))
                         }
-                        className="w-9 h-9 rounded-full object-cover border border-[#145A38]/20 shrink-0"
+                        className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-[#145A38]/20 shrink-0"
                       />
                     ) : (
-                      <div className="w-9 h-9 rounded-full bg-[#DFF4E4] border border-[#145A38]/20 flex items-center justify-center text-xs font-bold text-[#145A38] shrink-0">
+                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#DFF4E4] border border-[#145A38]/20 flex items-center justify-center text-xs font-bold text-[#145A38] shrink-0">
                         {(post.farmName || post.farmerName).slice(0, 2).toUpperCase()}
                       </div>
                     )}
@@ -293,7 +293,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                       <div className="font-bold text-xs text-[#062B1F] group-hover:text-[#145A38] truncate">
                         {post.farmName || post.farmerName}
                       </div>
-                      <div className="text-[11px] text-[#0B261C]/55 flex items-center gap-1 truncate">
+                      <div className="text-[10px] sm:text-[11px] text-[#0B261C]/55 flex items-center gap-1 truncate">
                         <span>{new Date(post.createdAt).toLocaleDateString()}</span>
                         {post.location && (
                           <>
@@ -307,7 +307,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                   </button>
 
                   {post.price !== undefined && (
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#DFF4E4] text-xs font-extrabold text-[#062B1F] shrink-0 tabular-nums">
+                    <span className="px-2 py-0.5 rounded-full bg-[#DFF4E4] text-[11px] sm:text-xs font-extrabold text-[#062B1F] shrink-0 tabular-nums">
                       ${post.price.toFixed(2)}
                       {post.unit ? `/${post.unit}` : ''}
                     </span>
@@ -316,7 +316,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
 
                 {/* Media Viewport (or Typographic Liquid Glass Update Strip if text-only) */}
                 {(lead || post.media.length > 0) ? (
-                  <div className="relative aspect-[4/3] bg-[#DFF4E4]/40 overflow-hidden group">
+                  <div className="relative aspect-[16/10] sm:aspect-[4/3] bg-[#DFF4E4]/40 overflow-hidden group">
                     {lead?.type === 'video' ? (
                       <>
                         <video
@@ -418,7 +418,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
                 )}
 
                 {/* Caption & Interactions */}
-                <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
+                <div className="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5 sm:space-y-3">
                   <div className="space-y-1.5">
                     <button
                       type="button"
@@ -519,17 +519,17 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
       {/* Full-View Post Detail Modal */}
       {modalPost && (
         <div
-          className="fixed inset-0 z-50 bg-[#062B1F]/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-50 bg-[#062B1F]/75 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-6"
           onClick={() => setModalPost(null)}
         >
           <div
-            className={`bg-[#F8FAF7]/95 backdrop-blur-2xl rounded-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 max-h-[90dvh] border border-white/80 ${
+            className={`bg-[#F8FAF7]/95 backdrop-blur-2xl rounded-t-3xl sm:rounded-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 max-h-[92dvh] border border-white/80 ${
               modalPost.media.length > 0 ? 'max-w-4xl md:grid-cols-2' : 'max-w-xl'
             }`}
             onClick={e => e.stopPropagation()}
           >
             {modalPost.media.length > 0 && (
-              <div className="relative bg-[#062B1F] flex items-center justify-center min-h-[220px] md:min-h-[420px]">
+              <div className="relative bg-[#062B1F] flex items-center justify-center min-h-[190px] max-h-[38dvh] md:max-h-none md:min-h-[420px]">
                 {(() => {
                   const item = modalPost.media?.[modalMediaIdx] || modalPost.media?.[0];
                   if (!item) return null;
@@ -583,8 +583,8 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
               </div>
             )}
 
-            <div className="p-5 sm:p-6 flex flex-col justify-between overflow-y-auto space-y-4">
-              <div className="space-y-4">
+            <div className="p-4 sm:p-6 flex flex-col justify-between overflow-y-auto space-y-3.5 sm:space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 <div className="flex items-start justify-between gap-3 border-b border-[#145A38]/12 pb-3">
                   <button
                     type="button"

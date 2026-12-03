@@ -55,6 +55,58 @@ function parseCookies(req: Request): Record<string, string> {
   return list;
 }
 
+function isDemoIdentifier(value: unknown): boolean {
+  if (typeof value !== 'string') return false;
+  const trimmed = value.trim();
+  return trimmed === 'demo-buyer-alson' || trimmed.startsWith('demo-');
+}
+
+function extractBearerToken(req: Request): string | null {
+  const authHeader = req.headers.authorization;
+  if (authHeader) {
+    return authHeader.replace(/^Bearer\s+/i, '').trim();
+  }
+  const cookies = parseCookies(req);
+  return cookies.agriconnect_token || null;
+}
+
+function isDemoRequest(req: Request): boolean {
+  const token = extractBearerToken(req);
+  if (token && token.startsWith('token_demo-')) return true;
+
+  const authUserId = extractAuthUserId(req);
+  if (isDemoIdentifier(authUserId)) return true;
+
+  const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+  if (
+    isDemoIdentifier(body.userId) ||
+    isDemoIdentifier(body.buyerId) ||
+    isDemoIdentifier(body.farmerId) ||
+    isDemoIdentifier(body.actingUserId) ||
+    isDemoIdentifier(body.actingAdminId) ||
+    isDemoIdentifier(body.senderId) ||
+    isDemoIdentifier(body.reporterId)
+  ) {
+    return true;
+  }
+
+  const query = req.query as Record<string, unknown>;
+  if (
+    isDemoIdentifier(query.userId) ||
+    isDemoIdentifier(query.buyerId) ||
+    isDemoIdentifier(query.farmerId) ||
+    isDemoIdentifier(query.actingAdminId)
+  ) {
+    return true;
+  }
+
+  if (isDemoIdentifier(req.headers['x-acting-admin-id'])) {
+    return true;
+  }
+
+  return false;
+}
+
 async function startServer() {
   const app = express();
   const PORT = 3000;
@@ -73,6 +125,11 @@ async function startServer() {
       type: () => true
     }),
     async (req: Request, res: Response) => {
+      if (isDemoRequest(req)) {
+        return res.status(403).json({
+          error: 'Interactive demo sandbox accounts cannot upload media files to production storage.'
+        });
+      }
       if (process.env.VERCEL === '1') {
         return res.status(400).json({
           error:
@@ -465,6 +522,41 @@ async function startServer() {
 
   app.use(express.json({ limit: '40mb' }));
   app.use(express.urlencoded({ extended: true, limit: '40mb' }));
+
+  // Isolate interactive demo sandbox traffic from reading private data or mutating server state
+  app.use('/api', (req: Request, res: Response, next: express.NextFunction) => {
+    const reqPath = req.path || '/';
+    const hasDemoPathSegment = reqPath
+      .split('/')
+      .filter(Boolean)
+      .some((seg) => {
+        try {
+          return isDemoIdentifier(decodeURIComponent(seg));
+        } catch {
+          return isDemoIdentifier(seg);
+        }
+      });
+
+    if (!isDemoRequest(req) && !hasDemoPathSegment) {
+      return next();
+    }
+
+    const isSafeDemoReadOnly =
+      (req.method === 'GET' &&
+        (reqPath === '/health' ||
+          reqPath === '/tariro/knowledge' ||
+          reqPath.startsWith('/tariro/knowledge/'))) ||
+      (req.method === 'POST' && (reqPath === '/auth/logout' || reqPath === '/tariro/chat'));
+
+    if (isSafeDemoReadOnly) {
+      (req as any).isDemoSandbox = true;
+      return next();
+    }
+
+    return res.status(403).type('application/json').json({
+      error: 'Interactive demo sandbox accounts cannot read private user data or mutate server state.'
+    });
+  });
 
   // --- API Routes ---
 
@@ -2150,12 +2242,15 @@ async function startServer() {
   app.post('/api/tariro/chat', async (req: Request, res: Response) => {
     try {
       const { message, history, language, userId, userRole } = req.body || {};
+      const isDemoSandbox = Boolean((req as any).isDemoSandbox);
       const result = await tariroService.chat({
         message,
         history,
         language,
-        userId,
-        userRole
+        userId: isDemoSandbox ? undefined : userId,
+        userRole: isDemoSandbox ? 'buyer' : userRole,
+        skipAnalytics: isDemoSandbox,
+        skipLiveMarketplace: isDemoSandbox
       });
       return res.type('application/json').json(result);
     } catch (err: any) {

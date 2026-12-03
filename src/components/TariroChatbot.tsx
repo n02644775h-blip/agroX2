@@ -293,18 +293,18 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Open TARIRO AI Agricultural Assistant"
-          className="fixed bottom-36 right-4 md:bottom-6 md:right-6 z-40 group flex items-center gap-2.5 pl-3 pr-4 py-2.5 rounded-full bg-linear-to-r from-[#062B1F] via-[#0B3D2B] to-[#145A38] text-white shadow-[0_12px_32px_rgba(6,43,31,0.42)] border border-[#A8E635]/45 hover:border-[#A8E635] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          className="fixed bottom-[calc(4.15rem+env(safe-area-inset-bottom,0px))] left-3 md:left-auto md:bottom-6 md:right-6 z-40 group flex items-center gap-2 pl-2 pr-3 py-1.5 sm:pl-3 sm:pr-4 sm:py-2.5 rounded-full bg-linear-to-r from-[#062B1F] via-[#0B3D2B] to-[#145A38] text-white shadow-[0_10px_26px_rgba(6,43,31,0.38)] border border-[#A8E635]/45 hover:border-[#A8E635] hover:scale-105 active:scale-95 transition-all cursor-pointer"
         >
-          <span className="relative flex items-center justify-center w-9 h-9 rounded-full bg-[#145A38] border border-[#A8E635]/60 shadow-inner">
-            <TariroCrestIcon className="w-5 h-5" />
-            <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#A8E635] ring-2 ring-[#062B1F] animate-pulse" />
+          <span className="relative flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[#145A38] border border-[#A8E635]/60 shadow-inner shrink-0">
+            <TariroCrestIcon className="w-4 h-4 sm:w-5 sm:h-5" />
+            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#A8E635] ring-2 ring-[#062B1F] animate-pulse" />
           </span>
           <div className="text-left leading-tight">
             <div className="text-xs font-extrabold tracking-tight text-white flex items-center gap-1">
               <span>TARIRO</span>
               <Sparkles className="w-3 h-3 text-[#A8E635]" />
             </div>
-            <div className="text-[10px] text-[#DFF4E4]/85 font-medium">
+            <div className="hidden sm:block text-[10px] text-[#DFF4E4]/85 font-medium">
               Agri Knowledge &amp; Market Guide
             </div>
           </div>
@@ -317,14 +317,14 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
           id="tariro-chat-popup"
           role="dialog"
           aria-label="TARIRO Agricultural Knowledge Assistant"
-          className="fixed bottom-20 right-3 left-3 sm:left-auto sm:right-6 md:bottom-6 z-50 sm:w-[420px] max-w-[440px] h-[76dvh] sm:h-[610px] max-h-[82vh] flex flex-col rounded-3xl overflow-hidden shadow-[0_24px_60px_rgba(6,43,31,0.48)] border border-white/45 bg-[#F8FAF7]/95 backdrop-blur-2xl"
+          className="fixed inset-x-2.5 bottom-[calc(4rem+env(safe-area-inset-bottom,0px))] sm:inset-x-auto sm:right-6 md:bottom-6 z-50 sm:w-[420px] max-w-[calc(100vw-1.25rem)] sm:max-w-[440px] h-[min(78dvh,560px)] sm:h-[610px] max-h-[calc(100dvh-5.5rem)] sm:max-h-[82dvh] flex flex-col rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_24px_60px_rgba(6,43,31,0.48)] border border-white/45 bg-[#F8FAF7]/96 backdrop-blur-xl"
         >
           {/* Header */}
-          <div className="px-4 py-3.5 bg-linear-to-r from-[#062B1F] via-[#0B3D2B] to-[#145A38] text-white border-b border-white/15 shrink-0 space-y-2.5">
+          <div className="px-3.5 py-2.5 sm:px-4 sm:py-3.5 bg-linear-to-r from-[#062B1F] via-[#0B3D2B] to-[#145A38] text-white border-b border-white/15 shrink-0 space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-10 h-10 rounded-2xl bg-white/12 border border-[#A8E635]/50 flex items-center justify-center shrink-0 shadow-sm">
-                  <TariroCrestIcon className="w-6 h-6" />
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-white/12 border border-[#A8E635]/50 flex items-center justify-center shrink-0 shadow-sm">
+                  <TariroCrestIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
@@ -551,18 +551,18 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
                       </div>
 
                       {commentTargetId === msg.id && (
-                        <div className="flex items-center gap-1.5 w-64">
+                        <div className="flex items-center gap-1.5 w-full max-w-[260px]">
                           <input
                             type="text"
                             value={commentDraft}
                             onChange={e => setCommentDraft(e.target.value)}
                             placeholder="What could TARIRO improve?"
-                            className="flex-1 px-2.5 py-1 rounded-lg bg-white border border-[#062B1F]/15 text-[11px] text-[#062B1F]"
+                            className="flex-1 min-w-0 px-2.5 py-1 rounded-lg bg-white border border-[#062B1F]/15 text-base sm:text-[11px] text-[#062B1F]"
                           />
                           <button
                             type="button"
                             onClick={() => handleFeedback(msg, 'not_helpful', commentDraft)}
-                            className="px-2 py-1 rounded-lg bg-[#062B1F] text-[#A8E635] text-[10px] font-bold cursor-pointer"
+                            className="px-2 py-1 rounded-lg bg-[#062B1F] text-[#A8E635] text-[10px] font-bold cursor-pointer shrink-0"
                           >
                             Send
                           </button>
@@ -620,7 +620,7 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
               e.preventDefault();
               handleSend();
             }}
-            className="p-3 bg-white border-t border-[#062B1F]/10 flex items-center gap-2 shrink-0"
+            className="p-2.5 sm:p-3 bg-white border-t border-[#062B1F]/10 flex items-center gap-2 shrink-0"
           >
             <input
               ref={inputRef}
@@ -636,14 +636,14 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
                     ? 'Buza uTARIRO ngezolimo loba imakethe...'
                     : 'Ask TARIRO in English, Shona, or Ndebele...'
               }
-              className="flex-1 px-3.5 py-2.5 rounded-2xl bg-[#F4F8F5] border border-[#062B1F]/15 text-xs text-[#062B1F] placeholder:text-[#0B3D2B]/45 focus:outline-hidden focus:ring-2 focus:ring-[#145A38]/25 disabled:opacity-60"
+              className="flex-1 min-w-0 px-3.5 py-2 rounded-2xl bg-[#F4F8F5] border border-[#062B1F]/15 text-base sm:text-xs text-[#062B1F] placeholder:text-[#0B3D2B]/45 focus:outline-hidden focus:ring-2 focus:ring-[#145A38]/25 disabled:opacity-60"
             />
             <button
               id="tariro-chat-send-btn"
               type="submit"
               disabled={isLoading || !inputValue.trim()}
               aria-label="Send message to TARIRO"
-              className="p-2.5 rounded-2xl bg-linear-to-br from-[#062B1F] to-[#145A38] text-[#A8E635] shadow-md hover:opacity-95 active:scale-95 transition-all disabled:opacity-45 cursor-pointer shrink-0"
+              className="p-2.5 min-w-[42px] min-h-[42px] flex items-center justify-center rounded-2xl bg-linear-to-br from-[#062B1F] to-[#145A38] text-[#A8E635] shadow-md hover:opacity-95 active:scale-95 transition-all disabled:opacity-45 cursor-pointer shrink-0"
             >
               <Send className="w-4 h-4" />
             </button>

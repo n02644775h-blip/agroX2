@@ -585,7 +585,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
   ].filter(Boolean).length;
 
   return (
-    <div className="space-y-8 sm:space-y-14 pb-8 sm:pb-10">
+    <div className="space-y-6 sm:space-y-12 pb-6 sm:pb-10">
       {/* 1. ATMOSPHERIC PANORAMIC LIQUID GLASS HERO SECTION */}
       <section className="relative rounded-2xl sm:rounded-[32px] overflow-hidden border border-white/25 shadow-[0_28px_72px_-18px_rgba(6,43,31,0.55)] min-h-0 sm:min-h-[480px] flex flex-col justify-between bg-[#062B1F]">
         {!heroImgFailed ? (
@@ -618,34 +618,34 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
         </div>
 
         {/* Hero Copy, CTAs & Inline Glass Search */}
-        <div className="relative z-10 p-4 sm:p-10 lg:p-12 lg:max-w-3xl space-y-4 sm:space-y-6 my-auto">
+        <div className="relative z-10 p-3.5 sm:p-10 lg:p-12 lg:max-w-3xl space-y-3 sm:space-y-6 my-auto">
           <motion.div
             initial={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
             animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="space-y-2.5 sm:space-y-4"
+            className="space-y-2 sm:space-y-4"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full lg-glass-pill text-[10px] sm:text-[11px] font-bold uppercase tracking-wider sm:tracking-widest text-[#A8E635] max-w-full">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-0.5 sm:px-3.5 sm:py-1.5 rounded-full lg-glass-pill text-[10px] sm:text-[11px] font-bold uppercase tracking-wider sm:tracking-widest text-[#A8E635] max-w-full">
               <img
                 src="/assets/farmbridge-logo-white.png"
                 alt="FarmBridge logo"
                 className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain shrink-0"
               />
-              <span>FarmBridge Agricultural Marketplace</span>
+              <span className="truncate">FarmBridge Agricultural Marketplace</span>
             </div>
 
-            <h1 className="text-[clamp(2rem,4.5vw,3.85rem)] font-extrabold tracking-tight text-white leading-[1.08] text-balance">
+            <h1 className="text-[clamp(1.65rem,4.5vw,3.85rem)] font-extrabold tracking-tight text-white leading-[1.08] text-balance">
               Fresh Choices.{' '}
               <span className="text-[#A8E635] block sm:inline">Stronger Connections.</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-[#DFF4E4]/90 leading-relaxed max-w-xl">
+            <p className="text-xs sm:text-base text-[#DFF4E4]/90 leading-relaxed max-w-xl">
               Bridging farmers and markets directly. Discover freshly harvested produce, livestock, and high-protein fodder straight from verified regional farms.
             </p>
           </motion.div>
 
           {/* Hero Primary & Glass Secondary CTAs */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <LiquidGlassButton
               id="hero-explore-marketplace-btn"
               variant="lime"
@@ -696,7 +696,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                   if (onSearchQueryChange) onSearchQueryChange(val);
                 }}
                 placeholder="Search produce, farms, fodder..."
-                className="min-w-0 w-full px-2.5 sm:px-3 py-1.5 sm:py-2 bg-transparent text-white text-sm focus:outline-none placeholder:text-[#DFF4E4]/65"
+                className="min-w-0 w-full px-2 sm:px-3 py-1.5 sm:py-2 bg-transparent text-white text-base sm:text-sm focus:outline-none placeholder:text-[#DFF4E4]/65"
               />
               {filters.searchQuery && (
                 <button
@@ -724,41 +724,41 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
         </div>
 
         {/* Floating Live Marketplace Metrics Glass Strip (Computed strictly from real app state) */}
-        <div className="relative z-10 px-4 sm:px-10 lg:px-12 pb-4 sm:pb-6">
-          <div className="lg:max-w-2xl rounded-2xl lg-glass-frosted p-3 sm:px-5 sm:py-3.5 grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 sm:divide-x divide-white/20 text-white">
-            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div className="relative z-10 px-3.5 sm:px-10 lg:px-12 pb-3.5 sm:pb-6">
+          <div className="lg:max-w-2xl rounded-2xl lg-glass-frosted p-2.5 sm:px-5 sm:py-3.5 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4 sm:divide-x divide-white/20 text-white">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white/12 border border-white/25 flex items-center justify-center shrink-0 text-[#A8E635]">
                 <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
               <div className="min-w-0">
-                <div className="text-base sm:text-xl font-extrabold tabular-nums leading-tight">
+                <div className="text-sm sm:text-xl font-extrabold tabular-nums leading-tight">
                   {farmersLoading ? '—' : farmers.length}
                 </div>
-                <div className="text-[11px] leading-snug text-[#DFF4E4]/85">Active Producers</div>
+                <div className="text-[10px] sm:text-[11px] leading-snug text-[#DFF4E4]/85 truncate">Active Producers</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 sm:gap-3 sm:pl-4 min-w-0">
+            <div className="flex items-center gap-2 sm:gap-3 sm:pl-4 min-w-0">
               <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white/12 border border-white/25 flex items-center justify-center shrink-0 text-[#A8E635]">
                 <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
               <div className="min-w-0">
-                <div className="text-base sm:text-xl font-extrabold tabular-nums leading-tight">
+                <div className="text-sm sm:text-xl font-extrabold tabular-nums leading-tight">
                   {loading ? '—' : products.length}
                 </div>
-                <div className="text-[11px] leading-snug text-[#DFF4E4]/85">Products Listed</div>
+                <div className="text-[10px] sm:text-[11px] leading-snug text-[#DFF4E4]/85 truncate">Products Listed</div>
               </div>
             </div>
 
-            <div className="col-span-2 sm:col-span-1 flex items-center gap-2.5 sm:gap-3 sm:pl-4 pt-2 sm:pt-0 border-t border-white/15 sm:border-t-0 min-w-0">
+            <div className="col-span-2 sm:col-span-1 flex items-center gap-2 sm:gap-3 sm:pl-4 pt-2 sm:pt-0 border-t border-white/15 sm:border-t-0 min-w-0">
               <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-xl bg-white/12 border border-white/25 flex items-center justify-center shrink-0 text-[#F4D35E]">
                 <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </div>
               <div className="min-w-0">
-                <div className="text-base sm:text-xl font-extrabold tabular-nums leading-tight">
+                <div className="text-sm sm:text-xl font-extrabold tabular-nums leading-tight">
                   {provincesCovered || '1'}
                 </div>
-                <div className="text-[11px] leading-snug text-[#DFF4E4]/85">Regions Covered</div>
+                <div className="text-[10px] sm:text-[11px] leading-snug text-[#DFF4E4]/85 truncate">Regions Covered</div>
               </div>
             </div>
           </div>
@@ -769,27 +769,27 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
       {featuredAds.length > 0 && (
         <section
           id="featured-advertisements-section"
-          className="space-y-5"
+          className="space-y-3.5 sm:space-y-5"
         >
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#145A38] flex items-center gap-1.5">
+              <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#145A38] flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5 text-[#145A38]" />
                 Promoted Harvest Deals
               </p>
-              <h2 className="text-xl sm:text-3xl font-extrabold text-[#062B1F] tracking-tight">
+              <h2 className="text-lg sm:text-3xl font-extrabold text-[#062B1F] tracking-tight">
                 Featured on FarmBridge
               </h2>
               <p className="text-xs sm:text-sm text-[#0B261C]/65 mt-0.5">
                 Admin-approved farm harvests and seasonal offers currently active.
               </p>
             </div>
-            <span className="px-3 py-1 rounded-full lg-glass-mint text-xs font-bold text-[#062B1F] tabular-nums self-start sm:self-auto">
+            <span className="px-2.5 py-1 rounded-full lg-glass-mint text-[11px] sm:text-xs font-bold text-[#062B1F] tabular-nums self-start sm:self-auto">
               {featuredAds.length} active {featuredAds.length === 1 ? 'promotion' : 'promotions'}
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
             {featuredAds.map(deal => {
               const lifecycle = getAdLifecycle(deal, nowMs);
               const adImgFailed = failedImgs[`ad-${deal.id}`];
@@ -799,11 +799,11 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                   variant="mint"
                   interactive
                   shimmer
-                  className="p-5 flex flex-col justify-between gap-4"
+                  className="p-3.5 sm:p-5 flex flex-col justify-between gap-3 sm:gap-4"
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-2.5 sm:space-y-3">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#A8E635] text-[#062B1F] font-extrabold text-[11px]">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#A8E635] text-[#062B1F] font-extrabold text-[10px] sm:text-[11px]">
                         {deal.discountPercentage
                           ? `${deal.discountPercentage}% Off`
                           : deal.discountText || 'Featured Offer'}
@@ -811,14 +811,14 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelectFarmer(deal.farmerId)}
-                        className="text-[#145A38] hover:text-[#062B1F] font-bold truncate max-w-[160px] cursor-pointer"
+                        className="text-[#145A38] hover:text-[#062B1F] font-bold truncate max-w-[150px] cursor-pointer"
                       >
                         {deal.farmName || deal.farmerName}
                       </button>
                     </div>
 
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-16 h-16 rounded-2xl bg-white border border-white/80 overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
+                    <div className="flex items-center gap-3">
+                      <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-white border border-white/80 overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
                         {deal.productImage && !adImgFailed ? (
                           <img
                             src={deal.productImage}
@@ -910,7 +910,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
       {/* 3. DARK FOREST TRANSLUCENT GLASS MARKETPLACE EXPLORER (Sidebar Categories + Glass Grid) */}
       <section
         id="fresh-from-farmers"
-        className="relative rounded-2xl sm:rounded-[32px] overflow-hidden border border-white/20 shadow-[0_28px_72px_-20px_rgba(6,43,31,0.62)] bg-[#062B1F] text-white p-4 sm:p-8 scroll-mt-20"
+        className="relative rounded-2xl sm:rounded-[32px] overflow-hidden border border-white/20 shadow-[0_28px_72px_-20px_rgba(6,43,31,0.62)] bg-[#062B1F] text-white p-3 sm:p-8 scroll-mt-20"
       >
         {/* Atmospheric Forest Foliage Backdrop */}
         <img
@@ -924,14 +924,14 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
           className="absolute inset-0 bg-linear-to-br from-[#062B1F]/95 via-[#0B3D2B]/90 to-[#145A38]/82 pointer-events-none"
         />
 
-        <div className="relative z-10 space-y-5 sm:space-y-6">
+        <div className="relative z-10 space-y-3.5 sm:space-y-6">
           {/* Header + Toolbar */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-widest text-[#A8E635]">
+              <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-widest text-[#A8E635]">
                 Marketplace
               </p>
-              <h2 className="text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h2 className="text-lg sm:text-3xl font-extrabold text-white tracking-tight">
                 Fresh from Farmers
               </h2>
               <p className="text-xs sm:text-sm text-[#DFF4E4]/80 mt-0.5 tabular-nums">
@@ -940,13 +940,13 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap">
               {/* All Products / Verified Farmers Toggle */}
-              <div className="flex items-center p-1 rounded-full bg-white/10 border border-white/20 text-xs">
+              <div className="flex items-center p-1 rounded-full bg-white/10 border border-white/20 text-xs shrink-0">
                 <button
                   type="button"
                   onClick={() => setVerifiedOnly(false)}
-                  className={`px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1 rounded-full font-bold transition-all cursor-pointer whitespace-nowrap ${
                     !verifiedOnly ? 'bg-white text-[#062B1F]' : 'text-[#DFF4E4]/85 hover:text-white'
                   }`}
                 >
@@ -955,7 +955,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                 <button
                   type="button"
                   onClick={() => setVerifiedOnly(true)}
-                  className={`px-3 py-1 rounded-full font-bold transition-all inline-flex items-center gap-1 cursor-pointer ${
+                  className={`px-2.5 sm:px-3 py-1 rounded-full font-bold transition-all inline-flex items-center gap-1 cursor-pointer whitespace-nowrap ${
                     verifiedOnly ? 'bg-[#A8E635] text-[#062B1F]' : 'text-[#DFF4E4]/85 hover:text-white'
                   }`}
                 >
@@ -965,14 +965,14 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
               </div>
 
               {/* Province Filter */}
-              <div className="relative">
+              <div className="relative shrink-0">
                 <MapPin className="w-3.5 h-3.5 text-[#A8E635] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <select
                   id="sidebar-province-select"
                   value={filters.province}
                   onChange={e => setFilters(prev => ({ ...prev, province: e.target.value }))}
                   aria-label="Filter by province"
-                  className="appearance-none bg-white/12 hover:bg-white/18 border border-white/25 text-white text-xs font-semibold rounded-full pl-8 pr-8 py-2 focus:outline-none focus:border-[#A8E635] cursor-pointer backdrop-blur-md"
+                  className="appearance-none bg-white/12 hover:bg-white/18 border border-white/25 text-white text-xs font-semibold rounded-full pl-8 pr-7 py-1.5 sm:py-2 focus:outline-none focus:border-[#A8E635] cursor-pointer backdrop-blur-md"
                 >
                   {PROVINCES.map(p => (
                     <option key={p} value={p} className="bg-[#062B1F] text-white">
@@ -987,7 +987,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
               <button
                 type="button"
                 onClick={() => setFilters(prev => ({ ...prev, isOrganic: !prev.isOrganic }))}
-                className={`px-3.5 py-2 rounded-full text-xs font-bold border flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`shrink-0 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs font-bold border flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
                   filters.isOrganic
                     ? 'bg-[#A8E635] border-white/60 text-[#062B1F]'
                     : 'bg-white/10 border-white/25 hover:bg-white/18 text-white'
@@ -998,14 +998,14 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
               </button>
 
               {/* Sort Select */}
-              <div className="relative">
+              <div className="relative shrink-0">
                 <ArrowUpDown className="w-3.5 h-3.5 text-[#DFF4E4]/70 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <select
                   id="sort-by-select"
                   value={filters.sortBy}
                   onChange={e => setFilters(prev => ({ ...prev, sortBy: e.target.value as any }))}
                   aria-label="Sort products"
-                  className="appearance-none bg-white/12 hover:bg-white/18 border border-white/25 text-white text-xs font-semibold rounded-full pl-8 pr-8 py-2 focus:outline-none focus:border-[#A8E635] cursor-pointer backdrop-blur-md"
+                  className="appearance-none bg-white/12 hover:bg-white/18 border border-white/25 text-white text-xs font-semibold rounded-full pl-8 pr-7 py-1.5 sm:py-2 focus:outline-none focus:border-[#A8E635] cursor-pointer backdrop-blur-md"
                 >
                   <option value="newest" className="bg-[#062B1F] text-white">Sort: Newest</option>
                   <option value="price_asc" className="bg-[#062B1F] text-white">Price: Low to High</option>
@@ -1021,7 +1021,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                 id="toggle-filters-drawer-btn"
                 type="button"
                 onClick={() => setShowFiltersDrawer(!showFiltersDrawer)}
-                className={`px-3.5 py-2 rounded-full text-xs font-bold border flex items-center gap-1.5 transition-all cursor-pointer ${
+                className={`shrink-0 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs font-bold border flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap ${
                   activeFiltersCount > 0 || showFiltersDrawer
                     ? 'bg-white/22 border-[#A8E635] text-[#A8E635]'
                     : 'bg-white/10 border-white/25 hover:bg-white/18 text-white'
@@ -1040,7 +1040,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="px-3 py-2 text-xs font-bold text-[#A8E635] hover:underline cursor-pointer"
+                  className="shrink-0 px-2.5 py-1.5 sm:py-2 text-xs font-bold text-[#A8E635] hover:underline cursor-pointer whitespace-nowrap"
                 >
                   Reset
                 </button>
@@ -1050,7 +1050,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
 
           {/* Expandable Frosted Filter Drawer */}
           {showFiltersDrawer && (
-            <div className="p-5 rounded-3xl lg-glass-frosted space-y-4">
+            <div className="p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl lg-glass-frosted space-y-3.5 sm:space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-white/15">
                 <h3 className="font-bold text-white text-xs uppercase tracking-wider">
                   Refine Marketplace Listings
@@ -1270,29 +1270,29 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
               )}
 
               {loading ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-5">
                   {[...Array(6)].map((_, i) => (
                     <div
                       key={i}
-                      className="rounded-3xl bg-white/10 border border-white/15 overflow-hidden animate-pulse"
+                      className="rounded-2xl sm:rounded-3xl bg-white/10 border border-white/15 overflow-hidden animate-pulse"
                     >
                       <div className="aspect-[4/3] bg-white/10" />
-                      <div className="p-4 space-y-3">
+                      <div className="p-3 sm:p-4 space-y-2.5 sm:space-y-3">
                         <div className="h-3 bg-white/20 rounded w-1/3" />
                         <div className="h-4 bg-white/20 rounded w-3/4" />
                         <div className="h-3 bg-white/15 rounded w-2/3" />
-                        <div className="h-9 bg-white/15 rounded-xl w-full mt-2" />
+                        <div className="h-8 sm:h-9 bg-white/15 rounded-xl w-full mt-2" />
                       </div>
                     </div>
                   ))}
                 </div>
               ) : displayedProducts.length === 0 ? (
-                <div className="text-center py-16 px-4 rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md space-y-4">
-                  <div className="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 text-[#A8E635] flex items-center justify-center mx-auto">
-                    <Sprout className="w-7 h-7" />
+                <div className="text-center py-10 sm:py-16 px-4 rounded-2xl sm:rounded-3xl bg-white/10 border border-white/20 backdrop-blur-md space-y-3 sm:space-y-4">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 border border-white/25 text-[#A8E635] flex items-center justify-center mx-auto">
+                    <Sprout className="w-6 h-6 sm:w-7 sm:h-7" />
                   </div>
                   <div className="max-w-md mx-auto space-y-1">
-                    <h3 className="font-bold text-white text-base">No produce matches your filters</h3>
+                    <h3 className="font-bold text-white text-sm sm:text-base">No produce matches your filters</h3>
                     <p className="text-xs text-[#DFF4E4]/75">
                       Try clearing your search term or selecting a broader region to explore available harvests.
                     </p>
@@ -1302,7 +1302,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                   </LiquidGlassButton>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-5">
                   {displayedProducts.map(product => (
                     <ProductCard
                       key={product.id}
@@ -1334,14 +1334,14 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
       {/* 5. BUYER REQUESTS ("What Buyers Are Looking For") */}
       <section
         id="buyer-requests-section"
-        className="space-y-6 pt-2 scroll-mt-20"
+        className="space-y-4 sm:space-y-6 pt-1 sm:pt-2 scroll-mt-20"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div className="space-y-1">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[#145A38]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4">
+          <div className="space-y-0.5 sm:space-y-1">
+            <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#145A38]">
               Active Demand
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#062B1F] tracking-tight">
+            <h2 className="text-lg sm:text-3xl font-extrabold text-[#062B1F] tracking-tight">
               What Buyers Are Looking For
             </h2>
             <p className="text-xs sm:text-sm text-[#0B261C]/65">
@@ -1374,7 +1374,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
         </div>
 
         {requestNotice && (
-          <div className="p-3.5 rounded-2xl lg-glass-mint border border-[#145A38]/25 text-xs text-[#062B1F] flex items-center justify-between gap-3">
+          <div className="p-3 rounded-2xl lg-glass-mint border border-[#145A38]/25 text-xs text-[#062B1F] flex items-center justify-between gap-3">
             <span>{requestNotice}</span>
             <button
               type="button"
@@ -1388,16 +1388,16 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
         )}
 
         {requestsLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
             {[1, 2, 3].map(i => (
               <div
                 key={i}
-                className="h-48 rounded-3xl lg-glass-light animate-pulse"
+                className="h-44 sm:h-48 rounded-2xl sm:rounded-3xl lg-glass-light animate-pulse"
               />
             ))}
           </div>
         ) : visibleBuyerRequests.length === 0 ? (
-          <LiquidGlassCard variant="light" className="p-8 text-center space-y-2">
+          <LiquidGlassCard variant="light" className="p-6 sm:p-8 text-center space-y-2">
             <ClipboardList className="w-7 h-7 text-[#145A38] mx-auto" />
             <h3 className="text-sm font-bold text-[#062B1F]">No Open Buyer Requests Right Now</h3>
             <p className="text-xs text-[#0B261C]/65 max-w-md mx-auto">
@@ -1405,7 +1405,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
             </p>
           </LiquidGlassCard>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
             {visibleBuyerRequests.map(req => {
               const hasResponded = Boolean(user && (req.respondedFarmerIds || []).includes(user.id));
               const statusLabel = req.status === 'in_discussion' ? 'In Discussion' : 'Open';
@@ -1414,7 +1414,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                   key={req.id}
                   variant="light"
                   interactive
-                  className="p-5 flex flex-col justify-between gap-4"
+                  className="p-3.5 sm:p-5 flex flex-col justify-between gap-3 sm:gap-4"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
@@ -1499,14 +1499,14 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
       {/* 6. FEATURED FARMERS ("Meet Our Farmers") */}
       <section
         id="featured-farmers-section"
-        className="space-y-6 pt-2 scroll-mt-20"
+        className="space-y-4 sm:space-y-6 pt-1 sm:pt-2 scroll-mt-20"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div className="space-y-1">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-[#145A38]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-3">
+          <div className="space-y-0.5 sm:space-y-1">
+            <p className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#145A38]">
               Local Producers
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#062B1F] tracking-tight">
+            <h2 className="text-lg sm:text-3xl font-extrabold text-[#062B1F] tracking-tight">
               Meet Our Farmers
             </h2>
             <p className="text-xs sm:text-sm text-[#0B261C]/65">
@@ -1516,20 +1516,20 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
         </div>
 
         {farmersLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {[1, 2, 3, 4].map(i => (
               <div
                 key={i}
-                className="h-56 rounded-3xl lg-glass-light animate-pulse"
+                className="h-48 sm:h-56 rounded-2xl sm:rounded-3xl lg-glass-light animate-pulse"
               />
             ))}
           </div>
         ) : featuredFarmers.length === 0 ? (
-          <LiquidGlassCard variant="light" className="p-8 text-center text-xs text-[#0B261C]/65">
+          <LiquidGlassCard variant="light" className="p-6 sm:p-8 text-center text-xs text-[#0B261C]/65">
             Registered farmers and suppliers will appear here as they join FarmBridge.
           </LiquidGlassCard>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {featuredFarmers.map(farmer => {
               const farmName =
                 farmer.farmerProfile?.farmName ||
@@ -1553,11 +1553,11 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                   key={farmer.id}
                   variant="mint"
                   interactive
-                  className="p-5 flex flex-col justify-between gap-4"
+                  className="p-3.5 sm:p-5 flex flex-col justify-between gap-3 sm:gap-4"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center gap-3.5">
-                      <div className="w-12 h-12 rounded-full bg-white border-2 border-[#A8E635]/60 overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
+                  <div className="space-y-2.5 sm:space-y-3">
+                    <div className="flex items-center gap-2.5 sm:gap-3.5">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border-2 border-[#A8E635]/60 overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
                         {farmer.avatar && !avatarFailed ? (
                           <img
                             src={farmer.avatar}

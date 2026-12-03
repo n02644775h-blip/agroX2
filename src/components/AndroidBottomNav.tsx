@@ -47,17 +47,17 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
   return (
     <>
       {/* Liquid Glass Floating Action Button (FAB) */}
-      <div className="fixed bottom-20 right-4 z-40 flex flex-col items-end gap-3 md:hidden">
+      <div className="fixed bottom-[calc(4.15rem+env(safe-area-inset-bottom,0px))] right-3 z-40 flex flex-col items-end gap-2 md:hidden">
         {!isFarmer && !isAdmin && (
           <button
             id="android-fab-cart"
             onClick={onOpenCart}
-            className="relative w-14 h-14 rounded-2xl lg-cta-lime text-[#062B1F] shadow-xl flex items-center justify-center active:scale-95 transition-all border border-white/60"
+            className="relative w-12 h-12 rounded-2xl lg-cta-lime text-[#062B1F] shadow-lg flex items-center justify-center active:scale-95 transition-all border border-white/60 cursor-pointer"
             aria-label="Open Shopping Cart"
           >
-            <ShoppingCart className="w-6 h-6" />
+            <ShoppingCart className="w-5 h-5" />
             {totalItems > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 w-6 h-6 bg-[#062B1F] text-[#A8E635] font-extrabold text-xs rounded-full flex items-center justify-center border-2 border-white shadow-md tabular-nums">
+              <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#062B1F] text-[#A8E635] font-extrabold text-[10px] rounded-full flex items-center justify-center border-2 border-white shadow-sm tabular-nums">
                 {totalItems}
               </span>
             )}
@@ -68,10 +68,10 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
           <button
             id="android-fab-add-produce"
             onClick={onOpenAddProduct}
-            className="w-14 h-14 rounded-2xl lg-cta-lime text-[#062B1F] shadow-xl flex items-center justify-center active:scale-95 transition-all border border-white/60"
+            className="w-12 h-12 rounded-2xl lg-cta-lime text-[#062B1F] shadow-lg flex items-center justify-center active:scale-95 transition-all border border-white/60 cursor-pointer"
             aria-label="Add Produce Listing"
           >
-            <Plus className="w-7 h-7" />
+            <Plus className="w-6 h-6" />
           </button>
         )}
       </div>
@@ -79,18 +79,18 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
       {/* Liquid Glass Bottom Navigation Bar */}
       <nav
         id="android-bottom-navigation"
-        className="fixed bottom-0 left-0 right-0 z-40 bg-[#062B1F]/92 backdrop-blur-2xl border-t border-white/15 px-2 pt-1.5 pb-safe md:hidden shadow-[0_-10px_30px_rgba(6,43,31,0.35)]"
+        className="fixed bottom-0 left-0 right-0 z-40 bg-[#062B1F]/94 backdrop-blur-xl border-t border-white/15 px-1.5 pt-1 pb-[max(env(safe-area-inset-bottom,0px),6px)] md:hidden shadow-[0_-8px_24px_rgba(6,43,31,0.3)]"
       >
-        <div className="max-w-md mx-auto grid grid-cols-5 items-center justify-around h-14">
+        <div className="max-w-md mx-auto grid grid-cols-5 items-center justify-around h-13">
           <button
             id="android-nav-marketplace"
             onClick={() => onNavigate('marketplace')}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1 px-2 rounded-xl transition-all active:scale-90 ${
+            className={`flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition-all active:scale-90 ${
               currentView === 'marketplace' ? 'text-[#A8E635]' : 'text-[#DFF4E4]/70 hover:text-white'
             }`}
           >
             <div
-              className={`w-12 h-7 rounded-full flex items-center justify-center transition-all ${
+              className={`w-10 h-6 rounded-full flex items-center justify-center transition-all ${
                 currentView === 'marketplace' ? 'bg-[#A8E635] text-[#062B1F] shadow-xs' : 'text-[#DFF4E4]/75'
               }`}
             >
@@ -104,12 +104,12 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
           <button
             id="android-nav-orders"
             onClick={() => onNavigate('orders')}
-            className={`relative flex flex-col items-center justify-center gap-0.5 py-1 px-2 rounded-xl transition-all active:scale-90 ${
+            className={`relative flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition-all active:scale-90 ${
               currentView === 'orders' ? 'text-[#A8E635]' : 'text-[#DFF4E4]/70 hover:text-white'
             }`}
           >
             <div
-              className={`relative w-12 h-7 rounded-full flex items-center justify-center transition-all ${
+              className={`relative w-10 h-6 rounded-full flex items-center justify-center transition-all ${
                 currentView === 'orders' ? 'bg-[#A8E635] text-[#062B1F] shadow-xs' : 'text-[#DFF4E4]/75'
               }`}
             >
@@ -123,18 +123,18 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
           <button
             id="android-nav-messages"
             onClick={() => onNavigate('messages')}
-            className={`relative flex flex-col items-center justify-center gap-0.5 py-1 px-2 rounded-xl transition-all active:scale-90 ${
+            className={`relative flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition-all active:scale-90 ${
               currentView === 'messages' ? 'text-[#A8E635]' : 'text-[#DFF4E4]/70 hover:text-white'
             }`}
           >
             <div
-              className={`relative w-12 h-7 rounded-full flex items-center justify-center transition-all ${
+              className={`relative w-10 h-6 rounded-full flex items-center justify-center transition-all ${
                 currentView === 'messages' ? 'bg-[#A8E635] text-[#062B1F] shadow-xs' : 'text-[#DFF4E4]/75'
               }`}
             >
               <MessageSquare className="w-4 h-4" />
               {unreadMessagesCount > 0 && (
-                <span className="absolute -top-0.5 right-1 w-4 h-4 bg-[#A8E635] text-[#062B1F] text-[9px] font-extrabold rounded-full flex items-center justify-center tabular-nums">
+                <span className="absolute -top-0.5 right-0.5 min-w-4 h-4 px-0.5 bg-[#A8E635] text-[#062B1F] text-[9px] font-extrabold rounded-full flex items-center justify-center tabular-nums">
                   {unreadMessagesCount}
                 </span>
               )}
@@ -147,12 +147,12 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
           <button
             id="android-nav-alerts"
             onClick={onOpenNotifications}
-            className="relative flex flex-col items-center justify-center gap-0.5 py-1 px-2 rounded-xl transition-all active:scale-90 text-[#DFF4E4]/70 hover:text-white"
+            className="relative flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition-all active:scale-90 text-[#DFF4E4]/70 hover:text-white"
           >
-            <div className="relative w-12 h-7 rounded-full flex items-center justify-center transition-all">
+            <div className="relative w-10 h-6 rounded-full flex items-center justify-center transition-all">
               <Bell className="w-4 h-4" />
               {unreadNotifsCount > 0 && (
-                <span className="absolute -top-0.5 right-1 w-4 h-4 bg-[#F4D35E] text-[#062B1F] text-[9px] font-extrabold rounded-full flex items-center justify-center tabular-nums">
+                <span className="absolute -top-0.5 right-0.5 min-w-4 h-4 px-0.5 bg-[#F4D35E] text-[#062B1F] text-[9px] font-extrabold rounded-full flex items-center justify-center tabular-nums">
                   {unreadNotifsCount}
                 </span>
               )}
@@ -165,12 +165,12 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
           <button
             id="android-nav-portal"
             onClick={() => onNavigate(getPortalView())}
-            className={`flex flex-col items-center justify-center gap-0.5 py-1 px-2 rounded-xl transition-all active:scale-90 ${
+            className={`flex flex-col items-center justify-center gap-0.5 py-1 px-1 rounded-xl transition-all active:scale-90 ${
               isPortalActive ? 'text-[#A8E635]' : 'text-[#DFF4E4]/70 hover:text-white'
             }`}
           >
             <div
-              className={`w-12 h-7 rounded-full flex items-center justify-center transition-all ${
+              className={`w-10 h-6 rounded-full flex items-center justify-center transition-all ${
                 isPortalActive ? 'bg-[#A8E635] text-[#062B1F] shadow-xs' : 'text-[#DFF4E4]/75'
               }`}
             >
@@ -182,8 +182,8 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
                 <User className="w-4 h-4" />
               )}
             </div>
-            <span className={`text-[10px] tracking-tight leading-none ${isPortalActive ? 'font-bold' : 'font-medium'}`}>
-              {user?.role === 'fodder_supplier' ? 'Fodder Hub' : isFarmer ? 'Farm Hub' : isAdmin ? 'Admin' : 'Buyer Hub'}
+            <span className={`text-[10px] tracking-tight leading-none ${isPortalActive ? 'font-bold' : 'font-medium'} truncate max-w-full`}>
+              {user?.role === 'fodder_supplier' ? 'Fodder' : isFarmer ? 'Farm' : isAdmin ? 'Admin' : 'Hub'}
             </span>
           </button>
         </div>
