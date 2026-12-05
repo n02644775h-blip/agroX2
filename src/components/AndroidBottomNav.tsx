@@ -137,9 +137,13 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
         <nav
           id="android-bottom-navigation"
           aria-label="Mobile navigation"
-          className="pointer-events-auto max-w-md mx-auto fb-floating-capsule rounded-[28px] px-1.5 py-1.5"
+          className="relative overflow-hidden pointer-events-auto max-w-md mx-auto fb-floating-capsule rounded-[28px] px-1.5 py-1.5"
         >
-          <div className="grid grid-cols-5 items-center gap-0.5">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-90 dark:opacity-65"
+          />
+          <div className="relative z-10 grid grid-cols-5 items-center gap-0.5">
             {tabs.map((tab) => (
               <button
                 key={tab.key}
@@ -149,7 +153,7 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
                 className={`relative flex flex-col items-center justify-center gap-1 h-[52px] px-1 rounded-[22px] transition-transform active:scale-92 cursor-pointer ${
                   tab.active
                     ? 'text-[#16181D]'
-                    : 'text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white'
+                    : 'text-[#1E242E] dark:text-[#D4D8E0] hover:text-[#16181D] dark:hover:text-white'
                 }`}
               >
                 {tab.active && (
@@ -157,7 +161,7 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
                     layoutId={prefersReducedMotion ? undefined : 'mobile-capsule-active-pill'}
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-[22px] bg-gradient-to-b from-[#D4F394]/95 via-[#B7E36D] to-[#A2D450]/95 border border-white/75 shadow-[0_6px_16px_-6px_rgba(132,184,52,0.55),inset_0_1.5px_0_rgba(255,255,255,0.85)]"
+                    className="absolute inset-0 rounded-[22px] bg-gradient-to-b from-[#DCF7A2]/95 via-[#B7E36D]/92 to-[#9ED14A]/92 border border-white/85 shadow-[0_8px_18px_-6px_rgba(132,184,52,0.58),inset_0_2px_0_rgba(255,255,255,0.92),inset_0_0_12px_rgba(255,255,255,0.35)]"
                   />
                 )}
                 <span className="relative z-10 flex items-center justify-center">

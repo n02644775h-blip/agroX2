@@ -298,7 +298,7 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
           aria-label="Open TARIRO AI Agricultural Assistant"
           className="fixed bottom-[calc(5.15rem+env(safe-area-inset-bottom,0px))] left-3 md:left-auto md:bottom-6 md:right-6 z-40 group flex items-center gap-2 pl-2 pr-3.5 py-1.5 sm:pl-2.5 sm:pr-4 sm:py-2 rounded-full fb-floating-capsule hover:scale-[1.03] active:scale-95 transition-transform cursor-pointer"
         >
-          <span className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#B7E36D]/22 dark:bg-[#B7E36D]/16 border border-[#B7E36D]/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] shrink-0">
+          <span className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-white/55 via-[#B7E36D]/28 to-[#B7E36D]/18 dark:from-white/16 dark:to-[#B7E36D]/14 border border-white/80 dark:border-[#B7E36D]/55 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.85),0_4px_10px_-4px_rgba(132,184,52,0.4)] shrink-0">
             <TariroCrestIcon className="w-4 h-4 sm:w-5 sm:h-5" />
           </span>
           <div className="text-left leading-tight">
@@ -327,10 +327,15 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
           exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => e.stopPropagation()}
-          className="fixed inset-x-2.5 bottom-[calc(5.05rem+env(safe-area-inset-bottom,0px))] sm:inset-x-auto sm:right-6 md:bottom-6 sm:w-[420px] max-w-[calc(100vw-1.25rem)] sm:max-w-[440px] h-[min(74dvh,560px)] sm:h-[610px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[82dvh] flex flex-col rounded-[28px] sm:rounded-3xl overflow-hidden fb-glass-elevated origin-bottom-right"
+          className="fixed inset-x-2.5 bottom-[calc(5.05rem+env(safe-area-inset-bottom,0px))] sm:inset-x-auto sm:right-6 md:bottom-6 sm:w-[420px] max-w-[calc(100vw-1.25rem)] sm:max-w-[440px] h-[min(74dvh,560px)] sm:h-[610px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[82dvh] flex flex-col rounded-[28px] sm:rounded-3xl overflow-hidden fb-tariro-glass origin-bottom-right"
         >
+            {/* Specular Glass Rim */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-95 dark:opacity-70 z-20"
+            />
             {/* Header */}
-            <div className="px-3.5 py-2.5 sm:px-4 sm:py-3.5 bg-gradient-to-b from-white/55 to-white/15 dark:from-white/6 dark:to-transparent border-b border-slate-900/8 dark:border-white/10 shrink-0 space-y-2.5">
+            <div className="px-3.5 py-2.5 sm:px-4 sm:py-3.5 bg-gradient-to-b from-white/34 to-white/10 dark:from-white/8 dark:to-transparent border-b border-white/45 dark:border-white/12 shrink-0 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#B7E36D]/22 dark:bg-[#B7E36D]/16 border border-[#B7E36D]/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] flex items-center justify-center shrink-0">
@@ -399,7 +404,7 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
             </div>
 
             {/* Chat Thread */}
-            <div className="flex-1 overflow-y-auto fb-scroll-contain p-3.5 space-y-3.5 bg-slate-900/[0.025] dark:bg-black/24">
+            <div className="flex-1 overflow-y-auto fb-scroll-contain p-3.5 space-y-3.5 bg-white/[0.06] dark:bg-black/14">
               {messages.map((msg) => {
                 const isUser = msg.role === 'user';
                 return (
@@ -630,7 +635,7 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
               e.preventDefault();
               handleSend();
             }}
-            className="p-2.5 sm:p-3 bg-gradient-to-b from-white/45 to-white/75 dark:from-white/4 dark:to-black/30 border-t border-slate-900/8 dark:border-white/10 flex items-center gap-2 shrink-0"
+            className="p-2.5 sm:p-3 bg-gradient-to-b from-white/18 to-white/38 dark:from-white/4 dark:to-black/18 border-t border-white/45 dark:border-white/12 flex items-center gap-2 shrink-0"
           >
             <input
               ref={inputRef}

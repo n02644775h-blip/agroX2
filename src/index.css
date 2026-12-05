@@ -57,10 +57,10 @@
     rgba(244, 248, 255, 0.34) 100%
   );
   --fb-glass-capsule: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.58) 0%,
-    rgba(255, 255, 255, 0.26) 46%,
-    rgba(232, 242, 255, 0.46) 100%
+    152deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.10) 44%,
+    rgba(224, 238, 255, 0.24) 100%
   );
 
   /* Legacy alias token kept for compatibility */
@@ -141,10 +141,10 @@
     rgba(18, 20, 25, 0.56) 100%
   );
   --fb-glass-capsule: linear-gradient(
-    160deg,
-    rgba(60, 66, 78, 0.72) 0%,
-    rgba(26, 29, 35, 0.58) 52%,
-    rgba(32, 36, 44, 0.68) 100%
+    152deg,
+    rgba(74, 82, 98, 0.40) 0%,
+    rgba(22, 26, 33, 0.24) 48%,
+    rgba(38, 44, 56, 0.36) 100%
   );
 
   --fb-glass-subtle: rgba(24, 27, 32, 0.52);
@@ -320,30 +320,101 @@ html.fb-theme-transitioning .fb-surface {
   -webkit-backdrop-filter: blur(24px) saturate(185%);
 }
 
-/* iOS 26 Floating Liquid Glass Capsule (Mobile Nav & Segmented Bars) */
+/* iOS 26 Floating Liquid Glass Capsule (Mobile Nav Dock & TARIRO Launcher) */
 .fb-floating-capsule {
-  background: var(--fb-glass-capsule);
+  background:
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.46) 0%,
+      rgba(255, 255, 255, 0.14) 24%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    var(--fb-glass-capsule);
   color: var(--fb-text);
-  backdrop-filter: blur(26px) saturate(215%) brightness(1.04) contrast(103%);
-  -webkit-backdrop-filter: blur(26px) saturate(215%) brightness(1.04) contrast(103%);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(28px) saturate(230%) brightness(1.06) contrast(104%);
+  -webkit-backdrop-filter: blur(28px) saturate(230%) brightness(1.06) contrast(104%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow:
-    0 20px 44px -12px rgba(15, 23, 42, 0.24),
-    0 4px 12px -2px rgba(15, 23, 42, 0.10),
+    0 20px 44px -12px rgba(15, 23, 42, 0.22),
+    0 4px 12px -2px rgba(15, 23, 42, 0.09),
     inset 0 2px 0 rgba(255, 255, 255, 1),
-    inset 0 0 20px rgba(255, 255, 255, 0.32),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+    inset 1px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 24px rgba(255, 255, 255, 0.36),
+    inset 0 -1.5px 0 rgba(15, 23, 42, 0.08);
 }
 
 .dark .fb-floating-capsule {
-  backdrop-filter: blur(26px) saturate(195%) contrast(104%);
-  -webkit-backdrop-filter: blur(26px) saturate(195%) contrast(104%);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background:
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.18) 0%,
+      rgba(255, 255, 255, 0.05) 26%,
+      rgba(255, 255, 255, 0) 50%
+    ),
+    var(--fb-glass-capsule);
+  backdrop-filter: blur(28px) saturate(210%) brightness(1.05) contrast(104%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(1.05) contrast(104%);
+  border: 1px solid rgba(255, 255, 255, 0.30);
   box-shadow:
-    0 22px 48px -12px rgba(0, 0, 0, 0.80),
-    0 4px 14px -2px rgba(0, 0, 0, 0.45),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
-    inset 0 0 18px rgba(255, 255, 255, 0.06),
+    0 22px 48px -12px rgba(0, 0, 0, 0.78),
+    0 4px 14px -2px rgba(0, 0, 0, 0.42),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
+    inset 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 22px rgba(255, 255, 255, 0.09),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* TARIRO Floating Assistant Shiny Translucent Liquid Glass */
+.fb-tariro-glass {
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.44) 0%,
+      rgba(255, 255, 255, 0.10) 26%,
+      rgba(255, 255, 255, 0) 48%
+    ),
+    linear-gradient(
+      148deg,
+      rgba(255, 255, 255, 0.46) 0%,
+      rgba(255, 255, 255, 0.18) 48%,
+      rgba(228, 240, 255, 0.32) 100%
+    );
+  color: var(--fb-text);
+  backdrop-filter: blur(28px) saturate(225%) brightness(1.05) contrast(103%);
+  -webkit-backdrop-filter: blur(28px) saturate(225%) brightness(1.05) contrast(103%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 28px 60px -16px rgba(15, 23, 42, 0.24),
+    0 8px 20px -6px rgba(15, 23, 42, 0.10),
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 26px rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+}
+
+.dark .fb-tariro-glass {
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.04) 26%,
+      rgba(255, 255, 255, 0) 50%
+    ),
+    linear-gradient(
+      148deg,
+      rgba(62, 68, 82, 0.50) 0%,
+      rgba(20, 24, 30, 0.36) 52%,
+      rgba(32, 38, 48, 0.46) 100%
+    );
+  backdrop-filter: blur(28px) saturate(205%) brightness(1.04) contrast(104%);
+  -webkit-backdrop-filter: blur(28px) saturate(205%) brightness(1.04) contrast(104%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 30px 68px -18px rgba(0, 0, 0, 0.82),
+    0 8px 22px -6px rgba(0, 0, 0, 0.48),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    inset 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 22px rgba(255, 255, 255, 0.08),
     inset 0 -1px 0 rgba(0, 0, 0, 0.55);
 }
 
@@ -655,7 +726,6 @@ html:not(.dark) .fb-brand-mark {
   .fb-glass-l3,
   .fb-glass-nav,
   .fb-sidebar,
-  .fb-floating-capsule,
   .lg-glass-light,
   .lg-glass-mint,
   .lg-glass-dark,
