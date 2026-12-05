@@ -57,10 +57,10 @@
     rgba(244, 248, 255, 0.34) 100%
   );
   --fb-glass-capsule: linear-gradient(
-    152deg,
-    rgba(255, 255, 255, 0.20) 0%,
-    rgba(255, 255, 255, 0.04) 46%,
-    rgba(224, 240, 255, 0.12) 100%
+    155deg,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(230, 242, 255, 0.25) 100%
   );
 
   /* Legacy alias token kept for compatibility */
@@ -141,10 +141,10 @@
     rgba(18, 20, 25, 0.56) 100%
   );
   --fb-glass-capsule: linear-gradient(
-    152deg,
-    rgba(255, 255, 255, 0.11) 0%,
-    rgba(16, 20, 26, 0.10) 48%,
-    rgba(255, 255, 255, 0.07) 100%
+    155deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(18, 22, 28, 0.25) 52%,
+    rgba(255, 255, 255, 0.12) 100%
   );
 
   --fb-glass-subtle: rgba(24, 27, 32, 0.52);
@@ -324,42 +324,46 @@ html.fb-theme-transitioning .fb-surface {
 .fb-floating-capsule {
   background:
     linear-gradient(
-      118deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.04) 22%,
-      rgba(255, 255, 255, 0) 42%
+      115deg,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 255, 255, 0.04) 24%,
+      rgba(255, 255, 255, 0) 46%
     ),
     var(--fb-glass-capsule);
   color: var(--fb-text);
-  backdrop-filter: blur(14px) saturate(195%) brightness(1.04);
-  -webkit-backdrop-filter: blur(14px) saturate(195%) brightness(1.04);
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px) saturate(190%) brightness(1.03);
+  -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(1.03);
+  border: 1.25px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    0 18px 40px -12px rgba(15, 23, 42, 0.20),
-    0 4px 12px -2px rgba(15, 23, 42, 0.08),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-    inset 1px 0 0 rgba(255, 255, 255, 0.72),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+    0 18px 40px -12px rgba(15, 23, 42, 0.22),
+    0 4px 12px -2px rgba(15, 23, 42, 0.10),
+    0 0 0 1px rgba(15, 23, 42, 0.08),
+    inset 0 2px 0 rgba(255, 255, 255, 1),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.88),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.88),
+    inset -1.5px 0 0 rgba(255, 255, 255, 0.72);
 }
 
 .dark .fb-floating-capsule {
   background:
     linear-gradient(
-      118deg,
-      rgba(255, 255, 255, 0.13) 0%,
-      rgba(255, 255, 255, 0.02) 22%,
-      rgba(255, 255, 255, 0) 42%
+      115deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.03) 24%,
+      rgba(255, 255, 255, 0) 46%
     ),
     var(--fb-glass-capsule);
-  backdrop-filter: blur(14px) saturate(185%) brightness(1.06);
-  -webkit-backdrop-filter: blur(14px) saturate(185%) brightness(1.06);
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  backdrop-filter: blur(12px) saturate(180%) brightness(1.05);
+  -webkit-backdrop-filter: blur(12px) saturate(180%) brightness(1.05);
+  border: 1.25px solid rgba(255, 255, 255, 0.36);
   box-shadow:
-    0 20px 44px -12px rgba(0, 0, 0, 0.68),
-    0 4px 14px -2px rgba(0, 0, 0, 0.36),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
-    inset 1px 0 0 rgba(255, 255, 255, 0.20),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.42);
+    0 20px 44px -12px rgba(0, 0, 0, 0.70),
+    0 4px 14px -2px rgba(0, 0, 0, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.10),
+    inset 0 2px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.28),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.36),
+    inset -1.5px 0 0 rgba(255, 255, 255, 0.22);
 }
 
 /* TARIRO Floating Assistant Shiny Translucent Liquid Glass */
@@ -367,53 +371,55 @@ html.fb-theme-transitioning .fb-surface {
   background:
     linear-gradient(
       125deg,
-      rgba(255, 255, 255, 0.44) 0%,
-      rgba(255, 255, 255, 0.10) 26%,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0.05) 26%,
       rgba(255, 255, 255, 0) 48%
     ),
     linear-gradient(
       148deg,
-      rgba(255, 255, 255, 0.46) 0%,
-      rgba(255, 255, 255, 0.18) 48%,
-      rgba(228, 240, 255, 0.32) 100%
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.16) 50%,
+      rgba(228, 240, 255, 0.26) 100%
     );
   color: var(--fb-text);
-  backdrop-filter: blur(28px) saturate(225%) brightness(1.05) contrast(103%);
-  -webkit-backdrop-filter: blur(28px) saturate(225%) brightness(1.05) contrast(103%);
-  border: 1px solid rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px) saturate(210%) brightness(1.04);
+  -webkit-backdrop-filter: blur(18px) saturate(210%) brightness(1.04);
+  border: 1.25px solid rgba(255, 255, 255, 0.94);
   box-shadow:
     0 28px 60px -16px rgba(15, 23, 42, 0.24),
     0 8px 20px -6px rgba(15, 23, 42, 0.10),
+    0 0 0 1px rgba(15, 23, 42, 0.07),
     inset 0 2px 0 rgba(255, 255, 255, 1),
-    inset 1px 0 0 rgba(255, 255, 255, 0.85),
-    inset 0 0 26px rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 rgba(15, 23, 42, 0.08);
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.85),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.88),
+    inset -1.5px 0 0 rgba(255, 255, 255, 0.72);
 }
 
 .dark .fb-tariro-glass {
   background:
     linear-gradient(
       125deg,
-      rgba(255, 255, 255, 0.15) 0%,
-      rgba(255, 255, 255, 0.04) 26%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.03) 26%,
       rgba(255, 255, 255, 0) 50%
     ),
     linear-gradient(
       148deg,
-      rgba(62, 68, 82, 0.50) 0%,
-      rgba(20, 24, 30, 0.36) 52%,
-      rgba(32, 38, 48, 0.46) 100%
+      rgba(56, 62, 74, 0.30) 0%,
+      rgba(18, 21, 27, 0.25) 52%,
+      rgba(32, 38, 48, 0.30) 100%
     );
-  backdrop-filter: blur(28px) saturate(205%) brightness(1.04) contrast(104%);
-  -webkit-backdrop-filter: blur(28px) saturate(205%) brightness(1.04) contrast(104%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(18px) saturate(195%) brightness(1.05);
+  -webkit-backdrop-filter: blur(18px) saturate(195%) brightness(1.05);
+  border: 1.25px solid rgba(255, 255, 255, 0.34);
   box-shadow:
     0 30px 68px -18px rgba(0, 0, 0, 0.82),
     0 8px 22px -6px rgba(0, 0, 0, 0.48),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
-    inset 1px 0 0 rgba(255, 255, 255, 0.18),
-    inset 0 0 22px rgba(255, 255, 255, 0.08),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 2px 0 rgba(255, 255, 255, 0.54),
+    inset 0 -1.5px 0 rgba(255, 255, 255, 0.24),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.30),
+    inset -1.5px 0 0 rgba(255, 255, 255, 0.18);
 }
 
 @supports not (backdrop-filter: blur(1px)) {

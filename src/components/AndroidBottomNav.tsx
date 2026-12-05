@@ -141,7 +141,11 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent opacity-90 dark:opacity-65"
+            className="pointer-events-none absolute inset-x-4 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent opacity-95 dark:opacity-80"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-6 bottom-0 h-px bg-gradient-to-r from-transparent via-white/85 to-transparent opacity-80 dark:opacity-45"
           />
           <div className="relative z-10 grid grid-cols-5 items-center gap-0.5">
             {tabs.map((tab) => (
@@ -161,7 +165,7 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
                     layoutId={prefersReducedMotion ? undefined : 'mobile-capsule-active-pill'}
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-[22px] bg-gradient-to-b from-[#DCF7A2]/82 via-[#B7E36D]/76 to-[#9ED14A]/78 border border-white/80 shadow-[0_8px_18px_-6px_rgba(132,184,52,0.52),inset_0_2px_0_rgba(255,255,255,0.92),inset_0_0_10px_rgba(255,255,255,0.28)]"
+                    className="absolute inset-0 rounded-[22px] bg-gradient-to-b from-[#DCF7A2]/74 via-[#B7E36D]/66 to-[#9ED14A]/70 border border-white/85 shadow-[0_8px_18px_-6px_rgba(132,184,52,0.48),inset_0_2px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(255,255,255,0.45)]"
                   />
                 )}
                 <span className="relative z-10 flex items-center justify-center">

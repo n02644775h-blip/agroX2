@@ -296,12 +296,20 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Open TARIRO AI Agricultural Assistant"
-          className="fixed bottom-[calc(5.15rem+env(safe-area-inset-bottom,0px))] left-3 md:left-auto md:bottom-6 md:right-6 z-40 group flex items-center gap-2 pl-2 pr-3.5 py-1.5 sm:pl-2.5 sm:pr-4 sm:py-2 rounded-full fb-floating-capsule hover:scale-[1.03] active:scale-95 transition-transform cursor-pointer"
+          className="fixed bottom-[calc(5.15rem+env(safe-area-inset-bottom,0px))] left-3 md:left-auto md:bottom-6 md:right-6 z-40 overflow-hidden group flex items-center gap-2 pl-2 pr-3.5 py-1.5 sm:pl-2.5 sm:pr-4 sm:py-2 rounded-full fb-floating-capsule hover:scale-[1.03] active:scale-95 transition-transform cursor-pointer"
         >
-          <span className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-white/30 via-[#B7E36D]/20 to-[#B7E36D]/10 dark:from-white/10 dark:to-[#B7E36D]/10 border border-white/75 dark:border-[#B7E36D]/45 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.85),0_4px_10px_-4px_rgba(132,184,52,0.35)] shrink-0">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-3 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent opacity-95 dark:opacity-80"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-4 bottom-0 h-px bg-gradient-to-r from-transparent via-white/85 to-transparent opacity-80 dark:opacity-45"
+          />
+          <span className="relative z-10 flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-white/25 via-[#B7E36D]/18 to-[#B7E36D]/10 dark:from-white/10 dark:to-[#B7E36D]/10 border border-white/80 dark:border-[#B7E36D]/50 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.9),0_4px_10px_-4px_rgba(132,184,52,0.3)] shrink-0">
             <TariroCrestIcon className="w-4 h-4 sm:w-5 sm:h-5" />
           </span>
-          <div className="text-left leading-tight">
+          <div className="relative z-10 text-left leading-tight">
             <div className="text-xs font-extrabold tracking-tight flex items-center gap-1">
               <span>TARIRO</span>
               <Sparkles className="w-3 h-3 text-[#38765A] dark:text-[#B7E36D]" />
