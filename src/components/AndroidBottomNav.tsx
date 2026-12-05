@@ -161,7 +161,7 @@ export const AndroidBottomNav: React.FC<AndroidBottomNavProps> = ({
                     layoutId={prefersReducedMotion ? undefined : 'mobile-capsule-active-pill'}
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-[22px] bg-gradient-to-b from-[#DCF7A2]/95 via-[#B7E36D]/92 to-[#9ED14A]/92 border border-white/85 shadow-[0_8px_18px_-6px_rgba(132,184,52,0.58),inset_0_2px_0_rgba(255,255,255,0.92),inset_0_0_12px_rgba(255,255,255,0.35)]"
+                    className="absolute inset-0 rounded-[22px] bg-gradient-to-b from-[#DCF7A2]/82 via-[#B7E36D]/76 to-[#9ED14A]/78 border border-white/80 shadow-[0_8px_18px_-6px_rgba(132,184,52,0.52),inset_0_2px_0_rgba(255,255,255,0.92),inset_0_0_10px_rgba(255,255,255,0.28)]"
                   />
                 )}
                 <span className="relative z-10 flex items-center justify-center">

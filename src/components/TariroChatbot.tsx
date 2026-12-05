@@ -298,7 +298,7 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
           aria-label="Open TARIRO AI Agricultural Assistant"
           className="fixed bottom-[calc(5.15rem+env(safe-area-inset-bottom,0px))] left-3 md:left-auto md:bottom-6 md:right-6 z-40 group flex items-center gap-2 pl-2 pr-3.5 py-1.5 sm:pl-2.5 sm:pr-4 sm:py-2 rounded-full fb-floating-capsule hover:scale-[1.03] active:scale-95 transition-transform cursor-pointer"
         >
-          <span className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-white/55 via-[#B7E36D]/28 to-[#B7E36D]/18 dark:from-white/16 dark:to-[#B7E36D]/14 border border-white/80 dark:border-[#B7E36D]/55 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.85),0_4px_10px_-4px_rgba(132,184,52,0.4)] shrink-0">
+          <span className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-b from-white/30 via-[#B7E36D]/20 to-[#B7E36D]/10 dark:from-white/10 dark:to-[#B7E36D]/10 border border-white/75 dark:border-[#B7E36D]/45 shadow-[inset_0_1.5px_0_rgba(255,255,255,0.85),0_4px_10px_-4px_rgba(132,184,52,0.35)] shrink-0">
             <TariroCrestIcon className="w-4 h-4 sm:w-5 sm:h-5" />
           </span>
           <div className="text-left leading-tight">
