@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
 import { ThemeToggle } from './ThemeToggle';
+import { LiquidGlassOverlay } from './LiquidGlassOverlay';
 
 export interface SidebarNavItem {
   id: string;
@@ -214,23 +215,24 @@ export const LiquidGlassSidebar: React.FC<LiquidGlassSidebarProps> = ({
         </div>
       </aside>
 
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-50 lg:hidden bg-slate-900/45 dark:bg-black/70 backdrop-blur-sm flex"
-          onClick={onCloseMobile}
+      <LiquidGlassOverlay
+        isOpen={mobileOpen}
+        onClose={onCloseMobile}
+        variant="left-drawer"
+        backdropClassName="lg:hidden"
+        ariaLabel={brandTitle}
+      >
+        <motion.div
+          initial={prefersReducedMotion ? { opacity: 0 } : { x: -280 }}
+          animate={prefersReducedMotion ? { opacity: 1 } : { x: 0 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { x: -280 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+          onClick={(e) => e.stopPropagation()}
+          className="fb-glass-elevated w-[min(82vw,288px)] h-full rounded-r-3xl border-l-0 overflow-y-auto fb-scroll-contain"
         >
-          <motion.div
-            initial={{ x: -280 }}
-            animate={{ x: 0 }}
-            exit={{ x: -280 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-            onClick={(e) => e.stopPropagation()}
-            className="fb-glass-elevated w-[min(82vw,288px)] h-full rounded-r-3xl border-l-0 overflow-y-auto"
-          >
-            {renderSidebarBody(true)}
-          </motion.div>
-        </div>
-      )}
+          {renderSidebarBody(true)}
+        </motion.div>
+      </LiquidGlassOverlay>
     </>
   );
 };

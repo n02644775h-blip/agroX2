@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Order } from '../types';
-import { LiquidGlassButton, LiquidGlassCard } from './glass';
+import { LiquidGlassButton, LiquidGlassCard, LiquidGlassOverlay } from './glass';
 import { CheckCircle2, ArrowRight, Home, ShoppingBag, Truck, Store, Clock } from 'lucide-react';
 
 interface OrderConfirmationModalProps {
@@ -92,17 +92,19 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
   const grandTotal = orders.reduce((sum, o) => sum + o.totalAmount, 0);
 
   return (
-    <motion.div
+    <LiquidGlassOverlay
       id="order-confirmation-overlay"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xl flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+      isOpen={true}
+      variant="center"
+      closeOnBackdropClick={false}
+      closeOnEscape={false}
+      ariaLabel="Order Confirmation"
     >
       <motion.div
         initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 16 }}
         animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-        className="w-full max-w-lg my-2 sm:my-4"
+        transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full max-w-lg my-2 sm:my-4 max-h-[92dvh] overflow-y-auto fb-scroll-contain rounded-3xl"
       >
         <LiquidGlassCard
           id="order-confirmation-card"
@@ -218,6 +220,6 @@ export const OrderConfirmationModal: React.FC<OrderConfirmationModalProps> = ({
           </div>
         </LiquidGlassCard>
       </motion.div>
-    </motion.div>
+    </LiquidGlassOverlay>
   );
 };

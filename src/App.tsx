@@ -606,7 +606,7 @@ export function App() {
       isAndroidView={isAndroidView}
       setIsAndroidView={setIsAndroidView}
     >
-      <div className="min-h-screen bg-[#F1F3F6] dark:bg-[#101114] text-[#16181D] dark:text-[#F5F5F7] flex flex-col selection:bg-[#B7E36D] selection:text-[#16181D] pb-[calc(5.4rem+env(safe-area-inset-bottom,0px))] md:pb-0 relative overflow-x-clip transition-colors">
+      <div id="fb-main-shell" className="min-h-screen bg-[#F1F3F6] dark:bg-[#101114] text-[#16181D] dark:text-[#F5F5F7] flex flex-col selection:bg-[#B7E36D] selection:text-[#16181D] pb-[calc(5.4rem+env(safe-area-inset-bottom,0px))] md:pb-0 relative overflow-x-clip transition-colors">
         <LiquidGlassDefs />
 
         {/* Browser Cookie & Storage Access Authorization Banner */}

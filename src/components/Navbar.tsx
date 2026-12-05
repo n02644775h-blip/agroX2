@@ -1,9 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { isSellerRole } from '../types';
-import { ThemeToggle } from './glass';
+import { ThemeToggle, LiquidGlassOverlay } from './glass';
 import {
   ShoppingBag,
   MessageSquare,
@@ -62,7 +62,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [localSearch, setLocalSearch] = useState(searchQuery);
   const [activeAnchor, setActiveAnchor] = useState<string>('marketplace');
-  const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const [dropdownAnchor, setDropdownAnchor] = useState<{ top: number; right: number }>({ top: 64, right: 16 });
+  const [mobileDrawerTop, setMobileDrawerTop] = useState<number>(56);
+  const headerRef = useRef<HTMLElement | null>(null);
+  const userMenuBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     setLocalSearch(searchQuery);
@@ -77,14 +80,31 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, [currentView]);
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setUserDropdownOpen(false);
+    if (!userDropdownOpen) return;
+    const updateAnchor = () => {
+      const rect = userMenuBtnRef.current?.getBoundingClientRect();
+      if (rect) {
+        setDropdownAnchor({
+          top: Math.round(rect.bottom + 10),
+          right: Math.max(12, Math.round(window.innerWidth - rect.right))
+        });
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+    updateAnchor();
+    window.addEventListener('resize', updateAnchor);
+    return () => window.removeEventListener('resize', updateAnchor);
+  }, [userDropdownOpen]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const updateTop = () => {
+      const rect = headerRef.current?.getBoundingClientRect();
+      setMobileDrawerTop(rect ? Math.max(0, Math.round(rect.bottom)) : 56);
+    };
+    updateTop();
+    window.addEventListener('resize', updateTop);
+    return () => window.removeEventListener('resize', updateTop);
+  }, [mobileMenuOpen]);
 
   const handleNav = (view: string, data?: any) => {
     setActiveAnchor(view);
@@ -136,7 +156,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     ) : null;
 
   return (
-    <header className="sticky top-0 z-40 fb-glass-nav border-b transition-colors">
+    <header ref={headerRef} className="sticky top-0 z-40 fb-glass-nav border-b transition-colors">
       <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4">
           {/* Left: FarmBridge Brand Mark */}
@@ -356,8 +376,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {user ? (
-              <div ref={dropdownRef} className="relative pl-1 sm:pl-2 border-l border-slate-900/10 dark:border-white/10">
+              <div className="relative pl-1 sm:pl-2 border-l border-slate-900/10 dark:border-white/10">
                 <button
+                  ref={userMenuBtnRef}
                   type="button"
                   id="navbar-user-menu-btn"
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
@@ -388,16 +409,23 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <ChevronDown className="w-3.5 h-3.5 text-[#68717C] dark:text-[#8B929C] hidden sm:block" />
                 </button>
 
-                <AnimatePresence>
-                  {userDropdownOpen && (
-                    <motion.div
-                      id="user-dropdown-menu"
-                      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
-                      animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-                      exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute right-0 mt-2.5 w-64 max-w-[calc(100vw-1.5rem)] fb-glass-elevated rounded-2xl py-2 z-50 origin-top-right"
-                    >
+                <LiquidGlassOverlay
+                  isOpen={userDropdownOpen}
+                  onClose={() => setUserDropdownOpen(false)}
+                  variant="custom"
+                  role="menu"
+                  ariaLabel="Account menu"
+                >
+                  <motion.div
+                    id="user-dropdown-menu"
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
+                    animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
+                    transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    style={{ top: dropdownAnchor.top, right: dropdownAnchor.right }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="fixed w-64 max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-5.5rem)] overflow-y-auto fb-scroll-contain fb-glass-elevated rounded-2xl py-2 origin-top-right"
+                  >
                     <div className="px-4 py-2.5 border-b border-slate-900/8 dark:border-white/10">
                       <div className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs truncate">
                         {user.name}
@@ -533,8 +561,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </button>
                     </div>
                   </motion.div>
-                )}
-              </AnimatePresence>
+                </LiquidGlassOverlay>
               </div>
             ) : (
               <div className="flex items-center gap-1.5 sm:gap-2 pl-1 sm:pl-2 border-l border-slate-900/10 dark:border-white/10">
@@ -599,17 +626,37 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
 
       {/* Mobile & Tablet Liquid Glass Navigation Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            id="mobile-menu-drawer"
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.18 }}
-            className="lg:hidden fb-glass-elevated border-x-0 border-b-0 rounded-b-3xl px-3.5 pt-3 pb-6 space-y-3 max-h-[calc(100dvh-3.5rem)] overflow-y-auto"
-          >
-            <div className="grid grid-cols-2 gap-2">
+      <LiquidGlassOverlay
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        variant="custom"
+        backdropClassName="lg:hidden"
+        ariaLabel="Mobile navigation menu"
+      >
+        <motion.div
+          id="mobile-menu-drawer"
+          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+          style={{ top: mobileDrawerTop }}
+          onClick={(e) => e.stopPropagation()}
+          className="fixed inset-x-0 fb-glass-elevated border-x-0 border-t-0 rounded-b-3xl px-3.5 pt-2.5 pb-6 space-y-3 max-h-[calc(100dvh-3.75rem)] overflow-y-auto fb-scroll-contain"
+        >
+          <div className="flex items-center justify-between px-1 pb-1 border-b border-slate-900/8 dark:border-white/10">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#525B66] dark:text-[#A1A1AA]">
+              Navigation
+            </span>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close navigation menu"
+              className="fb-icon-glass p-1.5 rounded-full text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+          <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => handleNav('marketplace')}
@@ -750,9 +797,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               </div>
               <ThemeToggle />
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </motion.div>
+      </LiquidGlassOverlay>
     </header>
   );
 };

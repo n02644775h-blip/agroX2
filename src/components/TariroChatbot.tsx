@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
+import { LiquidGlassOverlay } from './glass';
 import {
   TariroChatMessage,
   TariroLanguage,
@@ -313,18 +314,21 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
       )}
 
       {/* Floating Popup Liquid Glass Chat Window */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id="tariro-chat-popup"
-            role="dialog"
-            aria-label="TARIRO Agricultural Knowledge Assistant"
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
-            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-            className="fixed inset-x-2.5 bottom-[calc(5.05rem+env(safe-area-inset-bottom,0px))] sm:inset-x-auto sm:right-6 md:bottom-6 z-50 sm:w-[420px] max-w-[calc(100vw-1.25rem)] sm:max-w-[440px] h-[min(74dvh,560px)] sm:h-[610px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[82dvh] flex flex-col rounded-[28px] sm:rounded-3xl overflow-hidden fb-glass-elevated origin-bottom-right"
-          >
+      <LiquidGlassOverlay
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        variant="custom"
+        ariaLabel="TARIRO Agricultural Knowledge Assistant"
+      >
+        <motion.div
+          id="tariro-chat-popup"
+          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
+          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+          onClick={(e) => e.stopPropagation()}
+          className="fixed inset-x-2.5 bottom-[calc(5.05rem+env(safe-area-inset-bottom,0px))] sm:inset-x-auto sm:right-6 md:bottom-6 sm:w-[420px] max-w-[calc(100vw-1.25rem)] sm:max-w-[440px] h-[min(74dvh,560px)] sm:h-[610px] max-h-[calc(100dvh-6.5rem)] sm:max-h-[82dvh] flex flex-col rounded-[28px] sm:rounded-3xl overflow-hidden fb-glass-elevated origin-bottom-right"
+        >
             {/* Header */}
             <div className="px-3.5 py-2.5 sm:px-4 sm:py-3.5 bg-gradient-to-b from-white/55 to-white/15 dark:from-white/6 dark:to-transparent border-b border-slate-900/8 dark:border-white/10 shrink-0 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
@@ -395,7 +399,7 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
             </div>
 
             {/* Chat Thread */}
-            <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5 bg-slate-900/[0.025] dark:bg-black/24">
+            <div className="flex-1 overflow-y-auto fb-scroll-contain p-3.5 space-y-3.5 bg-slate-900/[0.025] dark:bg-black/24">
               {messages.map((msg) => {
                 const isUser = msg.role === 'user';
                 return (
@@ -655,8 +659,7 @@ export const TariroChatbot: React.FC<TariroChatbotProps> = ({ onSelectProductByI
             </button>
           </form>
         </motion.div>
-        )}
-      </AnimatePresence>
+      </LiquidGlassOverlay>
     </>
   );
 };

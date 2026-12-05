@@ -141,7 +141,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
         )}
 
         {/* List */}
-        <div className="overflow-y-auto p-3 flex-1 space-y-2">
+        <div className="overflow-y-auto fb-scroll-contain p-3 flex-1 space-y-2">
           {notifications.length === 0 ? (
             <div className="p-12 text-center text-xs text-[#68717C] dark:text-[#8B929C] space-y-2">
               <Bell className="w-8 h-8 text-[#68717C]/50 dark:text-[#8B929C]/50 mx-auto" />

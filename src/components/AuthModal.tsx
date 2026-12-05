@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useAuth } from '../context/AuthContext';
 import { DEMO_PASSWORD, DEMO_USERNAME, isDemoCredentials } from '../demo/demoConfig';
 import { UserRole, isSellerRole } from '../types';
+import { LiquidGlassOverlay } from './glass';
 import meadowBackdropImg from '../assets/images/meadow_hills_backdrop_1794742070903.jpg';
 import basketProduceImg from '../assets/images/signup_vegetable_basket_1794742072176.jpg';
 import {
@@ -208,9 +209,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
     'w-full pl-10 pr-10 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-white/12 border border-white/25 text-white placeholder:text-white/60 text-base sm:text-sm backdrop-blur-md focus:outline-none focus:bg-white/18 focus:border-[#B7E36D] focus:ring-2 focus:ring-[#B7E36D]/30 transition-all';
 
   return (
-    <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-lg flex items-end sm:items-center justify-center p-0 sm:p-6"
-      onClick={onClose}
+    <LiquidGlassOverlay
+      isOpen={true}
+      onClose={onClose}
+      variant="modal"
+      backdropClassName="sm:p-6"
+      ariaLabel={mode === 'register' ? 'Create Account' : mode === 'forgot_password' ? 'Reset Password' : 'Login'}
     >
       {mode === 'register' ? (
         /* REGISTER SPLIT OBSIDIAN LIQUID GLASS LAYOUT */
@@ -218,9 +222,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
           id="auth-dialog"
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-4xl rounded-t-3xl sm:rounded-[32px] overflow-y-auto md:overflow-hidden shadow-[0_32px_90px_-16px_rgba(0,0,0,0.85)] border border-white/20 bg-[#101114] flex flex-col md:grid md:grid-cols-12 max-h-[94dvh]"
+          className="relative w-full max-w-4xl rounded-t-3xl sm:rounded-[32px] overflow-y-auto md:overflow-hidden fb-scroll-contain shadow-[0_32px_90px_-16px_rgba(0,0,0,0.85)] border border-white/20 bg-[#101114] flex flex-col md:grid md:grid-cols-12 max-h-[94dvh]"
         >
           {/* Close Button */}
           <button
@@ -267,7 +271,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
           </div>
 
           {/* Right Obsidian Frosted Signup Form Pane */}
-          <div className="md:col-span-7 relative p-3.5 sm:p-7 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-7 overflow-y-visible md:overflow-y-auto md:max-h-[94dvh] bg-[#181A1E] text-[#F5F5F7]">
+          <div className="md:col-span-7 relative p-3.5 sm:p-7 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-7 overflow-y-visible md:overflow-y-auto fb-scroll-contain md:max-h-[94dvh] bg-[#181A1E] text-[#F5F5F7]">
             <div className="max-w-md mx-auto space-y-3.5 sm:space-y-4">
               <div className="text-center md:text-left pr-6">
                 <h3 className="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
@@ -506,9 +510,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
           id="auth-dialog"
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
           animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
-          transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-md rounded-t-3xl sm:rounded-[34px] overflow-hidden shadow-[0_36px_96px_-18px_rgba(0,0,0,0.85)] border border-white/25 min-h-0 sm:min-h-[540px] flex items-center justify-center p-3 sm:p-7 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-7"
+          className="relative w-full max-w-md rounded-t-3xl sm:rounded-[34px] overflow-y-auto fb-scroll-contain max-h-[94dvh] shadow-[0_36px_96px_-18px_rgba(0,0,0,0.85)] border border-white/25 min-h-0 sm:min-h-[540px] flex items-center justify-center p-3 sm:p-7 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] sm:pb-7"
         >
           {/* Full Meadow Landscape Backdrop inside Auth Stage */}
           <img
@@ -716,6 +720,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({ initialMode = 'login', onC
           </div>
         </motion.div>
       )}
-    </div>
+    </LiquidGlassOverlay>
   );
 };

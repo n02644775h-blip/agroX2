@@ -1,7 +1,7 @@
 import React from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useCart, DELIVERY_FLAT_FEE } from '../context/CartContext';
-import { LiquidGlassButton } from './glass';
+import { LiquidGlassButton, LiquidGlassOverlay } from './glass';
 import {
   X,
   ShoppingBag,
@@ -33,28 +33,22 @@ export const CartDrawer: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          id="shopping-cart-drawer-backdrop"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
-          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-md flex justify-end"
-          onClick={closeCart}
-        >
-          <motion.aside
-            id="shopping-cart-drawer"
-            role="dialog"
-            aria-label="Shopping Cart"
-            initial={prefersReducedMotion ? { opacity: 0 } : { x: 420 }}
-            animate={prefersReducedMotion ? { opacity: 1 } : { x: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { x: 420 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-            className="fb-glass-elevated w-full max-w-md h-full rounded-l-3xl border-r-0 flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
+    <LiquidGlassOverlay
+      id="shopping-cart-drawer-backdrop"
+      isOpen={isOpen}
+      onClose={closeCart}
+      variant="right-drawer"
+      ariaLabel="Shopping Cart"
+    >
+      <motion.aside
+        id="shopping-cart-drawer"
+        initial={prefersReducedMotion ? { opacity: 0 } : { x: 420 }}
+        animate={prefersReducedMotion ? { opacity: 1 } : { x: 0 }}
+        exit={prefersReducedMotion ? { opacity: 0 } : { x: 420 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="fb-glass-elevated w-full max-w-md h-full rounded-l-3xl border-r-0 flex flex-col"
+        onClick={(e) => e.stopPropagation()}
+      >
             {/* Header */}
             <div className="px-4 py-3 sm:px-5 sm:py-4 border-b border-slate-900/8 dark:border-white/10 flex items-center justify-between bg-gradient-to-b from-white/55 to-white/15 dark:from-white/6 dark:to-transparent">
               <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -115,7 +109,7 @@ export const CartDrawer: React.FC = () => {
             )}
 
             {/* Cart Items List */}
-            <div className="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
+            <div className="flex-1 overflow-y-auto fb-scroll-contain p-3.5 sm:p-5 space-y-2.5 sm:space-y-3">
               {items.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-10 px-4">
                   <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl sm:rounded-3xl bg-slate-100 dark:bg-white/8 border border-slate-900/8 dark:border-white/12 flex items-center justify-center mb-3 sm:mb-4">
@@ -246,8 +240,6 @@ export const CartDrawer: React.FC = () => {
               </div>
             )}
           </motion.aside>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    </LiquidGlassOverlay>
   );
 };

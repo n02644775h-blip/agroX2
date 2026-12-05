@@ -1,7 +1,7 @@
 {
-  "totalQueries": 30,
+  "totalQueries": 31,
   "languageBreakdown": {
-    "en": 26,
+    "en": 27,
     "sn": 2,
     "nd": 2
   },
@@ -21,7 +21,7 @@
     "Wheat Production": 1,
     "Agricultural Pests and Diseases": 2,
     "Conservation Agriculture": 1,
-    "Maize Production": 2
+    "Maize Production": 3
   },
   "feedback": [],
   "unansweredQuestions": [

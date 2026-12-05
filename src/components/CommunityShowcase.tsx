@@ -7,7 +7,7 @@ import {
   incrementFirebasePostQuote
 } from '../services/firebasePosts';
 import { MediaPost } from '../types';
-import { LiquidGlassCard, LiquidGlassButton } from './glass';
+import { LiquidGlassCard, LiquidGlassButton, LiquidGlassOverlay } from './glass';
 import {
   ChevronLeft,
   ChevronRight,
@@ -517,13 +517,16 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
       )}
 
       {/* Full-View Post Detail Modal */}
-      {modalPost && (
-        <div
-          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-6"
-          onClick={() => setModalPost(null)}
-        >
+      <LiquidGlassOverlay
+        isOpen={Boolean(modalPost)}
+        onClose={() => setModalPost(null)}
+        variant="modal"
+        backdropClassName="sm:p-6"
+        ariaLabel={modalPost?.caption || 'Community Post Details'}
+      >
+        {modalPost && (
           <div
-            className={`bg-white/95 dark:bg-[#181A1E]/95 backdrop-blur-2xl rounded-t-3xl sm:rounded-3xl w-full overflow-hidden shadow-2xl grid grid-cols-1 max-h-[92dvh] border border-slate-900/10 dark:border-white/15 ${
+            className={`fb-glass-elevated rounded-t-3xl sm:rounded-3xl w-full overflow-hidden grid grid-cols-1 max-h-[92dvh] ${
               modalPost.media.length > 0 ? 'max-w-4xl md:grid-cols-2' : 'max-w-xl'
             }`}
             onClick={e => e.stopPropagation()}
@@ -583,7 +586,7 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
               </div>
             )}
 
-            <div className="p-4 sm:p-6 flex flex-col justify-between overflow-y-auto space-y-3.5 sm:space-y-4">
+            <div className="p-4 sm:p-6 flex flex-col justify-between overflow-y-auto fb-scroll-contain space-y-3.5 sm:space-y-4">
               <div className="space-y-3 sm:space-y-4">
                 <div className="flex items-start justify-between gap-3 border-b border-slate-900/10 dark:border-white/10 pb-3">
                   <button
@@ -720,8 +723,8 @@ export const CommunityShowcase: React.FC<CommunityShowcaseProps> = ({
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </LiquidGlassOverlay>
     </section>
   );
 };
