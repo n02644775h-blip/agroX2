@@ -19,6 +19,9 @@ interface LiquidGlassOverlayProps {
   closeOnEscape?: boolean;
   lockScroll?: boolean;
   trapFocus?: boolean;
+  withBackdrop?: boolean;
+  transient?: boolean;
+  exclusiveGroup?: string;
   backdropClassName?: string;
   backdropStyle?: React.CSSProperties;
   ariaLabel?: string;
@@ -44,6 +47,9 @@ export const LiquidGlassOverlay: React.FC<LiquidGlassOverlayProps> = ({
   closeOnEscape = true,
   lockScroll = true,
   trapFocus = true,
+  withBackdrop = true,
+  transient = false,
+  exclusiveGroup,
   backdropClassName = '',
   backdropStyle,
   ariaLabel,
@@ -59,12 +65,17 @@ export const LiquidGlassOverlay: React.FC<LiquidGlassOverlayProps> = ({
     setMounted(true);
   }, []);
 
-  const { zIndex } = useOverlayLock({
+  const { zIndex, isTopmost } = useOverlayLock({
     isOpen,
     onClose,
     closeOnEscape,
+    closeOnBackdropClick,
     lockScroll,
     trapFocus,
+    withBackdrop,
+    transient,
+    exclusiveGroup,
+    backdropClassName,
     containerRef
   });
 
@@ -91,11 +102,11 @@ export const LiquidGlassOverlay: React.FC<LiquidGlassOverlayProps> = ({
           transition={{ duration: transitionDuration, ease: [0.22, 1, 0.36, 1] }}
           style={{ zIndex, ...backdropStyle }}
           onClick={(e) => {
-            if (e.target === e.currentTarget && closeOnBackdropClick) {
+            if (isTopmost && e.target === e.currentTarget && closeOnBackdropClick) {
               onClose?.();
             }
           }}
-          className={`fixed inset-0 flex outline-none fb-overlay-backdrop touch-none overscroll-none ${VARIANT_WRAPPER_CLASS[variant]} ${backdropClassName}`}
+          className={`fixed inset-0 flex outline-none bg-transparent touch-none overscroll-none ${VARIANT_WRAPPER_CLASS[variant]} ${backdropClassName}`}
         >
           {children}
         </motion.div>

@@ -9,7 +9,7 @@ import {
   deleteFirebaseAnnouncement
 } from '../services/firebaseAnnouncements';
 import { Announcement } from '../types';
-import { LiquidGlassCard, LiquidGlassButton } from './glass';
+import { LiquidGlassCard, LiquidGlassButton, LiquidGlassModal } from './glass';
 import {
   Megaphone,
   Send,
@@ -259,132 +259,128 @@ export const PublicAnnouncementsChat: React.FC<PublicAnnouncementsChatProps> = (
           </div>
         </div>
 
-        {/* Admin Post Composer Drawer */}
-        {isAdmin && showAdminComposer && (
-          <div className="p-4 bg-[#E8ECF1]/75 dark:bg-[#181A1E]/90 backdrop-blur-md border-b border-slate-900/10 dark:border-white/10">
-            <div className="max-w-4xl mx-auto space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-[#16181D] dark:text-[#F5F5F7] font-bold text-xs uppercase tracking-wider">
-                  <ShieldCheck className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
-                  <span>Admin Announcement Creator</span>
+        {/* Admin Post Composer Modal */}
+        <LiquidGlassModal
+          id="admin-announcement-composer-modal"
+          isOpen={isAdmin && showAdminComposer}
+          onClose={() => setShowAdminComposer(false)}
+          title="Admin Announcement Creator"
+          subtitle={`Posting as ${user?.name || 'Administrator'}`}
+          icon={<ShieldCheck className="w-4 h-4" />}
+          maxWidthClass="max-w-2xl"
+        >
+          <div className="p-4 sm:p-6 space-y-3.5">
+            {postSuccessMessage && (
+              <div className="p-2.5 rounded-xl bg-[#B7E36D]/20 border border-[#38765A]/30 dark:border-[#B7E36D]/40 text-[#16181D] dark:text-[#F5F5F7] text-xs font-semibold flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
+                <span>Announcement broadcasted successfully to all Buyer and Farmer feeds.</span>
+              </div>
+            )}
+
+            {postErrorMessage && (
+              <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+                {postErrorMessage}
+              </div>
+            )}
+
+            <form onSubmit={handleSendAnnouncement} className="space-y-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="sm:col-span-2">
+                  <input
+                    id="admin-ann-title-input"
+                    type="text"
+                    value={titleInput}
+                    onChange={e => setTitleInput(e.target.value)}
+                    placeholder="Announcement Headline"
+                    className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs font-semibold"
+                    required
+                  />
                 </div>
-                <span className="text-[11px] text-[#525B66] dark:text-[#A1A1AA]">
-                  Posting as <strong>{user?.name}</strong> (Administrator)
-                </span>
+
+                <div>
+                  <select
+                    id="admin-ann-category-select"
+                    value={categoryInput}
+                    onChange={e => setCategoryInput(e.target.value as any)}
+                    className="fb-input w-full px-3 py-2.5 rounded-xl text-base sm:text-xs font-medium"
+                  >
+                    <option value="general">Category: General</option>
+                    <option value="platform">Category: Platform Updates</option>
+                    <option value="logistics">Category: Logistics &amp; Transport</option>
+                    <option value="subsidy">Category: Subsidies &amp; Aid</option>
+                    <option value="weather">Category: Weather Advisory</option>
+                    <option value="market_update">Category: Market &amp; Prices</option>
+                  </select>
+                </div>
               </div>
 
-              {postSuccessMessage && (
-                <div className="p-2.5 rounded-xl bg-[#B7E36D]/20 border border-[#38765A]/30 dark:border-[#B7E36D]/40 text-[#16181D] dark:text-[#F5F5F7] text-xs font-semibold flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#38765A] dark:text-[#B7E36D]" />
-                  <span>Announcement broadcasted successfully to all Buyer and Farmer feeds.</span>
-                </div>
-              )}
+              <textarea
+                id="admin-ann-content-input"
+                rows={4}
+                value={messageInput}
+                onChange={e => setMessageInput(e.target.value)}
+                placeholder="Type the full announcement details here for buyers and farmers to read..."
+                className="fb-input w-full px-3.5 py-2.5 rounded-xl text-base sm:text-xs"
+                required
+              />
 
-              {postErrorMessage && (
-                <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold">
-                  {postErrorMessage}
-                </div>
-              )}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-900/8 dark:border-white/10">
+                <div className="flex flex-wrap items-center gap-3">
+                  <select
+                    value={priorityInput}
+                    onChange={e => setPriorityInput(e.target.value as any)}
+                    className="fb-input px-2.5 py-2 rounded-xl text-base sm:text-xs"
+                  >
+                    <option value="normal">Priority: Normal</option>
+                    <option value="urgent">Priority: Urgent Alert</option>
+                  </select>
 
-              <form onSubmit={handleSendAnnouncement} className="space-y-3">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="sm:col-span-2">
+                  <select
+                    value={targetAudience}
+                    onChange={e => setTargetAudience(e.target.value as any)}
+                    className="fb-input px-2.5 py-2 rounded-xl text-base sm:text-xs"
+                  >
+                    <option value="all">Audience: All Accounts</option>
+                    <option value="farmers">Audience: Farmers Only</option>
+                    <option value="buyers">Audience: Buyers Only</option>
+                  </select>
+
+                  <label className="flex items-center gap-1.5 text-xs text-[#16181D] dark:text-[#F5F5F7] cursor-pointer select-none">
                     <input
-                      id="admin-ann-title-input"
-                      type="text"
-                      value={titleInput}
-                      onChange={e => setTitleInput(e.target.value)}
-                      placeholder="Announcement Headline"
-                      className="fb-input w-full px-3.5 py-2 rounded-xl text-base sm:text-xs font-semibold"
-                      required
+                      type="checkbox"
+                      checked={pinInput}
+                      onChange={e => setPinInput(e.target.checked)}
+                      className="rounded border-slate-900/25 dark:border-white/25 accent-[#38765A] dark:accent-[#B7E36D]"
                     />
-                  </div>
-
-                  <div>
-                    <select
-                      id="admin-ann-category-select"
-                      value={categoryInput}
-                      onChange={e => setCategoryInput(e.target.value as any)}
-                      className="fb-input w-full px-3 py-2 rounded-xl text-base sm:text-xs font-medium"
-                    >
-                      <option value="general">Category: General</option>
-                      <option value="platform">Category: Platform Updates</option>
-                      <option value="logistics">Category: Logistics & Transport</option>
-                      <option value="subsidy">Category: Subsidies & Aid</option>
-                      <option value="weather">Category: Weather Advisory</option>
-                      <option value="market_update">Category: Market & Prices</option>
-                    </select>
-                  </div>
+                    <Pin className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
+                    <span>Pin to top of channel</span>
+                  </label>
                 </div>
 
-                <textarea
-                  id="admin-ann-content-input"
-                  rows={3}
-                  value={messageInput}
-                  onChange={e => setMessageInput(e.target.value)}
-                  placeholder="Type the full announcement details here for buyers and farmers to read..."
-                  className="fb-input w-full px-3.5 py-2 rounded-xl text-base sm:text-xs"
-                  required
-                />
-
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <select
-                      value={priorityInput}
-                      onChange={e => setPriorityInput(e.target.value as any)}
-                      className="fb-input px-2.5 py-1.5 rounded-xl text-base sm:text-xs"
-                    >
-                      <option value="normal">Priority: Normal</option>
-                      <option value="urgent">Priority: Urgent Alert</option>
-                    </select>
-
-                    <select
-                      value={targetAudience}
-                      onChange={e => setTargetAudience(e.target.value as any)}
-                      className="fb-input px-2.5 py-1.5 rounded-xl text-base sm:text-xs"
-                    >
-                      <option value="all">Audience: All Accounts</option>
-                      <option value="farmers">Audience: Farmers Only</option>
-                      <option value="buyers">Audience: Buyers Only</option>
-                    </select>
-
-                    <label className="flex items-center gap-1.5 text-xs text-[#16181D] dark:text-[#F5F5F7] cursor-pointer select-none">
-                      <input
-                        type="checkbox"
-                        checked={pinInput}
-                        onChange={e => setPinInput(e.target.checked)}
-                        className="rounded border-slate-900/25 dark:border-white/25 accent-[#38765A] dark:accent-[#B7E36D]"
-                      />
-                      <Pin className="w-3.5 h-3.5 text-[#38765A] dark:text-[#B7E36D]" />
-                      <span>Pin to top of channel</span>
-                    </label>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <LiquidGlassButton
-                      type="button"
-                      variant="light"
-                      size="xs"
-                      onClick={() => setShowAdminComposer(false)}
-                    >
-                      Cancel
-                    </LiquidGlassButton>
-                    <LiquidGlassButton
-                      id="submit-announcement-post-btn"
-                      type="submit"
-                      variant="lime"
-                      size="xs"
-                      disabled={isSending || !messageInput.trim() || !titleInput.trim()}
-                    >
-                      <Send className="w-3.5 h-3.5" />
-                      <span>{isSending ? 'Broadcasting...' : 'Broadcast to Channel'}</span>
-                    </LiquidGlassButton>
-                  </div>
+                <div className="flex items-center gap-2 ml-auto">
+                  <LiquidGlassButton
+                    type="button"
+                    variant="light"
+                    size="sm"
+                    onClick={() => setShowAdminComposer(false)}
+                  >
+                    Cancel
+                  </LiquidGlassButton>
+                  <LiquidGlassButton
+                    id="submit-announcement-post-btn"
+                    type="submit"
+                    variant="lime"
+                    size="sm"
+                    disabled={isSending || !messageInput.trim() || !titleInput.trim()}
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    <span>{isSending ? 'Broadcasting...' : 'Broadcast to Channel'}</span>
+                  </LiquidGlassButton>
                 </div>
-              </form>
-            </div>
+              </div>
+            </form>
           </div>
-        )}
+        </LiquidGlassModal>
 
         {/* Filter and Channel Selector Tabs */}
         <div className="p-2.5 sm:p-3 bg-white/70 dark:bg-[#181A1E]/80 border-b border-slate-900/10 dark:border-white/10 flex flex-col lg:flex-row items-center justify-between gap-2 sm:gap-3 shrink-0">

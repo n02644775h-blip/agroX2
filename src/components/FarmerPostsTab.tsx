@@ -12,7 +12,7 @@ import {
   deleteFirebaseStorageFile
 } from '../services/firebaseStorage';
 import { MediaPost, MediaPostItem, Product, ProductUnit, User } from '../types';
-import { LiquidGlassCard, LiquidGlassButton } from './glass';
+import { LiquidGlassCard, LiquidGlassButton, LiquidGlassModal } from './glass';
 import {
   ImagePlus,
   Video,
@@ -637,25 +637,21 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
         </div>
       )}
 
-      {/* Create / Edit Post Drawer */}
-      {isFormOpen && (
-        <LiquidGlassCard variant="light" className="p-3.5 sm:p-6 border border-[#38765A]/25 dark:border-[#B7E36D]/30">
+      {/* Create / Edit Post Modal */}
+      <LiquidGlassModal
+        id="farmer-showcase-post-modal"
+        isOpen={isFormOpen}
+        onClose={() => {
+          setIsFormOpen(false);
+          resetForm(true);
+        }}
+        title={editingPost ? 'Edit Showcase Post' : 'New Farm Showcase Post'}
+        subtitle="Share harvest photos, farm videos, and pricing updates"
+        icon={<ImagePlus className="w-4 h-4" />}
+        maxWidthClass="max-w-2xl"
+      >
+        <div className="p-4 sm:p-6">
           <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-            <div className="flex items-center justify-between border-b border-slate-900/8 dark:border-white/10 pb-3">
-              <h3 className="font-extrabold text-[#16181D] dark:text-[#F5F5F7] text-base">
-                {editingPost ? 'Edit Showcase Post' : 'New Farm Showcase Post'}
-              </h3>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsFormOpen(false);
-                  resetForm(true);
-                }}
-                className="p-1.5 rounded-xl text-[#525B66] dark:text-[#A1A1AA] hover:text-[#16181D] dark:hover:text-white hover:bg-slate-900/6 dark:hover:bg-white/10 cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
 
             {errorMsg && (
               <div className="p-3 rounded-xl bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-semibold flex items-center gap-2">
@@ -1008,8 +1004,8 @@ export const FarmerPostsTab: React.FC<FarmerPostsTabProps> = ({ user, products }
               </LiquidGlassButton>
             </div>
           </form>
-        </LiquidGlassCard>
-      )}
+        </div>
+      </LiquidGlassModal>
 
       {/* Existing Posts List */}
       {loading ? (

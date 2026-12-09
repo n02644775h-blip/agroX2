@@ -18,7 +18,7 @@ import { User, Product, Review, MediaPost } from '../types';
 import { ProductCard } from './ProductCard';
 import { FarmerProfileModal } from './FarmerProfileModal';
 import { FarmerPostsTab } from './FarmerPostsTab';
-import { LiquidGlassCard, LiquidGlassButton } from './glass';
+import { LiquidGlassCard, LiquidGlassButton, LiquidGlassOverlay } from './glass';
 import heroPanoramaImg from '../assets/images/hero_farmland_sunrise_1794742072298.jpg';
 import {
   MapPin,
@@ -35,7 +35,9 @@ import {
   MessageSquareQuote,
   Tag,
   Sparkles,
-  Sprout
+  Sprout,
+  X,
+  ZoomIn
 } from 'lucide-react';
 
 interface FarmProfileViewProps {
@@ -61,6 +63,7 @@ export const FarmProfileView: React.FC<FarmProfileViewProps> = ({
   const [postsLoading, setPostsLoading] = useState<boolean>(true);
   const [loading, setLoading] = useState<boolean>(true);
   const [showEditModal, setShowEditModal] = useState<boolean>(false);
+  const [previewMedia, setPreviewMedia] = useState<{ url: string; type: 'image' | 'video'; caption?: string } | null>(null);
 
   const apiPostsRef = useRef<MediaPost[]>([]);
   const fsPostsRef = useRef<MediaPost[] | null>(null);
@@ -449,23 +452,55 @@ export const FarmProfileView: React.FC<FarmProfileViewProps> = ({
                     className="overflow-hidden flex flex-col"
                   >
                     {leadMedia ? (
-                      <div className="relative aspect-[4/3] bg-[#101114]">
+                      <div className="relative aspect-[4/3] bg-[#101114] group">
                         {leadMedia.type === 'video' ? (
-                          <video
-                            src={leadMedia.url}
-                            poster={leadMedia.thumbnailUrl}
-                            controls
-                            muted
-                            playsInline
-                            preload="metadata"
-                            className="w-full h-full object-cover"
-                          />
+                          <>
+                            <video
+                              src={leadMedia.url}
+                              poster={leadMedia.thumbnailUrl}
+                              controls
+                              muted
+                              playsInline
+                              preload="metadata"
+                              className="w-full h-full object-cover"
+                            />
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setPreviewMedia({
+                                  url: leadMedia.url,
+                                  type: 'video',
+                                  caption: post.caption
+                                })
+                              }
+                              aria-label="Expand farm video"
+                              className="fb-icon-glass absolute top-2.5 right-2.5 p-2 rounded-full opacity-90 hover:opacity-100 cursor-pointer"
+                            >
+                              <ZoomIn className="w-3.5 h-3.5" />
+                            </button>
+                          </>
                         ) : (
-                          <img
-                            src={leadMedia.url}
-                            alt={post.caption}
-                            className="w-full h-full object-cover"
-                          />
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPreviewMedia({
+                                url: leadMedia.url,
+                                type: 'image',
+                                caption: post.caption
+                              })
+                            }
+                            aria-label={`Preview ${post.caption}`}
+                            className="block w-full h-full cursor-zoom-in"
+                          >
+                            <img
+                              src={leadMedia.url}
+                              alt={post.caption}
+                              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                            />
+                            <span className="fb-icon-glass absolute top-2.5 right-2.5 p-2 rounded-full opacity-85 group-hover:opacity-100">
+                              <ZoomIn className="w-3.5 h-3.5" />
+                            </span>
+                          </button>
                         )}
                         {post.price !== undefined && (
                           <span className="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-xl bg-white/95 dark:bg-[#181A1E]/95 text-[#16181D] dark:text-[#B7E36D] text-xs font-extrabold shadow-xs tabular-nums border border-slate-900/10 dark:border-white/15">
@@ -660,6 +695,53 @@ export const FarmProfileView: React.FC<FarmProfileViewProps> = ({
           }}
         />
       )}
+
+      <LiquidGlassOverlay
+        id="farm-post-media-lightbox"
+        isOpen={!!previewMedia}
+        onClose={() => setPreviewMedia(null)}
+        variant="center"
+        ariaLabel={previewMedia?.caption || 'Farm showcase media preview'}
+      >
+        {previewMedia && (
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-3xl fb-glass-elevated rounded-3xl overflow-hidden p-3 sm:p-4 space-y-3"
+          >
+            <div className="flex items-center justify-between gap-2 px-1">
+              <span className="text-xs sm:text-sm font-bold text-[#16181D] dark:text-[#F5F5F7] truncate">
+                {previewMedia.caption || 'Farm Update Preview'}
+              </span>
+              <button
+                type="button"
+                onClick={() => setPreviewMedia(null)}
+                aria-label="Close media preview"
+                className="fb-icon-glass p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden bg-black/85 flex items-center justify-center max-h-[72dvh]">
+              {previewMedia.type === 'video' ? (
+                <video
+                  src={previewMedia.url}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="w-full max-h-[72dvh] object-contain"
+                />
+              ) : (
+                <img
+                  src={previewMedia.url}
+                  alt={previewMedia.caption || 'Farm update'}
+                  className="w-full max-h-[72dvh] object-contain"
+                />
+              )}
+            </div>
+          </div>
+        )}
+      </LiquidGlassOverlay>
     </div>
   );
 };

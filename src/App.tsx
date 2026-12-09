@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from './context/AuthContext';
 import { useCart } from './context/CartContext';
+import { useOverlayContext } from './context/OverlayContext';
 import { mobileService } from './services/mobileService';
 import { LiquidGlassDefs, LiquidGlassModal, LiquidGlassButton } from './components/glass';
 import { Navbar } from './components/Navbar';
@@ -72,6 +73,9 @@ export function App() {
     clearAccountDeletionNotice
   } = useAuth();
   const { openCart, openCheckout, isCheckoutOpen, closeCheckout } = useCart();
+  const { closeTopmost, closeTransient, closeAll } = useOverlayContext();
+  const closeTopmostRef = useRef(closeTopmost);
+  closeTopmostRef.current = closeTopmost;
 
   // Navigation State with persistence across refreshes (demo isolated to sessionStorage)
   const [currentView, setCurrentView] = useState<string>(() => {
@@ -134,6 +138,7 @@ export function App() {
   const wasSignedInRef = useRef<boolean>(false);
 
   const clearProtectedSessionUi = () => {
+    closeAll();
     setSelectedProduct(null);
     setEditingProduct(null);
     setIsAddProductOpen(false);
@@ -258,15 +263,9 @@ export function App() {
     mobileService.initMobileApp();
 
     const backListener = mobileService.registerBackButton(() => {
-      if (selectedProduct) { setSelectedProduct(null); return true; }
-      if (isAddProductOpen) { setIsAddProductOpen(false); return true; }
-      if (isCheckoutOpen) { closeCheckout(); return true; }
-      if (reviewOrder) { setReviewOrder(null); return true; }
-      if (reportProduct) { setReportProduct(null); return true; }
-      if (isAuthOpen) { setIsAuthOpen(false); return true; }
-      if (isNotificationsOpen) { setIsNotificationsOpen(false); return true; }
-      if (isAdminAccessOpen) { setIsAdminAccessOpen(false); return true; }
-      if (isInstallModalOpen) { setIsInstallModalOpen(false); return true; }
+      if (closeTopmostRef.current()) {
+        return true;
+      }
 
       if (currentView !== 'marketplace') {
         setCurrentView('marketplace');
@@ -280,18 +279,7 @@ export function App() {
         (backListener as any).then((handle: any) => handle?.remove?.());
       }
     };
-  }, [
-    selectedProduct,
-    isAddProductOpen,
-    isCheckoutOpen,
-    reviewOrder,
-    reportProduct,
-    isAuthOpen,
-    isNotificationsOpen,
-    isAdminAccessOpen,
-    isInstallModalOpen,
-    currentView
-  ]);
+  }, [currentView]);
 
   const openChatWithProduct = (prod: Product) => {
     const sellerFallback: User = {
@@ -474,6 +462,7 @@ export function App() {
 
   const handleNavigate = (view: string, data?: any) => {
     mobileService.triggerHaptic('light');
+    closeTransient();
     if (!user && PROTECTED_VIEWS.has(view)) {
       setAuthMode('login');
       setIsAuthOpen(true);

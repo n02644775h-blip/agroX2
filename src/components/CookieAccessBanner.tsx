@@ -91,7 +91,7 @@ export const CookieAccessBanner: React.FC = () => {
   return (
     <div
       id="cookie-access-request-banner"
-      className="fb-glass-nav text-[#16181D] dark:text-[#F5F5F7] px-3 py-2 sm:px-4 sm:py-2.5 shadow-sm md:sticky md:top-0 z-45"
+      className="fb-glass-nav text-[#16181D] dark:text-[#F5F5F7] px-3 py-2 sm:px-4 sm:py-2.5 shadow-sm"
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3 text-xs">
         <div className="flex items-center gap-2 text-left min-w-0 flex-1">

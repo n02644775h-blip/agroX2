@@ -22,7 +22,7 @@ import { createFirebaseNotification } from '../services/firebaseNotifications';
 import { getAdLifecycle, isAdActiveNow } from '../utils/adLifecycle';
 import { ProductCard } from './ProductCard';
 import { CommunityShowcase } from './CommunityShowcase';
-import { LiquidGlassCard, LiquidGlassButton } from './glass';
+import { LiquidGlassCard, LiquidGlassButton, LiquidGlassModal } from './glass';
 import heroPanoramaImg from '../assets/images/hero_farmland_sunrise_1794742072298.jpg';
 import basketAccentImg from '../assets/images/signup_vegetable_basket_1794742072176.jpg';
 import meadowLeafImg from '../assets/images/meadow_hills_backdrop_1794742070903.jpg';
@@ -918,23 +918,17 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
           })}
         </div>
 
-        {/* Expandable Filter Drawer */}
-        {showFiltersDrawer && (
-          <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl fb-glass space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-900/8 dark:border-white/10">
-              <h3 className="font-bold text-[#16181D] dark:text-[#F5F5F7] text-xs uppercase tracking-wider">
-                Refine Marketplace Listings
-              </h3>
-              <button
-                type="button"
-                onClick={() => setShowFiltersDrawer(false)}
-                className="p-1.5 rounded-full hover:bg-slate-900/6 dark:hover:bg-white/10 text-[#68717C] dark:text-[#8B929C] cursor-pointer"
-                aria-label="Close filters"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
+        {/* Liquid Glass Filter Modal */}
+        <LiquidGlassModal
+          id="marketplace-filters-modal"
+          isOpen={showFiltersDrawer}
+          onClose={() => setShowFiltersDrawer(false)}
+          title="Refine Marketplace Listings"
+          subtitle="Filter by maximum price, stock availability, and city"
+          icon={<SlidersHorizontal className="w-4 h-4" />}
+          maxWidthClass="max-w-xl"
+        >
+          <div className="p-4 sm:p-6 space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               <div>
                 <label className="font-semibold text-[#525B66] dark:text-[#A1A1AA] block mb-1.5">
@@ -952,7 +946,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                     }))
                   }
                   placeholder="e.g. 25"
-                  className="w-full px-3.5 py-2 fb-input rounded-xl text-base sm:text-xs"
+                  className="w-full px-3.5 py-2.5 fb-input rounded-xl text-base sm:text-xs"
                 />
               </div>
 
@@ -963,7 +957,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                 <select
                   value={filters.availability}
                   onChange={e => setFilters(prev => ({ ...prev, availability: e.target.value }))}
-                  className="w-full px-3.5 py-2 fb-input rounded-xl text-base sm:text-xs"
+                  className="w-full px-3.5 py-2.5 fb-input rounded-xl text-base sm:text-xs"
                 >
                   <option value="all">All Statuses</option>
                   <option value="available">In Stock Only</option>
@@ -980,18 +974,25 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
                   value={filters.city}
                   onChange={e => setFilters(prev => ({ ...prev, city: e.target.value }))}
                   placeholder="e.g. Bulawayo, Harare"
-                  className="w-full px-3.5 py-2 fb-input rounded-xl text-base sm:text-xs"
+                  className="w-full px-3.5 py-2.5 fb-input rounded-xl text-base sm:text-xs"
                 />
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-900/8 dark:border-white/10 flex justify-end gap-2">
-              <LiquidGlassButton variant="glass" size="xs" onClick={resetFilters}>
+            <div className="pt-4 border-t border-slate-900/8 dark:border-white/10 flex justify-end gap-2.5">
+              <LiquidGlassButton
+                variant="glass"
+                size="sm"
+                onClick={() => {
+                  resetFilters();
+                  setShowFiltersDrawer(false);
+                }}
+              >
                 Reset
               </LiquidGlassButton>
               <LiquidGlassButton
                 variant="lime"
-                size="xs"
+                size="sm"
                 onClick={() => {
                   loadData();
                   setShowFiltersDrawer(false);
@@ -1001,7 +1002,7 @@ export const Marketplace: React.FC<MarketplaceProps> = ({
               </LiquidGlassButton>
             </div>
           </div>
-        )}
+        </LiquidGlassModal>
 
         {/* Contextual Specialty Callouts */}
         {filters.category === 'cat-breeding' && (

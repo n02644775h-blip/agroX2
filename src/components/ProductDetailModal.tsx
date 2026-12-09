@@ -3,7 +3,7 @@ import { Product, Review } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { api } from '../services/api';
-import { LiquidGlassModal, LiquidGlassButton } from './glass';
+import { LiquidGlassModal, LiquidGlassButton, LiquidGlassOverlay } from './glass';
 import {
   X,
   MapPin,
@@ -17,10 +17,12 @@ import {
   Heart,
   Flag,
   ChevronRight,
+  ChevronLeft,
   Truck,
   Share2,
   Info,
-  Check
+  Check,
+  ZoomIn
 } from 'lucide-react';
 
 interface ProductDetailModalProps {
@@ -48,8 +50,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [loadingReviews, setLoadingReviews] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   useEffect(() => {
+    setLightboxOpen(false);
     if (product) {
       setSelectedImage(product.images[0] || '');
       setQuantity(product.minOrderQuantity || 1);
@@ -161,14 +165,23 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-7">
           {/* Gallery Column */}
           <div className="space-y-2.5 sm:space-y-3">
-            <div className="aspect-[16/11] sm:aspect-4/3 rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-200 dark:bg-[#24272C] border border-slate-900/8 dark:border-white/12 shadow-md">
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              aria-label={`Enlarge ${product.name} image`}
+              className="group relative block w-full aspect-[16/11] sm:aspect-4/3 rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-200 dark:bg-[#24272C] border border-slate-900/8 dark:border-white/12 shadow-md cursor-zoom-in text-left"
+            >
               <img
                 src={selectedImage || product.images[0]}
                 alt={product.name}
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               />
-            </div>
+              <span className="absolute bottom-3 right-3 fb-icon-glass px-2.5 py-1.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1.5 opacity-90 group-hover:opacity-100">
+                <ZoomIn className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Preview</span>
+              </span>
+            </button>
 
             {product.images.length > 1 && (
               <div className="flex gap-2 overflow-x-auto pb-1">
@@ -530,6 +543,90 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
           </div>
         )}
       </div>
+
+      {/* Fullscreen Image Lightbox Overlay */}
+      <LiquidGlassOverlay
+        id="product-image-lightbox"
+        isOpen={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        variant="center"
+        ariaLabel={`${product.name} enlarged photo`}
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="relative w-full max-w-3xl fb-glass-elevated rounded-3xl overflow-hidden p-3 sm:p-4 space-y-3"
+        >
+          <div className="flex items-center justify-between gap-2 px-1">
+            <span className="text-xs sm:text-sm font-bold text-[#16181D] dark:text-[#F5F5F7] truncate">
+              {product.name}
+            </span>
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(false)}
+              aria-label="Close image preview"
+              className="fb-icon-glass p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="relative rounded-2xl overflow-hidden bg-black/85 flex items-center justify-center max-h-[68dvh]">
+            <img
+              src={selectedImage || product.images[0]}
+              alt={product.name}
+              referrerPolicy="no-referrer"
+              className="w-full max-h-[68dvh] object-contain"
+            />
+            {product.images.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous image"
+                  onClick={() => {
+                    const idx = product.images.indexOf(selectedImage || product.images[0]);
+                    const prevIdx = (idx - 1 + product.images.length) % product.images.length;
+                    setSelectedImage(product.images[prevIdx]);
+                  }}
+                  className="fb-icon-glass absolute left-2.5 top-1/2 -translate-y-1/2 p-2.5 rounded-full cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next image"
+                  onClick={() => {
+                    const idx = product.images.indexOf(selectedImage || product.images[0]);
+                    const nextIdx = (idx + 1) % product.images.length;
+                    setSelectedImage(product.images[nextIdx]);
+                  }}
+                  className="fb-icon-glass absolute right-2.5 top-1/2 -translate-y-1/2 p-2.5 rounded-full cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </>
+            )}
+          </div>
+
+          {product.images.length > 1 && (
+            <div className="flex gap-2 overflow-x-auto pb-1 justify-center">
+              {product.images.map((img, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setSelectedImage(img)}
+                  className={`w-14 h-14 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
+                    (selectedImage || product.images[0]) === img
+                      ? 'border-[#38765A] dark:border-[#B7E36D] ring-2 ring-[#B7E36D]/50'
+                      : 'border-white/20 opacity-70 hover:opacity-100'
+                  }`}
+                >
+                  <img src={img} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </LiquidGlassOverlay>
     </LiquidGlassModal>
   );
 };

@@ -80,6 +80,24 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, [currentView]);
 
   useEffect(() => {
+    setMobileMenuOpen(false);
+    setUserDropdownOpen(false);
+    setMobileSearchOpen(false);
+  }, [currentView]);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const handleMq = () => {
+      if (mq.matches) {
+        setMobileMenuOpen(false);
+        setMobileSearchOpen(false);
+      }
+    };
+    mq.addEventListener('change', handleMq);
+    return () => mq.removeEventListener('change', handleMq);
+  }, []);
+
+  useEffect(() => {
     if (!userDropdownOpen) return;
     const updateAnchor = () => {
       const rect = userMenuBtnRef.current?.getBoundingClientRect();
@@ -96,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, [userDropdownOpen]);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!mobileMenuOpen && !mobileSearchOpen) return;
     const updateTop = () => {
       const rect = headerRef.current?.getBoundingClientRect();
       setMobileDrawerTop(rect ? Math.max(0, Math.round(rect.bottom)) : 56);
@@ -104,7 +122,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     updateTop();
     window.addEventListener('resize', updateTop);
     return () => window.removeEventListener('resize', updateTop);
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, mobileSearchOpen]);
 
   const handleNav = (view: string, data?: any) => {
     setActiveAnchor(view);
@@ -413,6 +431,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   isOpen={userDropdownOpen}
                   onClose={() => setUserDropdownOpen(false)}
                   variant="custom"
+                  transient
+                  exclusiveGroup="navbar-popover"
                   role="menu"
                   ariaLabel="Account menu"
                 >
@@ -596,16 +616,36 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Expandable Search Bar (Mobile / Tablet) */}
-        {mobileSearchOpen && (
+      </div>
+
+      {/* Expandable Search Spotlight Overlay (Mobile / Tablet) */}
+      <LiquidGlassOverlay
+        isOpen={mobileSearchOpen}
+        onClose={() => setMobileSearchOpen(false)}
+        variant="custom"
+        transient
+        exclusiveGroup="navbar-popover"
+        ariaLabel="Search FarmBridge marketplace"
+      >
+        <motion.div
+          id="mobile-search-spotlight"
+          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+          animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+          style={{ top: mobileDrawerTop }}
+          onClick={(e) => e.stopPropagation()}
+          className="fixed inset-x-0 fb-glass-elevated border-x-0 border-t-0 rounded-b-3xl px-3.5 py-3.5 shadow-xl"
+        >
           <form
             onSubmit={handleSearchFormSubmit}
-            className="lg:hidden pb-3 pt-2 border-t border-slate-900/8 dark:border-white/10 flex items-center gap-2"
+            className="flex items-center gap-2"
           >
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-[#68717C] dark:text-[#8B929C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
+                autoFocus
                 value={localSearch}
                 onChange={(e) => {
                   setLocalSearch(e.target.value);
@@ -621,16 +661,25 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               Search
             </button>
+            <button
+              type="button"
+              onClick={() => setMobileSearchOpen(false)}
+              aria-label="Close search"
+              className="fb-icon-glass p-2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-[#525B66] dark:text-[#A1A1AA] cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </form>
-        )}
-      </div>
+        </motion.div>
+      </LiquidGlassOverlay>
 
       {/* Mobile & Tablet Liquid Glass Navigation Drawer */}
       <LiquidGlassOverlay
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
         variant="custom"
-        backdropClassName="lg:hidden"
+        transient
+        exclusiveGroup="navbar-popover"
         ariaLabel="Mobile navigation menu"
       >
         <motion.div
